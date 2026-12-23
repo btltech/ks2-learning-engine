@@ -129,7 +129,7 @@ describe('sign-in behaviour through the redesigned controls', () => {
 
   it('keeps registration behind email verification', async () => {
     const onLogin = vi.fn();
-    auth.register.mockResolvedValue(undefined);
+    auth.register.mockResolvedValue({ verificationEmailSent: true });
     renderLogin(onLogin, '/login?mode=register');
     await screen.findByRole('heading', { name: 'Join DemiWura!' });
     const email = screen.getByPlaceholderText('email@example.com');
@@ -144,6 +144,22 @@ describe('sign-in behaviour through the redesigned controls', () => {
     expect(screen.getByText('Click the link in the email to activate your account, then sign in here.')).toBeTruthy();
   });
 
+  it('says so when the verification email could not be sent', async () => {
+    const onLogin = vi.fn();
+    auth.register.mockResolvedValue({ verificationEmailSent: false });
+    renderLogin(onLogin, '/login?mode=register');
+    await screen.findByRole('heading', { name: 'Join DemiWura!' });
+    const email = screen.getByPlaceholderText('email@example.com');
+    fireEvent.change(email, { target: { value: 'parent@example.invalid' } });
+    for (const input of screen.getAllByPlaceholderText('••••••••')) fireEvent.change(input, { target: { value: 'unit-test-password' } });
+    fireEvent.change(screen.getByPlaceholderText('Enter your name'), { target: { value: 'Example parent' } });
+    fireEvent.submit(email.closest('form')!);
+    await screen.findByRole('heading', { name: 'Account Created' });
+    expect(screen.getByRole('alert')).toHaveTextContent('could not send the verification email to parent@example.invalid');
+    expect(screen.queryByText('Verification email sent to:')).toBeNull();
+    expect(onLogin).not.toHaveBeenCalled();
+  });
+
   it('keeps the verification-return message and password-reset flow', async () => {
     auth.sendPasswordReset.mockResolvedValue(undefined);
     renderLogin(vi.fn(), '/login?verified=true');
@@ -153,7 +169,7 @@ describe('sign-in behaviour through the redesigned controls', () => {
     const email = screen.getByPlaceholderText('email@example.com');
     fireEvent.change(email, { target: { value: 'parent@example.invalid' } });
     fireEvent.submit(email.closest('form')!);
-    expect(await screen.findByText('Password reset email sent! Check your inbox (and spam folder).')).toBeTruthy();
+    expect(await screen.findByText('If an account uses that email address, a reset link is on its way. Check your inbox (and spam folder).')).toBeTruthy();
     expect(auth.sendPasswordReset).toHaveBeenCalledWith('parent@example.invalid');
   });
 });

@@ -97,6 +97,7 @@ export default defineConfig(({ mode }) => {
             // latest version from the network to detect updates and clear caches.
             // If version.json is precached, iOS/PWA clients can get stuck on stale bundles.
             globIgnores: [
+              'email-logo.png',
               'version.json',
               '**/version.json',
               // Opt-in natural voice: load on demand instead of adding ~24MB to every install.

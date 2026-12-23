@@ -7,6 +7,13 @@ export const AI_REQUESTS_PER_DAY = 200;
 const MINUTE = 60_000;
 const DAY = 24 * 60 * MINUTE;
 
+export interface UsageLimits {
+  perMinute: number;
+  perDay: number;
+}
+
+const AI_LIMITS: UsageLimits = { perMinute: AI_REQUESTS_PER_MINUTE, perDay: AI_REQUESTS_PER_DAY };
+
 export interface AiUsage {
   minuteStart: number;
   minuteCount: number;
@@ -18,7 +25,7 @@ export type AiUsageDecision =
   | { allowed: true; usage: AiUsage }
   | { allowed: false; reason: 'minute' | 'day'; retryAfterSeconds: number };
 
-export function nextAiUsage(previous: Partial<AiUsage> | null, now: number): AiUsageDecision {
+export function nextAiUsage(previous: Partial<AiUsage> | null, now: number, limits = AI_LIMITS): AiUsageDecision {
   const dayStart = Math.floor(now / DAY) * DAY;
   const sameDay = previous?.dayStart === dayStart;
   const dayCount = sameDay ? Number(previous?.dayCount) || 0 : 0;
@@ -27,21 +34,27 @@ export function nextAiUsage(previous: Partial<AiUsage> | null, now: number): AiU
   const minuteStart = sameMinute ? lastMinute : now;
   const minuteCount = sameMinute ? Number(previous?.minuteCount) || 0 : 0;
 
-  if (dayCount >= AI_REQUESTS_PER_DAY) {
+  if (dayCount >= limits.perDay) {
     return { allowed: false, reason: 'day', retryAfterSeconds: Math.ceil((dayStart + DAY - now) / 1000) };
   }
-  if (minuteCount >= AI_REQUESTS_PER_MINUTE) {
+  if (minuteCount >= limits.perMinute) {
     return { allowed: false, reason: 'minute', retryAfterSeconds: Math.ceil((minuteStart + MINUTE - now) / 1000) };
   }
   return { allowed: true, usage: { minuteStart, minuteCount: minuteCount + 1, dayStart, dayCount: dayCount + 1 } };
 }
 
 /** Count one AI request for a signed-in person. Holds counts only, never what was asked. */
-export async function countAiRequest(projectId: string, accessToken: string, uid: string, now = Date.now()): Promise<AiUsageDecision> {
-  const path = `aiUsage/${encodeURIComponent(uid)}`;
+export function countAiRequest(projectId: string, accessToken: string, uid: string, now = Date.now()): Promise<AiUsageDecision> {
+  return countUse(projectId, accessToken, `aiUsage/${encodeURIComponent(uid)}`, AI_LIMITS, now);
+}
+
+/** Add one to the counts stored at a document path, unless a limit is reached. */
+export async function countUse(
+  projectId: string, accessToken: string, path: string, limits: UsageLimits, now = Date.now(),
+): Promise<AiUsageDecision> {
   for (let attempt = 0; attempt < 3; attempt += 1) {
     const stored = await getDocument(projectId, accessToken, path);
-    const decision = nextAiUsage(stored as Partial<AiUsage> | null, now);
+    const decision = nextAiUsage(stored as Partial<AiUsage> | null, now, limits);
     if (!decision.allowed) return decision;
     try {
       await commit(projectId, accessToken, [{

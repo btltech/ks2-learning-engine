@@ -5,6 +5,7 @@
 // an easy spam bypass for a form intended for families and schools.
 
 import { SignJWT, importPKCS8 } from 'jose';
+import { sendEmail, type EmailEnv } from '../../functions-shared/email';
 
 type PagesFunction<E = unknown> = (context: {
   request: Request;
@@ -21,6 +22,7 @@ interface Env {
   FIREBASE_SERVICE_ACCOUNT_JSON?: string;
   FIREBASE_SERVICE_ACCOUNT_BASE64?: string;
   RESEND_API_KEY?: string;
+  EMAIL_FROM?: string;
   CONTACT_EMAIL?: string;
   ALLOWED_ORIGINS?: string;
   TURNSTILE_SECRET_KEY?: string;
@@ -211,7 +213,7 @@ async function verifyTurnstile(secret: string, token: string, ip: string): Promi
 }
 
 async function sendAdminNotification(
-  resendApiKey: string,
+  env: EmailEnv,
   adminEmail: string,
   submission: Pick<ContactData, 'name' | 'email' | 'userType' | 'subject' | 'message'>,
 ): Promise<void> {
@@ -220,19 +222,14 @@ async function sendAdminNotification(
   const safeType = escapeHtml(submission.userType);
   const safeSubject = escapeHtml(submission.subject);
   const safeMessage = escapeHtml(submission.message).replace(/\n/g, '<br>');
-  const response = await fetch('https://api.resend.com/emails', {
-    method: 'POST',
-    headers: { Authorization: `Bearer ${resendApiKey}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      from: 'DemiWura <onboarding@resend.dev>',
-      to: [adminEmail],
-      reply_to: submission.email,
-      subject: `Contact: ${submission.subject}`,
-      html: `<h1>New contact submission</h1><p><strong>Name:</strong> ${safeName}</p><p><strong>Email:</strong> <a href="mailto:${safeEmail}">${safeEmail}</a></p><p><strong>User type:</strong> ${safeType}</p><p><strong>Subject:</strong> ${safeSubject}</p><p>${safeMessage}</p>`,
-    }),
-  });
-  const body: any = await response.json().catch(() => ({}));
-  if (!response.ok) throw new Error(body?.message || `Email notification failed (${response.status})`);
+  const message = {
+    to: adminEmail,
+    replyTo: submission.email,
+    subject: `Contact: ${submission.subject}`,
+    html: `<h1>New contact submission</h1><p><strong>Name:</strong> ${safeName}</p><p><strong>Email:</strong> <a href="mailto:${safeEmail}">${safeEmail}</a></p><p><strong>User type:</strong> ${safeType}</p><p><strong>Subject:</strong> ${safeSubject}</p><p>${safeMessage}</p>`,
+  };
+  // Resend's test sender still reaches the Resend account's own inbox while our domain is not verified.
+  await sendEmail(env, message).catch(() => sendEmail(env, { ...message, from: 'DemiWura <onboarding@resend.dev>' }));
 }
 
 export const onRequestOptions: PagesFunction<Env> = async (context) => {
@@ -302,7 +299,7 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
   let notificationSent = false;
   if (env.RESEND_API_KEY?.trim()) {
     try {
-      await sendAdminNotification(env.RESEND_API_KEY, env.CONTACT_EMAIL || 'support@demiwuraks2.co.uk', submission);
+      await sendAdminNotification(env, env.CONTACT_EMAIL || 'support@demiwuraks2.co.uk', submission);
       notificationSent = true;
     } catch (error) {
       console.error('[contact] Notification failed after successful storage', error);

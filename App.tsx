@@ -10,7 +10,7 @@ import { useUser } from './context/UserContext';
 import { useUISettings, useFeatureVisibility } from './context/UISettingsContext';
 import { hasRole } from './utils/roles';
 import { LEADERBOARD_ENABLED } from './utils/features';
-import { PUBLIC_PAGES, isKnownPath, normalisePath, usePageMeta } from './utils/pageMeta';
+import { ACCOUNT_ACTION_PATH, PUBLIC_PAGES, isKnownPath, normalisePath, usePageMeta } from './utils/pageMeta';
 import { streakRewardsService } from './services/streakRewardsService';
 import { analyticsService } from './services/analyticsService';
 import { gamesUnlockService } from './services/gamesUnlockService';
@@ -94,6 +94,7 @@ const ContactPage = lazy(() => import('./components/ContactPage'));
 const GettingStarted = lazy(() => import('./components/GettingStarted'));
 const AdminGuide = lazy(() => import('./components/AdminGuide'));
 const NotFoundPage = lazy(() => import('./components/NotFoundPage'));
+const AccountActionPage = lazy(() => import('./components/AccountActionPage'));
 const PublicLayout = lazy(() => import('./components/PublicLayout').then(m => ({ default: m.PublicLayout })));
 const CookieBanner = lazy(() => import('./components/CookieBanner').then(m => ({ default: m.CookieBanner })));
 
@@ -500,6 +501,17 @@ const AppContent: React.FC = () => {
   // a stale localStorage profile being used when the Firebase token has actually expired.
   if (!authReady) {
     return <LoadingSpinner />;
+  }
+
+  // Links in account emails open the same page whether or not someone is signed in.
+  if (currentPath === ACCOUNT_ACTION_PATH) {
+    return (
+      <Suspense fallback={<LoadingSpinner />}>
+        <PublicLayout>
+          <AccountActionPage signedIn={Boolean(user)} />
+        </PublicLayout>
+      </Suspense>
+    );
   }
 
   // If user is not logged in but accessing a public route, show public layout

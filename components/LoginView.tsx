@@ -18,6 +18,7 @@ const LoginView: React.FC<LoginViewProps> = ({ onLogin }) => {
   const initialMode = searchParams.get('mode') === 'register' ? 'register' : 'login';
   const [mode, setMode] = useState<'login' | 'register' | 'forgot' | 'verify'>(initialMode);
   const [pendingVerificationEmail, setPendingVerificationEmail] = useState('');
+  const [verificationEmailSent, setVerificationEmailSent] = useState(true);
   const [loginAs, setLoginAs] = useState<'parent' | 'child'>('parent');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -111,7 +112,7 @@ const LoginView: React.FC<LoginViewProps> = ({ onLogin }) => {
     setLoading(true);
     try {
       await firebaseAuthService.sendPasswordReset(email);
-      setSuccessMessage('Password reset email sent! Check your inbox (and spam folder).');
+      setSuccessMessage('If an account uses that email address, a reset link is on its way. Check your inbox (and spam folder).');
     } catch (err: any) {
       setError(err.message || 'Failed to send reset email. Please try again.');
     } finally {
@@ -205,7 +206,7 @@ const LoginView: React.FC<LoginViewProps> = ({ onLogin }) => {
         // A new account cannot reuse the previous account's cached profile.
         localStorage.removeItem('ks2_user');
         // Register new user with Firebase Auth
-        await firebaseAuthService.register(
+        const registered = await firebaseAuthService.register(
           emailInput,
           password,
           name,
@@ -214,6 +215,7 @@ const LoginView: React.FC<LoginViewProps> = ({ onLogin }) => {
         );
         // Sign out immediately — user must verify email before entering the app
         await firebaseAuthService.logout().catch(() => {});
+        setVerificationEmailSent(registered.verificationEmailSent);
         setPendingVerificationEmail(emailInput);
         setMode('verify');
       } else {
@@ -278,7 +280,7 @@ const LoginView: React.FC<LoginViewProps> = ({ onLogin }) => {
             {mode === 'forgot' ? '🔑' : mode === 'verify' ? '📧' : '🤖'}
           </div>
           <h1 className="text-2xl sm:text-3xl font-bold text-gray-800">
-            {mode === 'forgot' ? 'Reset Password' : mode === 'verify' ? 'Check Your Inbox' : mode === 'login' ? 'Welcome Back!' : 'Join DemiWura!'}
+            {mode === 'forgot' ? 'Reset Password' : mode === 'verify' ? (verificationEmailSent ? 'Check Your Inbox' : 'Account Created') : mode === 'login' ? 'Welcome Back!' : 'Join DemiWura!'}
           </h1>
           <p className="text-gray-600 mt-2 text-sm sm:text-base">
             {mode === 'forgot' ? "We'll send you a reset link" : mode === 'verify' ? 'One last step before you start learning' : 'Your AI-powered learning buddy'}
@@ -370,15 +372,24 @@ const LoginView: React.FC<LoginViewProps> = ({ onLogin }) => {
           </form>
         ) : mode === 'verify' ? (
           <div className="space-y-4 text-center">
-            <div className="p-4 bg-green-50 border border-green-200 rounded-xl">
-              <p className="text-green-800 text-sm font-medium">Verification email sent to:</p>
-              <p className="text-green-900 font-bold break-all mt-1">{pendingVerificationEmail}</p>
-            </div>
-            <p className="text-gray-600 text-sm leading-relaxed">
-              Click the link in the email to activate your account, then sign in here.
-              <br />
-              <span className="text-amber-700 font-medium">Can't find it? Check your spam / junk folder.</span>
-            </p>
+            {verificationEmailSent ? (
+              <>
+                <div className="p-4 bg-green-50 border border-green-200 rounded-xl">
+                  <p className="text-green-800 text-sm font-medium">Verification email sent to:</p>
+                  <p className="text-green-900 font-bold break-all mt-1">{pendingVerificationEmail}</p>
+                </div>
+                <p className="text-gray-600 text-sm leading-relaxed">
+                  Click the link in the email to activate your account, then sign in here.
+                  <br />
+                  <span className="text-amber-700 font-medium">Can't find it? Check your spam / junk folder.</span>
+                </p>
+              </>
+            ) : (
+              <p role="alert" className="p-4 bg-amber-50 border border-amber-200 rounded-xl text-amber-900 text-sm leading-relaxed">
+                Your account is ready, but we could not send the verification email to{' '}
+                <strong className="break-all">{pendingVerificationEmail}</strong>. Sign in, then choose “Resend Email” at the top of the page.
+              </p>
+            )}
             <button
               type="button"
               onClick={() => {
@@ -389,7 +400,7 @@ const LoginView: React.FC<LoginViewProps> = ({ onLogin }) => {
               }}
               className="w-full py-4 bg-gradient-to-r from-blue-500 to-purple-600 text-white font-bold rounded-xl shadow-lg hover:shadow-xl transform hover:scale-[1.02] transition-all"
             >
-              I've Verified — Sign In 🎉
+              {verificationEmailSent ? "I've Verified — Sign In 🎉" : 'Sign In'}
             </button>
           </div>
         ) : mode === 'login' ? (
