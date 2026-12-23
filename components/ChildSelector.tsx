@@ -15,7 +15,6 @@ interface ChildSelectorProps {
     | { id: string; name: string; age: number };
   onSetChildPin?: (childId: string, pin: string) => void | Promise<void>;
   onRenameChild?: (childId: string, newName: string) => void | Promise<void>;
-  onUnlinkChild?: (childId: string) => void | Promise<void>;
   onDeleteChild?: (childId: string) => void | Promise<void>;
 }
 
@@ -30,11 +29,10 @@ const ChildSelector: React.FC<ChildSelectorProps> = ({
   onCreateChild,
   onSetChildPin,
   onRenameChild,
-  onUnlinkChild,
   onDeleteChild
 }) => {
   const [copiedText, setCopiedText] = useState(false);
-  const [busyAction, setBusyAction] = useState<null | 'regenerate' | 'rename' | 'unlink' | 'delete'>(null);
+  const [busyAction, setBusyAction] = useState<null | 'regenerate' | 'rename' | 'delete'>(null);
   const [settingPin, setSettingPin] = useState(false);
   const [showCreateChild, setShowCreateChild] = useState(children.length === 0);
   const [childName, setChildName] = useState('');
@@ -86,20 +84,6 @@ const ChildSelector: React.FC<ChildSelectorProps> = ({
       alert('✅ Child renamed.');
     } catch (e: any) {
       alert(e?.message || 'Failed to rename child.');
-    } finally {
-      setBusyAction(null);
-    }
-  };
-
-  const handleUnlinkSelected = async () => {
-    if (!selectedChild || !onUnlinkChild) return;
-    if (!confirm(`Unlink ${selectedChild.name}? They will no longer appear in your portal.`)) return;
-    setBusyAction('unlink');
-    try {
-      await onUnlinkChild(selectedChild.id);
-      alert('✅ Child unlinked.');
-    } catch (e: any) {
-      alert(e?.message || 'Failed to unlink child.');
     } finally {
       setBusyAction(null);
     }
@@ -364,7 +348,7 @@ const ChildSelector: React.FC<ChildSelectorProps> = ({
         </p>
       </div>
 
-      {selectedChild && (onSetChildPin || onRenameChild || onUnlinkChild || onDeleteChild) ? (
+      {selectedChild && (onSetChildPin || onRenameChild || onDeleteChild) ? (
         <div className="mt-4 p-4 bg-gray-50 rounded-lg border border-gray-200">
           <p className="text-sm font-bold text-gray-700">
             Manage selected child: <span className="text-gray-900">{selectedChild.name}</span>
@@ -406,15 +390,6 @@ const ChildSelector: React.FC<ChildSelectorProps> = ({
                 {busyAction === 'rename' ? 'Renaming…' : 'Rename'}
               </button>
             )}
-            {onUnlinkChild && (
-              <button
-                onClick={handleUnlinkSelected}
-                disabled={busyAction === 'unlink'}
-                className="px-4 py-2 rounded-lg font-bold bg-amber-500 text-white hover:bg-amber-600 disabled:opacity-50"
-              >
-                {busyAction === 'unlink' ? 'Unlinking…' : 'Unlink'}
-              </button>
-            )}
             {onDeleteChild && (
               <button
                 onClick={handleDeleteSelected}
@@ -426,7 +401,7 @@ const ChildSelector: React.FC<ChildSelectorProps> = ({
             )}
           </div>
           <p className="text-xs text-gray-500 mt-2">
-            Rename changes what you see in the portal. Unlink removes them from your account. Delete removes the profile entirely.
+            Rename changes what you see in the portal. Delete permanently removes the profile, sign-in and all saved learning.
           </p>
         </div>
       ) : null}

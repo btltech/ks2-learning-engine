@@ -786,7 +786,11 @@ const ClassroomMode: React.FC<ClassroomModeProps> = ({ userId, userName, isTeach
           </div>
 
           <button
-            onClick={onExit}
+            onClick={() => {
+              // Leaving the results ends the lesson and deletes pupils' names and scores.
+              if (isTeacher) void classroomService.endSession(session.id).catch((err) => console.error('Lesson was not deleted:', err));
+              onExit();
+            }}
             className="w-full py-4 px-6 bg-gradient-to-r from-blue-500 to-purple-600 text-white rounded-xl font-semibold text-lg hover:opacity-90 transition-all"
           >
             Back to Home

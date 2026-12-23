@@ -104,7 +104,7 @@ const CookieBanner = lazy(() => import('./components/CookieBanner').then(m => ({
 // };
 
 const AppContent: React.FC = () => {
-  const { user, authReady, logout, checkStreak, addPoints, updateMastery, setUser, recordQuizSession, addTimeSpent, pendingBadgeNotification, clearBadgeNotification } = useUser();
+  const { user, authReady, logout, checkStreak, addPoints, markPointsSaved, updateMastery, setUser, recordQuizSession, addTimeSpent, pendingBadgeNotification, clearBadgeNotification } = useUser();
   const { isGuidedMode } = useUISettings();
   const featureVisibility = useFeatureVisibility();
   const { showToast } = useToast();
@@ -685,7 +685,11 @@ const AppContent: React.FC = () => {
               <Route path="/games" element={
                 <MiniGames
                   onClose={() => navigate('/')}
-                  onXpEarned={(xp) => addPoints(xp)}
+                  onXpEarned={(xp) => {
+                    // The games service has already added these points on the server.
+                    addPoints(xp);
+                    markPointsSaved(xp);
+                  }}
                   status={gamesUnlockStatus}
                 />
               } />
@@ -729,7 +733,11 @@ const AppContent: React.FC = () => {
                   onClose={() => navigate('/')}
                   onXpEarned={(xp) => {
                     addPoints(xp);
-                    if (user?.id) void firebaseAuthService.incrementUserPoints(user.id, xp);
+                    if (!user?.id) return;
+                    // If this fails, the points stay unsaved here and go with the next quiz.
+                    void firebaseAuthService.incrementUserPoints(user.id, xp)
+                      .then(() => markPointsSaved(xp))
+                      .catch((e) => console.warn('Reward points not saved yet:', e));
                   }}
                 />
               } />
@@ -921,10 +929,8 @@ const AppContent: React.FC = () => {
       {showQuizBattle && (
         <QuizBattleMode 
           onClose={() => setShowQuizBattle(false)}
-          onComplete={(won, points) => {
-            if (points > 0) addPoints(points);
-            setShowQuizBattle(false);
-          }}
+          // QuizBattleMode adds the points itself, and closes itself through onClose.
+          onComplete={() => {}}
         />
       )}
 

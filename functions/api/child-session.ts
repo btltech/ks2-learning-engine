@@ -39,6 +39,11 @@ const IP_LOCK_MS = 15 * 60 * 1000; // 15 minutes
 const CODE_MAX_ATTEMPTS = 10; // per window
 const CODE_LOCK_MS = 30 * 60 * 1000; // 30 minutes
 
+// Wrong PINs lock one child's sign-in, so brothers and sisters are not affected.
+const PIN_MAX_ATTEMPTS = 8; // per window
+const PIN_LOCK_MS = 15 * 60 * 1000; // 15 minutes
+const WRONG_DETAILS = 'Those details do not match. Check the name, age and PIN with your parent.';
+
 const LOCK_DOC_TTL_MS = 7 * 24 * 60 * 60 * 1000; // 7 days (cleanup via TTL if enabled)
 
 const isQuotaError = (error: unknown): boolean =>
@@ -228,6 +233,70 @@ function computeLockUpdate(params: {
     },
     triggeredLock,
   };
+}
+
+/**
+ * Counts a sign-in try before the PIN is checked, so many guesses sent at once
+ * cannot slip past the limit. Returns false if another try is being counted.
+ */
+async function reservePinAttempt(params: {
+  projectId: string;
+  accessToken: string;
+  lockId: string;
+  keyHash: string;
+  lockDoc: any | null;
+  now: Date;
+}): Promise<boolean> {
+  const { projectId, accessToken, lockId, keyHash, lockDoc, now } = params;
+  const { next } = computeLockUpdate({
+    now,
+    existing: {
+      count: parseFirestoreInteger(lockDoc?.fields?.count) ?? 0,
+      windowStart: parseFirestoreTimestamp(lockDoc?.fields?.windowStart),
+      lockedUntil: parseFirestoreTimestamp(lockDoc?.fields?.lockedUntil),
+    },
+    maxAttempts: PIN_MAX_ATTEMPTS,
+    windowMs: LOCK_WINDOW_MS,
+    lockMs: PIN_LOCK_MS,
+  });
+  const resp = await fetch(
+    `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(projectId)}/databases/(default)/documents:commit`,
+    {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${accessToken}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        writes: [{
+          update: {
+            name: `projects/${projectId}/databases/(default)/documents/${SECURITY_LOCKS_COLLECTION}/${lockId}`,
+            fields: {
+              kind: firestoreString('childPinLock'),
+              scope: firestoreString('child'),
+              keyHash: firestoreString(keyHash),
+              count: firestoreInteger(next.count),
+              windowStart: firestoreTimestamp(next.windowStart),
+              ...(next.lockedUntil ? { lockedUntil: firestoreTimestamp(next.lockedUntil) } : {}),
+              expiresAt: firestoreTimestamp(next.expiresAt),
+              updatedAt: firestoreTimestamp(now),
+            },
+          },
+          currentDocument: lockDoc?.updateTime ? { updateTime: lockDoc.updateTime } : { exists: false },
+        }],
+      }),
+    }
+  );
+  if (resp.ok) return true;
+  const data: any = await resp.json().catch(() => ({}));
+  if (['FAILED_PRECONDITION', 'ALREADY_EXISTS', 'ABORTED', 'NOT_FOUND'].includes(data?.error?.status)) return false;
+  throw new Error(data?.error?.message || 'Unable to check sign-in attempts');
+}
+
+async function clearPinAttempts(projectId: string, accessToken: string, lockId: string): Promise<void> {
+  await fetch(
+    `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(projectId)}/databases/(default)/documents/${SECURITY_LOCKS_COLLECTION}/${lockId}`,
+    { method: 'DELETE', headers: { Authorization: `Bearer ${accessToken}` } }
+  ).catch(() => {
+    // Not serious: the count expires by itself.
+  });
 }
 
 async function maybeSendSecurityAlert(params: {
@@ -574,45 +643,6 @@ async function findChildByPinHash(
   }
 
   return null;
-}
-
-async function commitSetChildLoginKeyHash(
-  projectId: string,
-  accessToken: string,
-  childUid: string,
-  loginKeyHash: string
-): Promise<void> {
-  const now = new Date();
-  const childDoc = `projects/${projectId}/databases/(default)/documents/users/${childUid}`;
-  const body = {
-    writes: [
-      {
-        update: {
-          name: childDoc,
-          fields: {
-            childLoginKeyHash: firestoreString(loginKeyHash),
-            updatedAt: firestoreTimestamp(now),
-          },
-        },
-        updateMask: { fieldPaths: ['childLoginKeyHash', 'updatedAt'] },
-      },
-    ],
-  };
-
-  const url = `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(projectId)}/databases/(default)/documents:commit`;
-  const resp = await fetch(url, {
-    method: 'POST',
-    headers: {
-      Authorization: `Bearer ${accessToken}`,
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify(body),
-  });
-
-  const data: any = await resp.json();
-  if (!resp.ok) {
-    throw new Error(data?.error?.message || 'Failed to set child PIN');
-  }
 }
 
 async function commitSetChildPinHash(
@@ -1087,6 +1117,23 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
     }
 
     const normalizedName = name.trim().toLowerCase();
+    // The age is left out on purpose: changing it must not give extra guesses.
+    const pinKeyHash = await sha256Hex(`pinlock:${parent.uid}:${normalizedName}`);
+    const pinLockId = getLockDocId('pin', pinKeyHash);
+    const pinLockDoc = await firestoreGetDocument(projectId, accessToken, `${SECURITY_LOCKS_COLLECTION}/${pinLockId}`);
+    const pinLockedUntil = parseFirestoreTimestamp(pinLockDoc?.fields?.lockedUntil);
+    if (pinLockedUntil && pinLockedUntil.getTime() > now.getTime()) {
+      const seconds = Math.ceil((pinLockedUntil.getTime() - now.getTime()) / 1000);
+      return jsonResponse(429, { error: `Too many wrong tries. Please wait ${Math.ceil(seconds / 60)} minutes, then try again.` }, {
+        ...cors.headers,
+        'Retry-After': String(seconds),
+      });
+    }
+    if (!await reservePinAttempt({ projectId, accessToken, lockId: pinLockId, keyHash: pinKeyHash, lockDoc: pinLockDoc, now })) {
+      return jsonResponse(429, { error: 'Please wait a moment, then try again.' }, { ...cors.headers, 'Retry-After': '2' });
+    }
+    const wrongDetails = () => jsonResponse(400, { error: WRONG_DETAILS }, cors.headers);
+
     let loginKeyHash: string | undefined;
     let existingChildUid: string | null = null;
 
@@ -1112,13 +1159,14 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
             const match = matches[0];
             // A parent-set PIN must never be replaced from the public child login form.
             if (match.pinHash) {
-              return jsonResponse(400, { error: 'Incorrect PIN for this child.' }, cors.headers);
+              return wrongDetails();
             }
             if (match.loginKeyHash && match.loginKeyHash !== loginKeyHash) {
-              return jsonResponse(400, { error: 'Incorrect PIN for this child.' }, cors.headers);
+              return wrongDetails();
             }
+            // With no PIN on the profile, the first one typed here must not become the PIN.
             if (!match.loginKeyHash) {
-              await commitSetChildLoginKeyHash(projectId, accessToken, match.uid, loginKeyHash);
+              return jsonResponse(400, { error: 'This profile needs a PIN. Ask your parent to choose Set PIN in Parent Monitoring.' }, cors.headers);
             }
             // Also set the new, stable PIN hash (tied to childId) so renames/age edits don't break logins.
             const pinHash = await sha256Hex(`pin:${match.uid}:${pin}`);
@@ -1132,12 +1180,11 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
     }
 
     if (!existingChildUid) {
-      return jsonResponse(404, {
-        error: 'Child profile not found. Ask your parent to create it in the Parent Portal first.',
-      }, cors.headers);
+      return wrongDetails();
     }
 
     const childUid = existingChildUid;
+    await clearPinAttempts(projectId, accessToken, pinLockId);
     await commitEnsureParentLink(projectId, accessToken, parent.uid, childUid, { name, age });
 
     const customToken = await createFirebaseCustomToken(serviceAccount, childUid);

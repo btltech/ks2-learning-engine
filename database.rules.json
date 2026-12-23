@@ -27,6 +27,28 @@
         ".write": "auth != null",
         ".validate": "newData.hasChildren(['battleId', 'createdAt'])"
       }
+    },
+    "classrooms": {
+      "$sessionId": {
+        // Only the teacher who created a live lesson can run or delete it.
+        // Pupils can read a lesson they have the ID for, and write only their
+        // own entry. Nobody can list every lesson.
+        ".read": "auth != null",
+        ".write": "auth != null && (auth.token.teacher === true || auth.token.admin === true) && (data.exists() ? data.child('teacherId').val() === auth.uid : newData.child('teacherId').val() === auth.uid) && (!newData.exists() || newData.child('teacherId').val() === auth.uid)",
+        "students": {
+          "$studentId": {
+            ".write": "auth != null && auth.uid === $studentId && root.child('classrooms').child($sessionId).child('teacherId').exists() && root.child('classrooms').child($sessionId).child('status').val() !== 'completed'",
+            ".validate": "newData.hasChildren(['id', 'name', 'score']) && newData.child('id').val() === $studentId"
+          }
+        }
+      }
+    },
+    "classroomCodes": {
+      "$code": {
+        ".read": "auth != null",
+        ".write": "auth != null && (data.exists() ? root.child('classrooms').child(data.child('sessionId').val()).child('teacherId').val() === auth.uid : root.child('classrooms').child(newData.child('sessionId').val()).child('teacherId').val() === auth.uid)",
+        ".validate": "newData.hasChildren(['sessionId', 'createdAt'])"
+      }
     }
   }
 }

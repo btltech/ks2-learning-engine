@@ -20,14 +20,17 @@ import {
   doc,
   setDoc,
   getDoc,
+  getDocFromServer,
   updateDoc,
   query,
   where,
   getDocs,
   Timestamp,
-  increment
+  increment,
+  runTransaction
 } from 'firebase/firestore';
 import { UserProfile, Difficulty } from '../types';
+import { mergeProgress, type ProgressBase, type ProgressFields } from '../utils/progressSync';
 
 const stripZeroWidth = (value: string) => value.replace(/[\u200B-\u200D\uFEFF]/g, '');
 const normalizeEmail = (email: string) => stripZeroWidth(email).trim();
@@ -293,29 +296,6 @@ export const firebaseAuthService = {
     const parentCode = typeof data?.parentCode === 'string' ? data.parentCode : '';
     if (!parentCode) throw new Error('Response missing parent code.');
     return parentCode;
-  },
-
-  /**
-   * Unlink a child from the currently signed-in parent (server-side).
-   */
-  unlinkChild: async (childId: string): Promise<void> => {
-    const firebaseUser = auth.currentUser;
-    if (!firebaseUser) throw new Error('You must be logged in.');
-    const token = await firebaseUser.getIdToken();
-
-    const resp = await fetch('/api/parent/unlink-child', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${token}`,
-      },
-      body: JSON.stringify({ childId }),
-    });
-
-    const data = await resp.json().catch(() => ({}));
-    if (!resp.ok) {
-      throw new Error(data?.error || 'Failed to unlink child.');
-    }
   },
 
   /**
@@ -729,6 +709,30 @@ export const firebaseAuthService = {
     await updateDoc(doc(db, 'users', userId), {
       ...updates,
       updatedAt: Timestamp.now(),
+    });
+  },
+
+  /**
+   * Read the signed-in learner's saved profile. Returns null if it cannot be
+   * found, and throws if the server cannot be reached.
+   */
+  fetchOwnProfile: async (userId: string): Promise<UserProfile | null> => {
+    const snapshot = await getDocFromServer(doc(db, 'users', userId));
+    return snapshot.exists() ? (snapshot.data() as UserProfile) : null;
+  },
+
+  /**
+   * Save what changed on this device on top of the latest saved progress, in
+   * one transaction, so another device's progress is never replaced.
+   */
+  saveProgress: async (userId: string, local: UserProfile, base: ProgressBase | null): Promise<ProgressFields> => {
+    const userRef = doc(db, 'users', userId);
+    return runTransaction(db, async (transaction) => {
+      const snapshot = await transaction.get(userRef);
+      if (!snapshot.exists()) throw new Error('Learner profile not found');
+      const merged = mergeProgress(snapshot.data() as UserProfile, local, base);
+      transaction.update(userRef, { ...merged, updatedAt: Timestamp.now() });
+      return merged;
     });
   },
 

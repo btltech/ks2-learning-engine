@@ -1,11 +1,12 @@
 // Cloudflare Pages Function - Parent child management (delete)
-// Deletes a child profile (best-effort):
-// - removes childId from legacy `childrenIds` array (if present)
-// - deletes users/{parentId}/children/{childId} link doc
-// - deletes users/{childId} document
-// - best-effort deletes the Firebase Auth user (localId = childId)
+// Deletes a child and everything stored about them, in this order:
+// - activity, progress, game, homework and class records (functions-shared/child-data)
+// - the Firebase Auth user (localId = childId)
+// - the parent's links to the child, then users/{childId}
+// The profile goes last so that, if a step fails, the parent can try again.
 
 import { SignJWT, createRemoteJWKSet, jwtVerify, importPKCS8 } from 'jose';
+import { deleteAuthUser, deleteChildData } from '../../../functions-shared/child-data';
 
 type PagesFunction<E = unknown> = (context: {
   request: Request;
@@ -156,19 +157,6 @@ function jsonResponse(status: number, body: unknown, headers: Record<string, str
   });
 }
 
-async function deleteFirebaseAuthUser(projectId: string, accessToken: string, uid: string): Promise<void> {
-  // Best-effort admin deletion of the auth user (does not affect Firestore).
-  const url = `https://identitytoolkit.googleapis.com/v1/projects/${encodeURIComponent(projectId)}/accounts:delete`;
-  await fetch(url, {
-    method: 'POST',
-    headers: {
-      Authorization: `Bearer ${accessToken}`,
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify({ localId: uid }),
-  }).catch(() => {});
-}
-
 export const onRequestPost: PagesFunction<Env> = async (context) => {
   const { request, env } = context;
   const cors = getCorsHeaders(request, env);
@@ -220,6 +208,9 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
       return jsonResponse(403, { error: 'You are not allowed to delete this child' }, cors.headers);
     }
 
+    await deleteChildData(projectId, accessToken, childId);
+    await deleteAuthUser(projectId, accessToken, childId);
+
     const parentDocName = `projects/${projectId}/databases/(default)/documents/users/${parentUid}`;
     const childDocName = `projects/${projectId}/databases/(default)/documents/users/${childId}`;
     const linkDocName = `projects/${projectId}/databases/(default)/documents/users/${parentUid}/children/${childId}`;
@@ -253,12 +244,10 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
       return jsonResponse(500, { error: data?.error?.message || 'Failed to delete child' }, cors.headers);
     }
 
-    // Best-effort delete auth user in the background.
-    context.waitUntil(deleteFirebaseAuthUser(projectId, accessToken, childId));
-
     return jsonResponse(200, { ok: true }, cors.headers);
-  } catch (e: any) {
-    return jsonResponse(500, { error: e?.message || 'Failed to delete child' }, cors.headers);
+  } catch (e) {
+    console.error('Child deletion did not finish:', e);
+    return jsonResponse(500, { error: 'Some information could not be deleted. Please press Delete again.' }, cors.headers);
   }
 };
 

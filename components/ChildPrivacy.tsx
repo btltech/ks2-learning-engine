@@ -24,6 +24,10 @@ const ChildPrivacy: React.FC = () => (
         on are sent to that service. We try not to send your name. AI can make mistakes, so check anything strange with
         a parent, teacher or another adult you trust.
       </p>
+      <p className="text-gray-700 mb-4">
+        If you tap a microphone button, your browser turns your voice into words. Some browsers send the sound to the
+        company that makes them to do this. We do not keep the sound. You can always type or tap instead.
+      </p>
 
       <div className="bg-amber-50 border-l-4 border-amber-500 rounded-lg p-4 my-6">
         <p className="font-bold text-amber-950">Keep private things private</p>

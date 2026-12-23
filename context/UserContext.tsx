@@ -5,6 +5,14 @@ import { UserProfile, Badge, Difficulty, QuizSession, WeeklyProgress } from '../
 import { leaderboardService } from '../services/leaderboardService';
 import { firebaseAuthService } from '../services/firebaseAuthService';
 import { hasRole } from '../utils/roles';
+import {
+  createProgressBase,
+  hasUnsavedQuizzes,
+  loadProgressBase,
+  mergeProgress,
+  storeProgressBase,
+  type ProgressBase,
+} from '../utils/progressSync';
 
 interface UserContextType {
   user: UserProfile | null;
@@ -13,6 +21,8 @@ interface UserContextType {
   setUser: (user: UserProfile) => void;
   updateAge: (age: number) => void;
   addPoints: (amount: number) => void;
+  /** Record points the server has already added, so the next save does not add them twice. */
+  markPointsSaved: (amount: number) => void;
   updateMastery: (subject: string, topic: string, score: number) => void;
   checkStreak: () => void;
   recordQuizSession: (session: QuizSession) => void;
@@ -77,6 +87,57 @@ export const UserProvider: React.FC<{ children: React.ReactNode }> = ({ children
     return migrated;
   };
 
+  // What the server held at the last sync. Null until a learner's saved profile
+  // has been read on this device. See utils/progressSync.
+  const progressBaseRef = useRef<ProgressBase | null>(null);
+  const userRef = useRef<UserProfile | null>(null);
+  userRef.current = user;
+  const savingRef = useRef(false);
+  const refreshingRef = useRef(false);
+
+  const setProgressBase = (base: ProgressBase | null) => {
+    progressBaseRef.current = base;
+    storeProgressBase(base);
+  };
+
+  // Bring in progress made on other devices, keeping anything new on this one.
+  const refreshProgress = useCallback(async (userId: string): Promise<void> => {
+    if (refreshingRef.current) return;
+    refreshingRef.current = true;
+    const base = progressBaseRef.current;
+    try {
+      const saved = await firebaseAuthService.fetchOwnProfile(userId);
+      // A save that started or finished meanwhile already merged the server copy.
+      if (!saved || savingRef.current || progressBaseRef.current !== base || userRef.current?.id !== userId) return;
+      const server = migrateUserData(saved);
+      setUser(prev => prev?.id === userId ? { ...prev, ...server, ...mergeProgress(server, prev, base) } : prev);
+      setProgressBase(createProgressBase(server));
+    } catch (e) {
+      console.warn('Unable to refresh saved progress:', e);
+    } finally {
+      refreshingRef.current = false;
+    }
+  }, []);
+
+  const saveProgress = useCallback(async (): Promise<void> => {
+    const local = userRef.current;
+    if (!local || savingRef.current) return;
+    savingRef.current = true;
+    try {
+      const saved = { ...local, ...await firebaseAuthService.saveProgress(local.id, local, progressBaseRef.current) };
+      savingRef.current = false;
+      if (userRef.current?.id !== local.id) return;
+      // Keep anything earned while the save was in progress.
+      const sent = createProgressBase(local);
+      setProgressBase(createProgressBase(saved));
+      setUser(prev => prev?.id === local.id ? { ...prev, ...mergeProgress(saved, prev, sent) } : prev);
+    } catch (e) {
+      console.warn('Progress not saved yet; it stays on this device and will be retried:', e);
+    } finally {
+      savingRef.current = false;
+    }
+  }, []);
+
   // Wait for Firebase Auth to confirm the session before trusting localStorage.
   // onAuthStateChanged fires once on startup: with a User if a valid session exists, or null
   // if the token has expired / user signed out. Only then do we hydrate from localStorage.
@@ -86,6 +147,7 @@ export const UserProvider: React.FC<{ children: React.ReactNode }> = ({ children
       if (!firebaseUser) {
         // No active Firebase session — clear any stale cached profile.
         localStorage.removeItem('ks2_user');
+        setProgressBase(null);
         setUser(null);
       } else {
         // Firebase session is valid — safe to restore the cached profile.
@@ -96,7 +158,9 @@ export const UserProvider: React.FC<{ children: React.ReactNode }> = ({ children
             // Only restore if the cached profile belongs to the authenticated user.
             if (parsedUser?.id === firebaseUser.uid) {
               const migratedUser = migrateUserData(parsedUser);
+              progressBaseRef.current = loadProgressBase(migratedUser.id);
               setUser(migratedUser);
+              if (hasRole(migratedUser, 'student')) void refreshProgress(migratedUser.id);
               if (JSON.stringify(migratedUser) !== JSON.stringify(parsedUser)) {
                 localStorage.setItem('ks2_user', JSON.stringify(migratedUser));
               }
@@ -181,48 +245,35 @@ export const UserProvider: React.FC<{ children: React.ReactNode }> = ({ children
     void refreshLinkedChildren();
   }, [user?.id, isParent, refreshLinkedChildren]);
 
-  // Persist student progress to Firestore only on key events (quiz completion).
-  // This reduces write volume vs syncing on every small UI state change.
-  const lastSyncedQuizId = useRef<string>('');
+  // Save progress after a quiz, never just because the app was opened. Each save
+  // is merged with the latest server copy (see utils/progressSync).
   useEffect(() => {
     if (!user || !isStudent) return;
+    if (!progressBaseRef.current) void refreshProgress(user.id);
+    else if (hasUnsavedQuizzes(user, progressBaseRef.current)) void saveProgress();
+  }, [user?.id, isStudent, user?.quizHistory, refreshProgress, saveProgress]);
 
-    const quizHistory = Array.isArray(user.quizHistory) ? user.quizHistory : [];
-    const lastQuiz = quizHistory.length > 0 ? quizHistory[quizHistory.length - 1] : null;
-    const lastQuizId = lastQuiz?.id || '';
-    if (!lastQuizId || lastQuizId === lastSyncedQuizId.current) return;
-
-    lastSyncedQuizId.current = lastQuizId;
-
-    const trimmedQuizHistory = quizHistory.slice(-200);
-    const updates: Partial<UserProfile> = {
-      name: user.name,
-      age: user.age,
-      avatarConfig: user.avatarConfig,
-      totalPoints: user.totalPoints,
-      unlockedItems: user.unlockedItems || [],
-      badges: user.badges || [],
-      streak: user.streak,
-      lastLoginDate: user.lastLoginDate,
-      mastery: user.mastery || {},
-      timeSpentLearning: user.timeSpentLearning || {},
-      quizHistory: trimmedQuizHistory,
-      preferredDifficulty: user.preferredDifficulty || Difficulty.Medium,
+  // A quiz finished offline is saved when the connection returns.
+  useEffect(() => {
+    const retry = () => {
+      const current = userRef.current;
+      if (!current || !hasRole(current, 'student')) return;
+      if (!progressBaseRef.current) void refreshProgress(current.id);
+      else if (hasUnsavedQuizzes(current, progressBaseRef.current)) void saveProgress();
     };
-
-    if (typeof user.weeklyGoal === 'number') updates.weeklyGoal = user.weeklyGoal;
-    if (user.weeklyProgress) updates.weeklyProgress = user.weeklyProgress;
-
-    void firebaseAuthService.updateUserProfile(user.id, updates).catch((e) => {
-      console.warn('Firestore sync failed (quiz completion):', e);
-    });
-  }, [user?.id, isStudent, user?.quizHistory]);
+    window.addEventListener('online', retry);
+    return () => window.removeEventListener('online', retry);
+  }, [refreshProgress, saveProgress]);
 
   useEffect(() => {
     localStorage.setItem('ks2_settings', JSON.stringify(settings));
   }, [settings]);
 
   const setUserProfile = (userProfile: UserProfile) => {
+    // A new sign-in delivers the server's copy, so later changes are measured from it.
+    if (userRef.current?.id !== userProfile.id) {
+      setProgressBase(hasRole(userProfile, 'student') ? createProgressBase(migrateUserData(userProfile)) : null);
+    }
     setUser(userProfile);
   };
 
@@ -242,6 +293,7 @@ export const UserProvider: React.FC<{ children: React.ReactNode }> = ({ children
     } finally {
       setUser(null);
       localStorage.removeItem('ks2_user');
+      setProgressBase(null);
       sessionStorage.removeItem('email_verify_banner_dismissed');
       setSelectedChildId(null);
       setLinkedChildren([]);
@@ -251,6 +303,11 @@ export const UserProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const addPoints = (amount: number) => {
     if (!user) return;
     setUser(prev => prev ? { ...prev, totalPoints: prev.totalPoints + amount } : null);
+  };
+
+  const markPointsSaved = (amount: number) => {
+    const base = progressBaseRef.current;
+    if (base) setProgressBase({ ...base, totalPoints: base.totalPoints + amount });
   };
 
   const updateMastery = (subject: string, topic: string, score: number) => {
@@ -516,6 +573,7 @@ export const UserProvider: React.FC<{ children: React.ReactNode }> = ({ children
       setUser: setUserProfile, 
       updateAge, 
       addPoints, 
+      markPointsSaved,
       updateMastery, 
       checkStreak,
       recordQuizSession,
