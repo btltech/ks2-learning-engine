@@ -100,6 +100,18 @@ const generateSessionCode = (): string => {
   return code;
 };
 
+// Realtime Database rejects `undefined` and drops empty lists and objects, so
+// clean values on the way in and restore the missing ones on the way out.
+const withoutUndefined = <T>(value: T): T => JSON.parse(JSON.stringify(value)) as T;
+
+const restoreSession = (value: ClassroomSession): ClassroomSession => ({
+  ...value,
+  questions: (value.questions || []).map((question) => ({ ...question, options: question.options || [] })),
+  students: Object.fromEntries(
+    Object.entries(value.students || {}).map(([id, student]) => [id, { ...student, answers: student.answers || [] }]),
+  ),
+});
+
 class ClassroomService {
   private currentSessionId: string | null = null;
   private sessionListeners: Map<string, Unsubscribe> = new Map();
@@ -148,7 +160,7 @@ class ClassroomService {
 
     // Save to Firebase
     const sessionRef = ref(db, `classrooms/${sessionId}`);
-    await set(sessionRef, session);
+    await set(sessionRef, withoutUndefined(session));
 
     // Create code lookup
     const codeRef = ref(db, `classroomCodes/${sessionCode}`);
@@ -188,7 +200,7 @@ class ClassroomService {
       return null;
     }
 
-    const session: ClassroomSession = sessionSnapshot.val();
+    const session = restoreSession(sessionSnapshot.val());
 
     // Check if session allows joining
     if (session.status === 'completed') {
@@ -221,7 +233,7 @@ class ClassroomService {
 
     // Return updated session
     const updatedSnapshot = await get(sessionRef);
-    return updatedSnapshot.val();
+    return updatedSnapshot.exists() ? restoreSession(updatedSnapshot.val()) : null;
   }
 
   /**
@@ -251,7 +263,7 @@ class ClassroomService {
     
     if (!snapshot.exists()) return false;
     
-    const session: ClassroomSession = snapshot.val();
+    const session = restoreSession(snapshot.val());
     const nextIndex = session.currentQuestionIndex + 1;
 
     if (nextIndex >= session.questions.length) {
@@ -281,7 +293,7 @@ class ClassroomService {
     
     if (!snapshot.exists()) return;
     
-    const session: ClassroomSession = snapshot.val();
+    const session = restoreSession(snapshot.val());
     const newStatus = session.status === 'paused' ? 'active' : 'paused';
     
     await update(sessionRef, { status: newStatus });
@@ -301,7 +313,7 @@ class ClassroomService {
     const studentRef = ref(db, `classrooms/${sessionId}/students/${studentId}`);
     const snapshot = await get(studentRef);
     
-    if (!snapshot.exists()) return;
+    if (!snapshot.exists()) throw new Error('You are no longer in this lesson.');
     
     const student: ClassroomStudent = snapshot.val();
     
@@ -328,7 +340,7 @@ class ClassroomService {
     
     const unsubscribe = onValue(sessionRef, (snapshot) => {
       if (snapshot.exists()) {
-        callback(snapshot.val());
+        callback(restoreSession(snapshot.val()));
       } else {
         callback(null);
       }
@@ -366,7 +378,7 @@ class ClassroomService {
     
     if (!snapshot.exists()) return null;
     
-    const session: ClassroomSession = snapshot.val();
+    const session = restoreSession(snapshot.val());
     const leaderboard = this.getLeaderboard(session);
     
     return {
@@ -398,15 +410,17 @@ class ClassroomService {
     const snapshot = await get(sessionRef);
     
     if (snapshot.exists()) {
-      const session: ClassroomSession = snapshot.val();
+      const session = restoreSession(snapshot.val());
       
       await update(sessionRef, {
         status: 'completed',
         completedAt: Date.now(),
       });
 
-      // Remove code lookup
+      // The lesson holds children's names and scores, so delete it when it ends.
+      // Pupils already on the results screen keep their own copy until they leave.
       await remove(ref(db, `classroomCodes/${session.sessionCode}`));
+      await remove(sessionRef);
     }
 
     // Cleanup listener

@@ -87,6 +87,11 @@ const PrivacyPolicy: React.FC = () => {
           summaries such as mastery percentages or recent quiz totals. We do not intentionally include a child's name
           in Gemini prompts. AI output is automatically checked where supported but can still be incomplete or wrong.
         </p>
+        <p className="text-gray-700 mb-3">
+          Voice input is optional. The browser asks permission before the microphone is used, and the browser's own
+          speech service turns speech into text. Some browsers, including Google Chrome, send the sound to their
+          provider to do this. We do not receive or store the sound recording.
+        </p>
         <p className="text-gray-700 mb-4">
           Do not enter contact details, school details, passwords, codes, health information or other private information
           into MiRa. A child should show a worrying or clearly incorrect response to a trusted adult and report it to us.

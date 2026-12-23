@@ -159,7 +159,8 @@ class RealtimeBattleService {
     try {
       const battleRef = ref(database, `battles/${battleId}`);
       console.log('[RealtimeBattle] Saving battle to:', `battles/${battleId}`);
-      await set(battleRef, battle);
+      // Realtime Database rejects `undefined`, which optional question fields can hold.
+      await set(battleRef, JSON.parse(JSON.stringify(battle)));
       console.log('[RealtimeBattle] Battle saved successfully');
 
       // Also create a lookup by battle code for easy joining
@@ -466,30 +467,6 @@ class RealtimeBattleService {
   }
 
   /**
-   * Find battles waiting for opponents
-   */
-  async findOpenBattles(): Promise<RealtimeBattle[]> {
-    const battlesRef = ref(database, 'battles');
-    const snapshot = await get(battlesRef);
-    
-    if (!snapshot.exists()) return [];
-
-    const battles: RealtimeBattle[] = [];
-    const now = Date.now();
-    const maxAge = 5 * 60 * 1000; // 5 minutes
-
-    snapshot.forEach((child) => {
-      const battle = child.val() as RealtimeBattle;
-      // Only show battles that are waiting and not too old
-      if (battle.status === 'waiting' && (now - battle.createdAt) < maxAge) {
-        battles.push(battle);
-      }
-    });
-
-    return battles.sort((a, b) => b.createdAt - a.createdAt);
-  }
-
-  /**
    * Leave/cancel a battle
    */
   async leaveBattle(battleId: string, playerId: string): Promise<void> {
@@ -507,28 +484,39 @@ class RealtimeBattleService {
       this.battleListeners.delete(battleId);
     }
 
-    // If host leaves waiting room, cancel the battle
-    if (battle.host.id === playerId && battle.status === 'waiting') {
-      await update(battleRef, { status: 'cancelled' });
-      // Also remove the battle code lookup
-      const codeRef = ref(database, `battleCodes/${battle.battleCode}`);
-      await remove(codeRef);
+    const isHost = battle.host.id === playerId;
+    const me = isHost ? battle.host : battle.challenger;
+    const opponent = isHost ? battle.challenger : battle.host;
+    const finished = (me?.currentQuestion || 0) >= (battle.questions || []).length;
+    const opponentGone = !opponent || opponent.id === 'mira_bot' || opponent.isConnected === false;
+
+    // Stop presence updates so they cannot write to the battle after it is deleted.
+    this.currentBattleId = null;
+    await onDisconnect(ref(database, `battles/${battleId}/${isHost ? 'host' : 'challenger'}`)).cancel();
+
+    // A battle holds children's names, so whoever leaves last deletes it.
+    if (battle.status === 'completed' || battle.status === 'cancelled' || opponentGone || (isHost && battle.status === 'waiting')) {
+      await remove(ref(database, `battleCodes/${battle.battleCode}`));
+      await remove(battleRef);
     }
     // If challenger leaves, remove them
-    else if (battle.challenger?.id === playerId && battle.status === 'ready') {
-      await update(battleRef, { 
-        challenger: null, 
-        status: 'waiting' 
+    else if (!isHost && battle.status === 'ready') {
+      await update(battleRef, {
+        challenger: null,
+        status: 'waiting',
       });
     }
-    // If battle is in progress, mark as forfeit
-    else if (battle.status === 'in_progress') {
-      const winnerId = battle.host.id === playerId ? battle.challenger?.id : battle.host.id;
+    // Leaving before answering every question is a forfeit
+    else if (battle.status === 'in_progress' && !finished) {
       await update(battleRef, {
         status: 'completed',
         completedAt: Date.now(),
-        winnerId,
+        winnerId: opponent.id,
       });
+    }
+    // Finished first: show as gone, so the other player deletes the battle.
+    else if (me) {
+      await update(ref(database, `battles/${battleId}/${isHost ? 'host' : 'challenger'}`), { isConnected: false });
     }
 
     if (this.currentBattleId === battleId) {
@@ -558,32 +546,6 @@ class RealtimeBattleService {
     const battleRef = ref(database, `battles/${battleId}`);
     const snapshot = await get(battleRef);
     return snapshot.exists() ? snapshot.val() : null;
-  }
-
-  /**
-   * Clean up old battles (call periodically)
-   */
-  async cleanupOldBattles(): Promise<void> {
-    const battlesRef = ref(database, 'battles');
-    const snapshot = await get(battlesRef);
-    
-    if (!snapshot.exists()) return;
-
-    const now = Date.now();
-    const maxAge = 24 * 60 * 60 * 1000; // 24 hours
-
-    const deletePromises: Promise<void>[] = [];
-
-    snapshot.forEach((child) => {
-      const battle = child.val() as RealtimeBattle;
-      if ((now - battle.createdAt) > maxAge) {
-        deletePromises.push(remove(child.ref));
-        deletePromises.push(remove(ref(database, `battleCodes/${battle.battleCode}`)));
-      }
-    });
-
-    await Promise.all(deletePromises);
-    console.log(`[RealtimeBattle] Cleaned up ${deletePromises.length / 2} old battles`);
   }
 
   /**

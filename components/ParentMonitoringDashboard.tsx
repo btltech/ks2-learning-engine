@@ -127,11 +127,6 @@ const ParentMonitoringDashboard: React.FC<ParentMonitoringDashboardProps> = ({ o
     return child;
   };
 
-  const handleUnlinkChild = async (childId: string) => {
-    await firebaseAuthService.unlinkChild(childId);
-    await refreshLinkedChildren();
-  };
-
   const handleDeleteChild = async (childId: string) => {
     await firebaseAuthService.deleteChild(childId);
     await refreshLinkedChildren();
@@ -264,7 +259,6 @@ const ParentMonitoringDashboard: React.FC<ParentMonitoringDashboardProps> = ({ o
           onCreateChild={handleCreateChild}
           onSetChildPin={handleSetChildPin}
           onRenameChild={handleRenameChild}
-          onUnlinkChild={handleUnlinkChild}
           onDeleteChild={handleDeleteChild}
         />
 

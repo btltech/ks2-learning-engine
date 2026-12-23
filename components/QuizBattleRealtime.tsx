@@ -16,7 +16,7 @@ interface QuizBattleProps {
   onComplete: (won: boolean, points: number) => void;
 }
 
-type BattleView = 'menu' | 'create' | 'join' | 'browse' | 'waiting' | 'countdown' | 'battle' | 'results';
+type BattleView = 'menu' | 'create' | 'join' | 'waiting' | 'countdown' | 'battle' | 'results';
 
 // Transform QuizQuestion to have numeric correctAnswer index
 interface BattleQuestion extends Omit<QuizQuestion, 'correctAnswer'> {
@@ -32,7 +32,6 @@ export const QuizBattleMode: React.FC<QuizBattleProps> = ({ onClose, onComplete 
   const [battleCode, setBattleCode] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
-  const [openBattles, setOpenBattles] = useState<RealtimeBattle[]>([]);
   
   // Battle state
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
@@ -76,6 +75,8 @@ export const QuizBattleMode: React.FC<QuizBattleProps> = ({ onClose, onComplete 
       battle.id,
       (updatedBattle) => {
         if (!updatedBattle) {
+          // The other player left the finished battle, which deletes it. Keep the results on screen.
+          if (view === 'results') return;
           console.log('[QuizBattle] Battle was deleted or cancelled');
           setError('Battle was cancelled');
           setView('menu');
@@ -369,50 +370,6 @@ export const QuizBattleMode: React.FC<QuizBattleProps> = ({ onClose, onComplete 
     }
   };
 
-  // Join a battle from the browser
-  const handleJoinFromBrowse = async (battleToJoin: RealtimeBattle) => {
-    setLoading(true);
-    setError(null);
-    botModeRef.current = false;
-
-    try {
-      const joinedBattle = await realtimeBattleService.joinBattle(
-        battleToJoin.battleCode,
-        myPlayerId,
-        myPlayerName,
-        '#EC4899'
-      );
-
-      if (joinedBattle) {
-        setBattle(joinedBattle);
-        setLocalQuestions(transformQuestions(joinedBattle.questions));
-        setView('waiting');
-
-        setTimeout(async () => {
-          await realtimeBattleService.setPlayerReady(joinedBattle.id, myPlayerId);
-        }, 1000);
-      } else {
-        setError('Could not join this battle');
-        loadOpenBattles(); // Refresh list
-      }
-    } catch {
-      setError('Failed to join battle');
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  // Load open battles
-  const loadOpenBattles = async () => {
-    try {
-      const battles = await realtimeBattleService.findOpenBattles();
-      // Filter out my own battles
-      setOpenBattles(battles.filter(b => b.host.id !== myPlayerId));
-    } catch (err) {
-      console.error('[QuizBattle] Load open battles error:', err);
-    }
-  };
-
   // Move to next question
   const handleNextQuestion = () => {
     if (!battle || !localQuestions.length) return;
@@ -427,11 +384,21 @@ export const QuizBattleMode: React.FC<QuizBattleProps> = ({ onClose, onComplete 
     }
   };
 
-  // Leave battle
-  const handleLeaveBattle = async () => {
-    if (battle) {
-      await realtimeBattleService.leaveBattle(battle.id, myPlayerId);
+  const activeBattleRef = useRef<{ battleId: string; playerId: string } | null>(null);
+  activeBattleRef.current = battle ? { battleId: battle.id, playerId: activeBattleRef.current?.playerId || myPlayerId } : null;
+
+  const leaveActiveBattle = () => {
+    const active = activeBattleRef.current;
+    activeBattleRef.current = null;
+    if (active) {
+      void realtimeBattleService.leaveBattle(active.battleId, active.playerId)
+        .catch((err) => console.warn('[QuizBattle] Could not leave the battle cleanly:', err));
     }
+  };
+
+  // Leave battle
+  const handleLeaveBattle = () => {
+    leaveActiveBattle();
     setBattle(null);
     setView('menu');
   };
@@ -445,6 +412,7 @@ export const QuizBattleMode: React.FC<QuizBattleProps> = ({ onClose, onComplete 
       if (timerRef.current) {
         clearInterval(timerRef.current);
       }
+      leaveActiveBattle();
     };
   }, []);
 
@@ -490,16 +458,6 @@ export const QuizBattleMode: React.FC<QuizBattleProps> = ({ onClose, onComplete 
             </button>
 
             <button
-              onClick={() => {
-                loadOpenBattles();
-                setView('browse');
-              }}
-              className="w-full bg-blue-100 text-blue-700 font-bold py-4 rounded-xl hover:bg-blue-200 transition-colors"
-            >
-              🔍 Find Open Battles
-            </button>
-
-            <button
               onClick={() => setView('join')}
               className="w-full bg-gray-100 text-gray-900 font-bold py-4 rounded-xl hover:bg-gray-200 transition-colors"
             >
@@ -523,61 +481,6 @@ export const QuizBattleMode: React.FC<QuizBattleProps> = ({ onClose, onComplete 
           )}
 
           <BattleStats userId={myPlayerId} />
-        </div>
-      </BattleModal>
-    );
-  }
-
-  // Browse Open Battles
-  if (view === 'browse') {
-    return (
-      <BattleModal onClose={() => setView('menu')} title="Find Battles">
-        <div className="py-4">
-          <button
-            onClick={loadOpenBattles}
-            className="w-full mb-4 text-purple-600 hover:text-purple-800"
-          >
-            🔄 Refresh
-          </button>
-
-          {openBattles.length === 0 ? (
-            <div className="text-center py-8">
-              <div className="text-4xl mb-4">🔍</div>
-              <p className="text-gray-600">No open battles right now</p>
-              <p className="text-sm text-gray-500 mt-2">
-                Create your own battle and share the code!
-              </p>
-            </div>
-          ) : (
-            <div className="space-y-3">
-              {openBattles.map((b) => (
-                <div
-                  key={b.id}
-                  className="bg-gray-50 rounded-xl p-4 flex justify-between items-center"
-                >
-                  <div>
-                    <div className="font-bold text-gray-900">{b.host.name}</div>
-                    <div className="text-sm text-gray-500">
-                      {b.subject} • {b.difficulty}
-                    </div>
-                  </div>
-                  <button
-                    onClick={() => handleJoinFromBrowse(b)}
-                    disabled={loading}
-                    className="bg-purple-600 text-white px-4 py-2 rounded-lg hover:bg-purple-700 disabled:opacity-50"
-                  >
-                    Join
-                  </button>
-                </div>
-              ))}
-            </div>
-          )}
-
-          {error && (
-            <div className="bg-red-100 text-red-700 p-3 rounded-lg mt-4">
-              {error}
-            </div>
-          )}
         </div>
       </BattleModal>
     );
@@ -878,6 +781,7 @@ export const QuizBattleMode: React.FC<QuizBattleProps> = ({ onClose, onComplete 
               onClick={() => {
                 addPoints(pointsEarned);
                 onComplete(won, pointsEarned);
+                leaveActiveBattle();
                 setBattle(null);
                 setView('menu');
                 setCurrentQuestionIndex(0);

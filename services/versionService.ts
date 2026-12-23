@@ -119,11 +119,12 @@ export class VersionService {
         );
       }
 
-      // Clear localStorage (except user data)
-      const keysToPreserve = ['ks2_user', 'ks2_settings'];
-      const allKeys = Object.keys(localStorage);
-      allKeys.forEach(key => {
-        if (!keysToPreserve.includes(key)) {
+      // Clear cached content only. Everything else under `ks2_` belongs to the
+      // child (progress, rewards, display settings), and `firebase:` keeps them signed in.
+      Object.keys(localStorage).forEach(key => {
+        const isCachedContent = key.startsWith('ks2_cloud_topic_questions');
+        const belongsToUser = key.startsWith('ks2_') || key.startsWith('firebase:');
+        if (isCachedContent || !belongsToUser) {
           localStorage.removeItem(key);
         }
       });
