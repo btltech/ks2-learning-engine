@@ -37,6 +37,12 @@ describe('question quality controls', () => {
     expect(applyQuestionQualityControls(question)).toBeNull();
   });
 
+  it('leaves out questions about a graph, chart or sound clip that is not there', () => {
+    for (const id of ['mat-stat-mirllyed-2', 'mat-stat-mirlmjzn-2', 'mus-list-mirka3a0-3', 'mat-stat-mirln62s-3']) {
+      expect(applyQuestionQualityControls({ ...baseQuestion, id })).toBeNull();
+    }
+  });
+
   it('quarantines duplicate options and unresolvable answers', () => {
     expect(applyQuestionQualityControls({
       ...baseQuestion,

@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { render } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
-import { getPageMeta, isKnownPath, PUBLIC_PAGES, usePageMeta } from './pageMeta';
+import { ACCOUNT_ACTION_PATH, ACCOUNT_SECTIONS, getPageMeta, isKnownPath, PUBLIC_PAGES, usePageMeta } from './pageMeta';
 
 const Page = ({ path }: { path: string }) => { usePageMeta(path); return null; };
 
@@ -19,6 +19,19 @@ describe('page titles and addresses', () => {
     expect(routes.length).toBeGreaterThan(30);
     expect(routes.filter((route) => !isKnownPath(route))).toEqual([]);
     expect(isKnownPath('/nothing-here')).toBe(false);
+  });
+
+  it('tells the host about every address, so none of them answers "not found"', () => {
+    const rules = readFileSync('public/_redirects', 'utf8').split('\n').filter((line) => line.startsWith('/'));
+    expect(rules.every((rule) => rule.endsWith(' / 200'))).toBe(true);
+    const served = rules.map((rule) => rule.split(' ')[0]);
+    const expected = [
+      ACCOUNT_ACTION_PATH, ...Object.keys(PUBLIC_PAGES),
+      ...[...ACCOUNT_SECTIONS].map((section) => (section === 'subject' ? '/subject/*' : `/${section}`)), '/art-studio/*',
+    ];
+    expect([...served].sort()).toEqual([...expected].sort());
+    const deepRoutes = [...readFileSync('App.tsx', 'utf8').matchAll(/<Route path="(\/[^"/]+\/)[^"]*"/g)].map((match) => `${match[1]}*`);
+    expect(deepRoutes.filter((route) => !served.includes(route))).toEqual([]);
   });
 
   it('lists every public page in the sitemap, and nothing private', () => {
