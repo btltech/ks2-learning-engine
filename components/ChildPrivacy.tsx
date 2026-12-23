@@ -2,7 +2,7 @@ import React from 'react';
 import InfoPage from './InfoPage';
 
 const ChildPrivacy: React.FC = () => (
-  <InfoPage title="Privacy for Children" emoji="🌱" lastUpdated="August 10, 2026">
+  <InfoPage title="Privacy for Children" emoji="🌱" lastUpdated="23 December 2026">
     <div className="prose max-w-none text-lg leading-relaxed">
       <div className="bg-blue-50 border border-blue-200 rounded-xl p-5 mb-6">
         <p className="font-bold text-blue-950 mb-2">The short version</p>
@@ -40,8 +40,8 @@ const ChildPrivacy: React.FC = () => (
       <h2 className="text-2xl font-bold text-gray-900 mt-6 mb-3">Who can see your learning?</h2>
       <p className="text-gray-700 mb-4">
         Your parent can see the progress saved to your profile. If you join a class, your teacher can see the class
-        information needed to support learning. Other learners may see a limited name or alias during a class activity,
-        quiz battle or leaderboard, but there is no public messaging or public profile.
+        information needed to support learning. Other learners may see a limited name or alias during a class activity
+        or quiz battle, but there is no public messaging or public profile.
       </p>
 
       <h2 className="text-2xl font-bold text-gray-900 mt-6 mb-3">You can ask questions about your data</h2>

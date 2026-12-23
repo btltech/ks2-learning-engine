@@ -414,7 +414,7 @@ export const PhysicalEducationQuestions: BankQuestion[] = [
 {
     id: 'phy-gymn-mirhdw3s-2',
     question: "Which factor is most important for maintaining control during a high jump?",
-    options: ["Speed of the run‑up","Proper take‑off angle","Jumping height","The color of your sportswear"],
+    options: ["Speed of the run‑up","Proper take‑off angle","Jumping height","The colour of your sportswear"],
     correctAnswer: "Proper take‑off angle",
     explanation: "A good take‑off angle lets you lift off smoothly and stay in control. Excellent understanding of technique!",
     questionType: QuestionType.MultipleChoice,
@@ -568,7 +568,7 @@ export const PhysicalEducationQuestions: BankQuestion[] = [
 {
     id: 'phy-outd-mirhfcjg-0',
     question: "What should you do before starting a team obstacle course?",
-    options: ["Run around the track first","Ask each teammate to share their favorite song","Plan a quick warm‑up and check safety rules","Jump over the hurdles without looking"],
+    options: ["Run around the track first","Ask each teammate to share their favourite song","Plan a quick warm‑up and check safety rules","Jump over the hurdles without looking"],
     correctAnswer: "Plan a quick warm‑up and check safety rules",
     explanation: "A good warm‑up helps your muscles get ready, and checking safety rules keeps everyone safe. Great planning!",
     questionType: QuestionType.MultipleChoice,
@@ -749,7 +749,7 @@ export const PhysicalEducationQuestions: BankQuestion[] = [
   },
 {
     id: 'phy-eval-mirhgoor-0',
-    question: "After your last football drill, you ran 50 meters in 12 seconds. This week you completed the same distance in 10 seconds. What does this show about your performance?",
+    question: "After your last football drill, you ran 50 metres in 12 seconds. This week you completed the same distance in 10 seconds. What does this show about your performance?",
     options: ["You are slower now.","Your speed has improved.","The ball was heavier.","You used more energy."],
     correctAnswer: "Your speed has improved.",
     explanation: "Running the same distance in less time means you have become faster. Well done on showing improvement!",
@@ -1268,7 +1268,7 @@ export const PhysicalEducationQuestions: BankQuestion[] = [
 {
     id: 'phy-game-mirkhpsp-1',
     question: "In netball, what is the main rule about where a player can stand during a shot?",
-    options: ["They must stay behind the goal line","They can stand anywhere on the court","They must be standing still","They have to cross the center circle"],
+    options: ["They must stay behind the goal line","They can stand anywhere on the court","They must be standing still","They have to cross the centre circle"],
     correctAnswer: "They must stay behind the goal line",
     explanation: "The shooter must keep their feet behind the line when taking a shot. Great attention!",
     questionType: QuestionType.MultipleChoice,
@@ -2541,9 +2541,9 @@ export const PhysicalEducationQuestions: BankQuestion[] = [
   },
 {
     id: 'phy-eval-mirkomz3-5',
-    question: "If your longest jump increased from 1.5 meters to 2 meters, what does that mean?",
-    options: ["You jumped shorter","Your jump stayed the same","You improved by 0.5 meters","You didn't jump"],
-    correctAnswer: "You improved by 0.5 meters",
+    question: "If your longest jump increased from 1.5 metres to 2 metres, what does that mean?",
+    options: ["You jumped shorter","Your jump stayed the same","You improved by 0.5 metres","You didn't jump"],
+    correctAnswer: "You improved by 0.5 metres",
     explanation: "A longer distance means you have made progress and performed better than before. Keep jumping higher!",
     questionType: QuestionType.MultipleChoice,
     cognitiveLevel: CognitiveLevel.Apply,
@@ -2922,7 +2922,7 @@ export const PhysicalEducationQuestions: BankQuestion[] = [
     question: "Which stroke uses a simultaneous arm pull with a frog‑like kick?",
     options: ["Front crawl","Backstroke","Breaststroke","Butterfly"],
     correctAnswer: "Breaststroke",
-    explanation: "The breaststroke combines a synchronized arm pull and a frog kick, making it distinct from other strokes.",
+    explanation: "The breaststroke combines a synchronised arm pull and a frog kick, making it distinct from other strokes.",
     questionType: QuestionType.MultipleChoice,
     cognitiveLevel: CognitiveLevel.Understand,
     subject: 'Physical Education',

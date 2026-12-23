@@ -209,7 +209,7 @@ export default function ProgressChart({ subject, days = 30 }: Props) {
               <li className="flex items-start gap-2">
                 <span className="text-orange-600">•</span>
                 <span>
-                  Keep practicing! Try reviewing topics you found challenging
+                  Keep practising! Try reviewing topics you found challenging
                 </span>
               </li>
             )}

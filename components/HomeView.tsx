@@ -366,13 +366,13 @@ const HomeView: React.FC<HomeViewProps> = ({
             </SectionCard>
 
             {/* Customization */}
-            <SectionCard title="✨ Personalize" subtitle="Make it yours!">
+            <SectionCard title="✨ Personalise" subtitle="Make it yours!">
               <div className="grid grid-cols-2 gap-3">
                 {onOpenAvatarCustomization && (
                   <ActionCard
                     icon="🎨"
                     label="Avatar"
-                    description="Customize your look"
+                    description="Customise your look"
                     onClick={onOpenAvatarCustomization}
                     gradient={GRADIENTS.indigo}
                   />

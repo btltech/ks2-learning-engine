@@ -5,6 +5,9 @@ interface QuestionOverride {
   quarantineReason?: string;
 }
 
+const UNNAMED_PLACE = 'The question is about a town that is never named, so its answer cannot be known.';
+const MISSING_MATERIAL = 'The question refers to a story, recording or chart that is not shown.';
+
 /**
  * Non-destructive corrections keyed by stable question ID. The original bank
  * files and Firestore documents remain untouched, so every change is auditable
@@ -32,6 +35,112 @@ const QUESTION_OVERRIDES: Record<string, QuestionOverride> = {
   },
   'geo-geog-mirjsgom-4': {
     quarantineReason: 'This tests an internal curriculum code rather than a child’s geographical knowledge.',
+  },
+
+  // Questions about a town that is never named.
+  'his-loca-mirgx953-0': { quarantineReason: UNNAMED_PLACE },
+  'his-loca-mirgxkq5-0': { quarantineReason: UNNAMED_PLACE },
+  'his-loca-mirgxkq5-2': { quarantineReason: UNNAMED_PLACE },
+  'his-loca-mirgxkq5-3': { quarantineReason: UNNAMED_PLACE },
+  'his-loca-mirgxuxw-0': { quarantineReason: UNNAMED_PLACE },
+  'his-loca-mirgxuxw-1': { quarantineReason: UNNAMED_PLACE },
+  'his-loca-mirjujqf-0': { quarantineReason: UNNAMED_PLACE },
+  'his-loca-mirjujqf-2': { quarantineReason: UNNAMED_PLACE },
+  'his-loca-mirjujqf-4': { quarantineReason: UNNAMED_PLACE },
+  'his-loca-mirjujqf-5': { quarantineReason: UNNAMED_PLACE },
+  'his-loca-mirjv4z3-0': { quarantineReason: UNNAMED_PLACE },
+  'his-loca-mirjv4z3-1': { quarantineReason: UNNAMED_PLACE },
+  'his-loca-mirjv4z3-2': { quarantineReason: UNNAMED_PLACE },
+  'his-loca-mirjv4z3-3': { quarantineReason: UNNAMED_PLACE },
+  'his-loca-mirjv4z3-4': { quarantineReason: UNNAMED_PLACE },
+  'his-loca-mirjv4z3-5': { quarantineReason: UNNAMED_PLACE },
+  'his-loca-mirjv4z3-6': { quarantineReason: UNNAMED_PLACE },
+  'his-loca-mirjvlp3-0': { quarantineReason: UNNAMED_PLACE },
+  'his-loca-mirjvlp3-2': { quarantineReason: UNNAMED_PLACE },
+  'his-loca-mirjvlp3-3': { quarantineReason: UNNAMED_PLACE },
+  'his-loca-mirjvlp3-4': { quarantineReason: UNNAMED_PLACE },
+  'his-loca-mirjvlp3-5': { quarantineReason: UNNAMED_PLACE },
+  'his-loca-mirjujqf-3': {
+    patch: { question: 'Which activity would help you learn more about a town’s history?' },
+  },
+
+  // Questions about a story, recording or chart that the child is never given.
+  'lan-list-mirgzj56-0': { quarantineReason: MISSING_MATERIAL },
+  'lan-list-mirgzj56-1': { quarantineReason: MISSING_MATERIAL },
+  'lan-list-mirgzj56-3': { quarantineReason: MISSING_MATERIAL },
+  'lan-list-mirgzvoi-0': { quarantineReason: MISSING_MATERIAL },
+  'lan-list-mirjxnit-0': { quarantineReason: MISSING_MATERIAL },
+  'lan-list-mirjxnit-1': { quarantineReason: MISSING_MATERIAL },
+  'lan-list-mirjxnit-3': { quarantineReason: MISSING_MATERIAL },
+  'lan-list-mirjxnit-4': { quarantineReason: MISSING_MATERIAL },
+  'lan-list-mirjy88m-0': { quarantineReason: MISSING_MATERIAL },
+  'lan-list-mirjy88m-1': { quarantineReason: MISSING_MATERIAL },
+  'lan-list-mirjy88m-2': { quarantineReason: MISSING_MATERIAL },
+  'lan-list-mirjy88m-3': { quarantineReason: MISSING_MATERIAL },
+  'lan-list-mirjy88m-4': { quarantineReason: MISSING_MATERIAL },
+  'lan-list-mirjy88m-6': { quarantineReason: MISSING_MATERIAL },
+  'lan-list-mirjy88m-7': { quarantineReason: MISSING_MATERIAL },
+  'lan-list-mirjyqbd-0': { quarantineReason: MISSING_MATERIAL },
+  'lan-list-mirjyqbd-1': { quarantineReason: MISSING_MATERIAL },
+  'lan-list-mirjyqbd-2': { quarantineReason: MISSING_MATERIAL },
+  'lan-list-mirjyqbd-3': { quarantineReason: MISSING_MATERIAL },
+  'lan-list-mirjyqbd-4': { quarantineReason: MISSING_MATERIAL },
+  'lan-read-mirh1pkn-0': { quarantineReason: MISSING_MATERIAL },
+  'lan-read-mirh1pkn-1': { quarantineReason: MISSING_MATERIAL },
+  'lan-read-mirh1pkn-3': { quarantineReason: MISSING_MATERIAL },
+  'lan-read-mirh1ydq-0': { quarantineReason: MISSING_MATERIAL },
+  'lan-read-mirh1ydq-1': { quarantineReason: MISSING_MATERIAL },
+  'lan-read-mirk1amz-0': { quarantineReason: MISSING_MATERIAL },
+  'lan-read-mirk1amz-1': { quarantineReason: MISSING_MATERIAL },
+  'lan-read-mirk1amz-3': { quarantineReason: MISSING_MATERIAL },
+  'lan-read-mirk1amz-4': { quarantineReason: MISSING_MATERIAL },
+  'lan-read-mirk1amz-6': { quarantineReason: MISSING_MATERIAL },
+  'lan-read-mirk1amz-7': { quarantineReason: MISSING_MATERIAL },
+  'lan-read-mirk1qxt-0': { quarantineReason: MISSING_MATERIAL },
+  'lan-read-mirk1qxt-2': { quarantineReason: MISSING_MATERIAL },
+  'lan-read-mirk1qxt-3': { quarantineReason: MISSING_MATERIAL },
+  'lan-read-mirk1qxt-4': { quarantineReason: MISSING_MATERIAL },
+  'lan-read-mirk1qxt-5': { quarantineReason: MISSING_MATERIAL },
+  'eng-read-mirib51q-2': { quarantineReason: MISSING_MATERIAL },
+  'mat-stat-miri0buf-1': { quarantineReason: MISSING_MATERIAL },
+  'mat-stat-mirllyed-0': { quarantineReason: MISSING_MATERIAL },
+  'mat-stat-mirllyed-5': { quarantineReason: MISSING_MATERIAL },
+
+  // Questions whose stored answer was wrong.
+  'art-arth-mirgilor-3': {
+    quarantineReason: 'Frank Lloyd Wright was American, and the Guggenheim Museum is in New York, not Arizona.',
+  },
+  'sci-ligh-mirkwaqt-0': { quarantineReason: 'Looking at a bright light does not make you “see a shadow”.' },
+  'geo-geog-mirjsgom-3': { quarantineReason: 'A 120 m hill is not a mountain peak.' },
+  'eng-read-miriaqn4-0': {
+    patch: {
+      question: 'In the story “The Three Little Pigs”, what did the second pig use to build his house?',
+      options: ['Sticks', 'Straw', 'Bricks', 'Stone'],
+      explanation: 'The first pig used straw, the second used sticks and the third used bricks.',
+    },
+  },
+  'eng-read-mirm3xlu-1': {
+    patch: {
+      question: 'The night sky showed only a crescent moon. What does “crescent” mean?',
+      options: ['A full circle', 'A thin curved shape', 'A dark spot', 'An explosion'],
+      correctAnswer: 'A thin curved shape',
+      explanation: 'A crescent is a thin curved shape, like the Moon just after a new moon.',
+    },
+  },
+  'e-rc-01': { patch: { question: 'Who is the main character in a story?', options: ['The person the story is mostly about', 'Always the villain', 'Always the narrator', 'Someone mentioned once'], correctAnswer: 'The person the story is mostly about' } },
+  'mat-meas-mirlifyk-3': {
+    patch: { question: 'True or False: 7 o’clock in the morning is written as 07:00 on a 24-hour clock.' },
+  },
+  'geo-geog-mirjr9jr-2': {
+    patch: { question: 'True or False: Walking around your school and drawing a sketch map is a kind of fieldwork.' },
+  },
+  'sci-ligh-mirkvqht-4': {
+    patch: { question: 'True or False: The higher the Sun is in the sky, the shorter the shadows are.' },
+  },
+  'mus-nota-mirkbma1-3': {
+    patch: {
+      question: 'True or False: A ledger line is a short extra line for notes that are too high or too low to fit on the staff.',
+    },
   },
 };
 
@@ -73,8 +182,11 @@ export function getQuestionQuarantineReason(question: BankQuestion): string | nu
   }
 
   const text = normalized(question.question);
-  if (/\b(our county|our local area|your local area|near your school)\b/.test(text)) {
+  if (/\b(our (county|town|village|city|local area)|your (town|village|local area)|near your school|the town we are studying)\b/.test(text)) {
     return 'The question depends on local context that was not supplied.';
+  }
+  if (/\b(listen to (the|a) (short |following )?(story|speech|conversation|dialogue|recording|audio)|in the audio clip)\b/.test(text)) {
+    return 'The question refers to a recording that is not supplied.';
   }
   if (/\bwhich (national )?curriculum objective\b/.test(text)) {
     return 'The question tests internal curriculum metadata instead of subject knowledge.';

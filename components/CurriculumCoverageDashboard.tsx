@@ -1,41 +1,19 @@
 import './ClearPathAdmin.css';
 import React, { useState, useMemo } from 'react';
-import { 
-  BookOpen, 
-  CheckCircle, 
-  Circle, 
-  Clock, 
-  ChevronDown, 
-  ChevronRight, 
-  PieChart,
-  Award
-} from 'lucide-react';
+import { BookOpen, ChevronDown, ChevronRight } from 'lucide-react';
 import { nationalCurriculumObjectives } from '../data/nationalCurriculum';
-import { YearGroup, NCObjective } from '../types';
-
-// Mock progress data generator (since we don't have a real backend yet)
-const generateMockProgress = (objectives: NCObjective[]) => {
-  const progress: Record<string, 'not-started' | 'in-progress' | 'mastered'> = {};
-  objectives.forEach(obj => {
-    const rand = Math.random();
-    if (rand > 0.7) progress[obj.code] = 'mastered';
-    else if (rand > 0.4) progress[obj.code] = 'in-progress';
-    else progress[obj.code] = 'not-started';
-  });
-  return progress;
-};
+import { getYearGroupForAge } from '../data/curriculumSequences';
+import { YearGroup, NCObjective, UserProfile } from '../types';
+import { COVERAGE_NOTE, STRAND_STATUS_LABELS, getStrandStatus, type StrandStatus } from '../utils/curriculumProgress';
 
 interface CurriculumCoverageDashboardProps {
-  studentName?: string;
-  studentYear?: YearGroup;
+  /** Leave out to browse the curriculum without anyone's progress. */
+  student?: UserProfile;
 }
 
-export const CurriculumCoverageDashboard: React.FC<CurriculumCoverageDashboardProps> = ({ 
-  studentName = "Alex", 
-  studentYear = YearGroup.Year5 
-}) => {
+export const CurriculumCoverageDashboard: React.FC<CurriculumCoverageDashboardProps> = ({ student }) => {
   const [selectedSubject, setSelectedSubject] = useState<string>('Maths');
-  const [selectedYear, setSelectedYear] = useState<YearGroup>(studentYear);
+  const [selectedYear, setSelectedYear] = useState<YearGroup>(student ? getYearGroupForAge(student.age) : YearGroup.Year5);
   const [expandedStrands, setExpandedStrands] = useState<Record<string, boolean>>({});
 
   // Filter objectives
@@ -45,9 +23,6 @@ export const CurriculumCoverageDashboard: React.FC<CurriculumCoverageDashboardPr
       obj.yearGroup === selectedYear
     );
   }, [selectedSubject, selectedYear]);
-
-  // Generate mock progress for the current view
-  const progressData = useMemo(() => generateMockProgress(filteredObjectives), [filteredObjectives]);
 
   // Group by strand
   const objectivesByStrand = useMemo(() => {
@@ -61,59 +36,15 @@ export const CurriculumCoverageDashboard: React.FC<CurriculumCoverageDashboardPr
     return groups;
   }, [filteredObjectives]);
 
-  // Calculate stats
-  const stats = useMemo(() => {
-    const total = filteredObjectives.length;
-    let mastered = 0;
-    let inProgress = 0;
-    let notStarted = 0;
-
-    filteredObjectives.forEach(obj => {
-      const status = progressData[obj.code];
-      if (status === 'mastered') mastered++;
-      else if (status === 'in-progress') inProgress++;
-      else notStarted++;
-    });
-
-    return {
-      total,
-      mastered,
-      inProgress,
-      notStarted,
-      coveragePercent: total > 0 ? Math.round(((mastered + inProgress) / total) * 100) : 0,
-      masteryPercent: total > 0 ? Math.round((mastered / total) * 100) : 0
-    };
-  }, [filteredObjectives, progressData]);
+  const strands = Object.keys(objectivesByStrand);
+  const statusOf = (strand: string): StrandStatus => getStrandStatus(student?.mastery, selectedSubject, strand, selectedYear);
+  const count = (...statuses: StrandStatus[]) => strands.filter((strand) => statuses.includes(statusOf(strand))).length;
 
   const toggleStrand = (strand: string) => {
     setExpandedStrands(prev => ({
       ...prev,
       [strand]: !prev[strand]
     }));
-  };
-
-  const getStatusIcon = (status: string) => {
-    switch (status) {
-      case 'mastered': return <CheckCircle className="w-5 h-5 text-green-500" />;
-      case 'in-progress': return <Clock className="w-5 h-5 text-amber-500" />;
-      default: return <Circle className="w-5 h-5 text-gray-300" />;
-    }
-  };
-
-  const getStatusLabel = (status: string) => {
-    switch (status) {
-      case 'mastered': return 'Mastered';
-      case 'in-progress': return 'In Progress';
-      default: return 'Not Started';
-    }
-  };
-
-  const getStatusColor = (status: string) => {
-    switch (status) {
-      case 'mastered': return 'bg-green-100 text-green-800 border-green-200';
-      case 'in-progress': return 'bg-amber-100 text-amber-800 border-amber-200';
-      default: return 'bg-gray-100 text-gray-800 border-gray-200';
-    }
   };
 
   return (
@@ -127,7 +58,9 @@ export const CurriculumCoverageDashboard: React.FC<CurriculumCoverageDashboardPr
               <BookOpen className="w-6 h-6 text-indigo-600" />
               National Curriculum Coverage
             </h1>
-            <p className="text-gray-500 mt-1">Tracking progress for {studentName} against DfE statutory objectives</p>
+            <p className="text-gray-500 mt-1">
+              {student ? <>{student.name}’s progress. {COVERAGE_NOTE}</> : 'The statutory objectives for each year. To see a child’s progress, open the parent or teacher dashboard.'}
+            </p>
           </div>
           
           <div className="ca-curriculum-controls flex gap-3">
@@ -174,54 +107,25 @@ export const CurriculumCoverageDashboard: React.FC<CurriculumCoverageDashboardPr
           </div>
         </div>
 
-        {/* Stats Overview */}
         <div className="ca-stats grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div className="bg-white p-5 rounded-xl shadow-sm border border-gray-200 flex items-center gap-4">
-            <div className="p-3 bg-indigo-100 rounded-full">
-              <BookOpen className="w-6 h-6 text-indigo-600" />
+          {[
+            ['Objectives', String(filteredObjectives.length)],
+            ...(student ? [
+              ['Topics secure', `${count('secure')} of ${strands.length}`],
+              ['Topics started', `${count('secure', 'in-progress')} of ${strands.length}`],
+            ] : [['Topics', String(strands.length)]]),
+          ].map(([label, value]) => (
+            <div key={label} className="bg-white p-5 rounded-xl shadow-sm border border-gray-200">
+              <p className="text-sm text-gray-500 font-medium">{label}</p>
+              <p className="text-2xl font-bold text-gray-900">{value}</p>
             </div>
-            <div>
-              <p className="text-sm text-gray-500 font-medium">Total Objectives</p>
-              <p className="text-2xl font-bold text-gray-900">{stats.total}</p>
-            </div>
-          </div>
-          
-          <div className="bg-white p-5 rounded-xl shadow-sm border border-gray-200 flex items-center gap-4">
-            <div className="p-3 bg-green-100 rounded-full">
-              <Award className="w-6 h-6 text-green-600" />
-            </div>
-            <div>
-              <p className="text-sm text-gray-500 font-medium">Mastery Level</p>
-              <p className="text-2xl font-bold text-gray-900">{stats.masteryPercent}%</p>
-              <div className="ca-track w-24 h-1.5 bg-gray-200 rounded-full mt-1">
-                <div className="ca-fill h-1.5 bg-green-500 rounded-full" style={{ width: `${stats.masteryPercent}%` }}></div>
-              </div>
-            </div>
-          </div>
-
-          <div className="bg-white p-5 rounded-xl shadow-sm border border-gray-200 flex items-center gap-4">
-            <div className="p-3 bg-blue-100 rounded-full">
-              <PieChart className="w-6 h-6 text-blue-600" />
-            </div>
-            <div>
-              <p className="text-sm text-gray-500 font-medium">Coverage</p>
-              <p className="text-2xl font-bold text-gray-900">{stats.coveragePercent}%</p>
-              <div className="ca-track w-24 h-1.5 bg-gray-200 rounded-full mt-1">
-                <div className="ca-fill h-1.5 bg-blue-500 rounded-full" style={{ width: `${stats.coveragePercent}%` }}></div>
-              </div>
-            </div>
-          </div>
+          ))}
         </div>
 
         {/* Detailed Breakdown */}
         <div className="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
           <div className="ca-breakdown-header p-6 border-b border-gray-200 flex justify-between items-center">
-            <h2 className="text-lg font-semibold text-gray-900">Detailed Breakdown by Strand</h2>
-            <div className="ca-legend flex gap-2 text-sm">
-              <span className="flex items-center gap-1"><CheckCircle className="w-4 h-4 text-green-500" /> Mastered</span>
-              <span className="flex items-center gap-1"><Clock className="w-4 h-4 text-amber-500" /> In Progress</span>
-              <span className="flex items-center gap-1"><Circle className="w-4 h-4 text-gray-300" /> Not Started</span>
-            </div>
+            <h2 className="text-lg font-semibold text-gray-900">Topics and objectives</h2>
           </div>
 
           <div className="divide-y divide-gray-200">
@@ -232,9 +136,6 @@ export const CurriculumCoverageDashboard: React.FC<CurriculumCoverageDashboardPr
             ) : (
               Object.entries(objectivesByStrand).map(([strand, objectives]: [string, NCObjective[]]) => {
                 const isExpanded = expandedStrands[strand] || false;
-                const strandMastered = objectives.filter(o => progressData[o.code] === 'mastered').length;
-                const strandTotal = objectives.length;
-                const strandProgress = Math.round((strandMastered / strandTotal) * 100);
 
                 return (
                   <div key={strand} className="bg-white">
@@ -247,41 +148,20 @@ export const CurriculumCoverageDashboard: React.FC<CurriculumCoverageDashboardPr
                         {isExpanded ? <ChevronDown className="w-5 h-5 text-gray-400" /> : <ChevronRight className="w-5 h-5 text-gray-400" />}
                         <div className="text-left">
                           <h3 className="font-medium text-gray-900">{strand}</h3>
-                          <p className="text-sm text-gray-500">{strandMastered}/{strandTotal} objectives mastered</p>
+                          <p className="text-sm text-gray-500">{objectives.length} objectives</p>
                         </div>
                       </div>
-                      <div className="flex items-center gap-4">
-                        <div className="ca-track w-32 h-2 bg-gray-200 rounded-full hidden sm:block">
-                          <div 
-                            className={`ca-fill h-2 rounded-full ${strandProgress === 100 ? 'bg-green-500' : 'bg-indigo-500'}`}
-                            style={{ width: `${strandProgress}%` }}
-                          ></div>
-                        </div>
-                        <span className="text-sm font-medium text-gray-700 w-10 text-right">{strandProgress}%</span>
-                      </div>
+                      {student && <span className="text-sm font-medium text-gray-700">{STRAND_STATUS_LABELS[statusOf(strand)]}</span>}
                     </button>
 
                     {isExpanded && (
                       <div className="bg-gray-50 px-6 py-4 border-t border-gray-100 space-y-3">
-                        {objectives.map(obj => {
-                          const status = progressData[obj.code];
-                          return (
-                            <div key={obj.code} className="flex items-start gap-3 p-3 bg-white rounded-lg border border-gray-200 shadow-sm">
-                              <div className="mt-0.5 flex-shrink-0">
-                                {getStatusIcon(status)}
-                              </div>
-                              <div className="flex-1">
-                                <div className="flex justify-between items-start mb-1">
-                                  <span className="text-xs font-mono text-gray-400">{obj.code}</span>
-                                  <span className={`text-xs px-2 py-0.5 rounded-full border ${getStatusColor(status)}`}>
-                                    {getStatusLabel(status)}
-                                  </span>
-                                </div>
-                                <p className="text-gray-800 text-sm leading-relaxed">{obj.description}</p>
-                              </div>
-                            </div>
-                          );
-                        })}
+                        {objectives.map(obj => (
+                          <div key={obj.code} className="p-3 bg-white rounded-lg border border-gray-200 shadow-sm">
+                            <span className="text-xs font-mono text-gray-400">{obj.code}</span>
+                            <p className="text-gray-800 text-sm leading-relaxed">{obj.description}</p>
+                          </div>
+                        ))}
                       </div>
                     )}
                   </div>

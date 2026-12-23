@@ -10,7 +10,7 @@ const GettingStarted: React.FC = () => {
     <InfoPage 
       title="Getting Started" 
       emoji="🚀"
-      lastUpdated="August 10, 2026"
+      lastUpdated="10 August 2026"
     >
       <div className="prose max-w-none">
         <h2 className="text-2xl font-bold text-gray-900 mb-4">Welcome to DemiWura!</h2>
@@ -78,7 +78,7 @@ const GettingStarted: React.FC = () => {
             onClick={() => navigate('/help')}
             className="text-blue-600 hover:underline block"
           >
-            → Visit the Help Center
+            → Visit the Help Centre
           </button>
           <button 
             onClick={() => navigate('/how-it-works')}

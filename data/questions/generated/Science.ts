@@ -206,7 +206,7 @@ export const ScienceQuestions: BankQuestion[] = [
     question: "True or False: Humans can make their own food using sunlight.",
     options: ["True","False"],
     correctAnswer: "False",
-    explanation: "Humans cannot photosynthesize; we need to eat plants or animals for nutrition. Well spotted!",
+    explanation: "Humans cannot photosynthesise; we need to eat plants or animals for nutrition. Well spotted!",
     questionType: QuestionType.TrueFalse,
     cognitiveLevel: CognitiveLevel.Understand,
     subject: 'Science',
@@ -2500,7 +2500,7 @@ export const ScienceQuestions: BankQuestion[] = [
 {
     id: 'sci-rock-mirkv9hu-5',
     question: "If you sort rocks by how easily they crack when you tap them, which property are you using?",
-    options: ["Color","Texture","Hardness","Weight"],
+    options: ["Colour","Texture","Hardness","Weight"],
     correctAnswer: "Hardness",
     explanation: "Hardness is a physical property that tells us how resistant a rock is to scratching or cracking.",
     questionType: QuestionType.MultipleChoice,

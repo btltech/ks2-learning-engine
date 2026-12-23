@@ -1,3 +1,4 @@
+import { LEADERBOARD_ENABLED } from '../utils/features';
 import { useEffect, useState, useRef } from 'react';
 import { 
   collection, 
@@ -125,8 +126,7 @@ export const useRealtimeLeaderboard = (limitNum = 10, minAge?: number, maxAge?: 
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    const enableLeaderboard = (import.meta as any).env?.VITE_ENABLE_LEADERBOARD === 'true';
-    if (!enableLeaderboard) {
+    if (!LEADERBOARD_ENABLED) {
       setLeaderboard([]);
       setLoading(false);
       setError(null);

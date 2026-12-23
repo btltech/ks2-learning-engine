@@ -3,6 +3,20 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
 
+/** Fetch the main fonts with the page. Arriving late, they change line lengths and move everything below. */
+const preloadMainFonts = {
+  name: 'preload-main-fonts',
+  transformIndexHtml: {
+    order: 'post' as const,
+    handler: (_html: string, { bundle }: { bundle?: Record<string, unknown> }) => Object.keys(bundle ?? {})
+      .filter((file) => /(fredoka-latin-700|fredoka-latin-600|atkinson-hyperlegible-latin-400|atkinson-hyperlegible-latin-700)-normal.*\.woff2$/.test(file))
+      .map((file) => ({
+        tag: 'link', injectTo: 'head' as const,
+        attrs: { rel: 'preload', as: 'font', type: 'font/woff2', href: `/${file}`, crossorigin: '' },
+      })),
+  },
+};
+
 export default defineConfig(({ mode }) => {
     return {
       server: {
@@ -65,6 +79,7 @@ export default defineConfig(({ mode }) => {
       },
       plugins: [
         react(),
+        preloadMainFonts,
         // Only register the PWA plugin in production builds. During development
         // the service worker would intercept Vite dev client requests and cause
         // precache/no-route issues for dev-only assets (/@vite/client etc). By
@@ -72,6 +87,8 @@ export default defineConfig(({ mode }) => {
         // keeping PWA for actual builds.
         ...(mode === 'production' ? [VitePWA({
           registerType: 'autoUpdate',
+          // Registered in App.tsx after sign-in, so visitors do not download the whole app.
+          injectRegister: null,
           workbox: {
             globPatterns: ['**/*.{js,css,html,ico,png,svg,woff2}'],
             skipWaiting: true,
@@ -83,15 +100,23 @@ export default defineConfig(({ mode }) => {
               'version.json',
               '**/version.json',
               // Opt-in natural voice: load on demand instead of adding ~24MB to every install.
-              // (The runtime actually used is the copy in /onnxruntime; this one is a bundler duplicate.)
               '**/kokoro.worker-*.js',
-              '**/assets/ort-wasm-*.wasm',
-              '**/onnxruntime/**',
+              '**/assets/ort-wasm-*',
+              // Grown-ups' screens and information pages: kept after first use instead (see below).
+              ...['Admin', 'Teacher', 'Parent', 'Curriculum', 'Analytics', 'QuestionQuality', 'CloudBank',
+                'LandingPage', 'Privacy', 'Terms', 'Cookie', 'Safeguarding', 'Accessibility', 'HelpCenter', 'ContactPage',
+                'GettingStarted', 'HowItWorks', 'InfoPage', 'ChildPrivacy', 'ClearPath'].map((name) => `**/assets/${name}*`),
             ],
             maximumFileSizeToCacheInBytes: 30 * 1024 * 1024, // 30 MB
             // Runtime caching for safe resources only
             // NOTE: Google AI and TTS APIs are NOT cached because they contain API keys in URLs
             runtimeCaching: [
+              {
+                // File names change with their contents, so a kept copy is never out of date.
+                urlPattern: ({ url, sameOrigin }) => sameOrigin && /^\/assets\/.+\.(js|css|woff2)$/.test(url.pathname),
+                handler: 'CacheFirst',
+                options: { cacheName: 'app-files', expiration: { maxEntries: 80, maxAgeSeconds: 60 * 60 * 24 * 30 } },
+              },
               {
                 // Always check the network for the latest version.
                 urlPattern: ({ url }) => url.pathname === '/version.json',
@@ -143,7 +168,6 @@ export default defineConfig(({ mode }) => {
       resolve: {
         alias: {
           '@': path.resolve(__dirname, '.'),
-          '/@modules/onnxruntime-web': path.resolve(__dirname, 'node_modules/onnxruntime-web'),
         }
       },
       test: {

@@ -57,7 +57,9 @@ export interface Certificate {
 
 const STORAGE_KEY_SKILL_TREES = 'ks2_skill_trees';
 const STORAGE_KEY_PROGRESS_DATA = 'ks2_progress_data';
-const STORAGE_KEY_CERTIFICATES = 'ks2_certificates';
+const STORAGE_KEY_CERTIFICATES = 'ks2_progress_certificates';
+// Shared by mistake with learningPathsService, which stores an object there, not a list.
+const OLD_CERTIFICATES_KEY = 'ks2_certificates';
 
 class ProgressVisualizationService {
   private skillTrees: Map<string, SkillTree> = new Map();
@@ -492,7 +494,7 @@ class ProgressVisualizationService {
         }
       }
 
-      const certsData = localStorage.getItem(STORAGE_KEY_CERTIFICATES);
+      const certsData = localStorage.getItem(STORAGE_KEY_CERTIFICATES) ?? localStorage.getItem(OLD_CERTIFICATES_KEY);
       if (certsData) {
         try {
           const parsed = JSON.parse(certsData);

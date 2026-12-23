@@ -115,7 +115,7 @@ export const STORE_ITEMS: StoreItem[] = [
     cost: 2000, 
     value: 'bg-gradient-rainbow', 
     icon: '🌈',
-    description: 'All the colors of the rainbow!',
+    description: 'All the colours of the rainbow!',
     rarity: 'legendary',
     previewColor: 'linear-gradient(90deg, #EF4444, #F97316, #FACC15, #22C55E, #3B82F6, #A855F7)'
   },

@@ -7,6 +7,7 @@ import AvatarDisplay from './AvatarDisplay';
 import { UserProfile } from '../types';
 import { useGameSounds } from '../hooks/useGameSounds';
 import { UIModeBadge } from './UIModeBadge';
+import { LEADERBOARD_ENABLED } from '../utils/features';
 import { hasRole } from '../utils/roles';
 
 // Lazy load adaptive dashboard
@@ -126,7 +127,7 @@ const Header: React.FC<HeaderProps> = ({
             )}
 
             {/* Leaderboard Button - Students only */}
-              {hasRole(user, 'student') && (
+              {LEADERBOARD_ENABLED && hasRole(user, 'student') && (
               <button
                 onClick={() => handleNavClick(onOpenLeaderboard)}
                 className="sunny-header-extra hidden sm:flex touch-target text-gray-600 hover:text-yellow-600 hover:bg-yellow-100 rounded-xl transition-all duration-200 hover:shadow-md"
@@ -245,6 +246,7 @@ const Header: React.FC<HeaderProps> = ({
                     {isChild && <div className="sunny-menu-stats"><p>⭐ {user.totalPoints} points</p><p title={`Badges: ${user.badges?.map(b => b.name).join(', ') || 'None yet'}`}>🏅 {user.badges?.length || 0} badges</p><p>🔥 {user.streak || 0} day streak</p></div>}
                     {hasRole(user, 'student') && (
                       <>
+                        {LEADERBOARD_ENABLED && (
                         <button
                           onClick={() => { handleNavClick(onOpenLeaderboard); setIsMenuOpen(false); }}
                           className="w-full text-left px-4 py-3 text-gray-700 hover:bg-yellow-50 hover:text-yellow-700 flex items-center gap-2 transition-colors sm:hidden"
@@ -252,6 +254,7 @@ const Header: React.FC<HeaderProps> = ({
                           <TrophyIcon className="h-5 w-5" aria-hidden="true" />
                           Leaderboard
                         </button>
+                        )}
                         <button
                           onClick={() => { handleNavClick(onOpenProgress); setIsMenuOpen(false); }}
                           className="w-full text-left px-4 py-3 text-gray-700 hover:bg-green-50 hover:text-green-700 flex items-center gap-2 transition-colors sm:hidden"
@@ -322,7 +325,7 @@ const Header: React.FC<HeaderProps> = ({
                         className="w-full text-left px-4 py-3 text-gray-700 hover:bg-indigo-50 hover:text-indigo-700 flex items-center gap-2 transition-colors"
                       >
                         <span className="text-xl">🎨</span>
-                        Customize Avatar
+                        Customise avatar
                       </button>
                     )}
 

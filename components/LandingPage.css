@@ -131,11 +131,6 @@
 .sunny-landing-footer > div > div { gap: 6px 18px; }
 .sunny-landing-footer button { display: inline-flex; align-items: center; min-height: 48px; min-width: 48px; color: var(--landing-ink); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 .sunny-landing-footer button:hover { color: var(--landing-ink); text-decoration-thickness: 2px; }
-/* The existing storage notice is unchanged; only its landing-page appearance differs. */
-.sunny-landing-shell > aside { background: #1E55C8; color: #fff; font-family: var(--sunny-body); font-size: 1.125rem; }
-.sunny-landing-shell > aside :is(p, a, button) { font-family: inherit; color: inherit; font-size: inherit; }
-.sunny-landing-shell > aside a { display: inline-flex; align-items: center; min-height: 48px; text-decoration: underline; }
-.sunny-landing-shell > aside button { min-height: 48px; background: #FFC93C; color: #172033; }
 @media (max-width: 1199px) {
   .landing-header-inner { justify-content: center; }
   .landing-header-nav { width: 100%; justify-content: center; }

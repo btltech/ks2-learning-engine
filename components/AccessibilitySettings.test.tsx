@@ -49,7 +49,7 @@ describe('Voice and display preferences', () => {
   it('retains all reading and interaction preferences and reset confirmation', () => {
     open(true);
     for(const name of ['Dyslexia-Friendly Font','Screen Reader Optimized','Extended Time Limits','Keyboard Navigation','Focus Highlight']) fireEvent.click(screen.getByRole('switch',{name}));
-    fireEvent.change(screen.getByLabelText('Color Blind Mode'),{target:{value:'deuteranopia'}});
+    fireEvent.change(screen.getByLabelText('Colour blind mode'),{target:{value:'deuteranopia'}});
     fireEvent.change(screen.getByLabelText('Click Target Size'),{target:{value:'extra-large'}});
     expect(accessibilityService.getSettings()).toMatchObject({dyslexiaFriendlyFont:true,screenReaderOptimized:true,extendedTimeLimit:true,keyboardNavigation:false,focusHighlight:false,colorBlindMode:'deuteranopia',clickTargetSize:'extra-large'});
     expect(document.body).toHaveAttribute('role','application');

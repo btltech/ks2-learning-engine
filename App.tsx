@@ -9,6 +9,8 @@ import EmailVerificationBanner from './components/EmailVerificationBanner';
 import { useUser } from './context/UserContext';
 import { useUISettings, useFeatureVisibility } from './context/UISettingsContext';
 import { hasRole } from './utils/roles';
+import { LEADERBOARD_ENABLED } from './utils/features';
+import { PUBLIC_PAGES, isKnownPath, normalisePath, usePageMeta } from './utils/pageMeta';
 import { streakRewardsService } from './services/streakRewardsService';
 import { analyticsService } from './services/analyticsService';
 import { gamesUnlockService } from './services/gamesUnlockService';
@@ -91,6 +93,7 @@ const HelpCenter = lazy(() => import('./components/HelpCenter'));
 const ContactPage = lazy(() => import('./components/ContactPage'));
 const GettingStarted = lazy(() => import('./components/GettingStarted'));
 const AdminGuide = lazy(() => import('./components/AdminGuide'));
+const NotFoundPage = lazy(() => import('./components/NotFoundPage'));
 const PublicLayout = lazy(() => import('./components/PublicLayout').then(m => ({ default: m.PublicLayout })));
 const CookieBanner = lazy(() => import('./components/CookieBanner').then(m => ({ default: m.CookieBanner })));
 
@@ -448,28 +451,21 @@ const AppContent: React.FC = () => {
     }
   };
 
-  // Public routes that don't require authentication
-  const publicRoutes = [
-    '/privacy-policy',
-    '/privacy-for-children',
-    '/terms-of-service',
-    '/cookie-policy',
-    '/safeguarding',
-    '/accessibility',
-    '/parent-guide',
-    '/teacher-guide',
-    '/how-it-works',
-    '/help',
-    '/contact',
-    '/getting-started',
-    '/admin-guide'
-  ];
+  const currentPath = normalisePath(location.pathname);
+  const isPublicRoute = currentPath in PUBLIC_PAGES;
+  usePageMeta(location.pathname);
 
-  const isPublicRoute = publicRoutes.includes(location.pathname);
+  // Offline use is for people with an account. Visitors reading the public pages
+  // should not download the whole app.
+  const signedIn = Boolean(user);
+  useEffect(() => {
+    if (!import.meta.env.PROD || !signedIn || !('serviceWorker' in navigator)) return;
+    navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(() => { /* The app still works online. */ });
+  }, [signedIn]);
 
   // Helper function to render public page component based on route
   const renderPublicPage = () => {
-    switch (location.pathname) {
+    switch (currentPath) {
       case '/privacy-policy':
         return <PrivacyPolicy />;
       case '/privacy-for-children':
@@ -494,8 +490,6 @@ const AppContent: React.FC = () => {
         return <ContactPage />;
       case '/getting-started':
         return <GettingStarted />;
-      case '/admin-guide':
-        return <AdminGuide />;
       default:
         return null;
     }
@@ -522,8 +516,8 @@ const AppContent: React.FC = () => {
 
   // If user is not logged in, show landing page at / or login form at /login (and all other protected routes)
   if (!user && !isPublicRoute) {
-    const isLoginRoute = location.pathname === '/login';
-    const isRootRoute = location.pathname === '/';
+    const isLoginRoute = currentPath === '/login';
+    const isRootRoute = currentPath === '/';
     // ?verified=true comes from the Firebase email verification link — always show LoginView so
     // the success message is visible, regardless of the path.
     const hasVerifiedParam = new URLSearchParams(location.search).get('verified') === 'true';
@@ -533,6 +527,8 @@ const AppContent: React.FC = () => {
           <PublicLayout>
             {(isRootRoute && !isLoginRoute && !hasVerifiedParam) ? (
               <LandingPage />
+            ) : !isKnownPath(currentPath) ? (
+              <NotFoundPage />
             ) : (
               <LoginView onLogin={handleLoginWrapper} />
             )}
@@ -696,7 +692,7 @@ const AppContent: React.FC = () => {
               
               <Route path="/avatar" element={
                 <AvatarCustomization
-                  currentXp={user?.points || 0}
+                  currentXp={user?.totalPoints || 0}
                   currentStreak={user?.streak || 0}
                   onClose={() => navigate('/')}
                 />
@@ -772,11 +768,11 @@ const AppContent: React.FC = () => {
                 hasRole(user, 'student') ? <ProgressView user={user} /> : <Navigate to="/" replace />
               } />
 
-              <Route path="/leaderboard" element={
+              {LEADERBOARD_ENABLED && <Route path="/leaderboard" element={
                 hasRole(user, 'student')
                   ? <LeaderboardView onBack={() => navigate('/')} />
                   : <Navigate to="/" replace />
-              } />
+              } />}
 
               <Route path="/analytics" element={
                 hasRole(user, 'student')
@@ -815,10 +811,10 @@ const AppContent: React.FC = () => {
               <Route path="/help" element={<HelpCenter />} />
               <Route path="/contact" element={<ContactPage />} />
               <Route path="/getting-started" element={<GettingStarted />} />
-              <Route path="/admin-guide" element={<AdminGuide />} />
+              <Route path="/admin-guide" element={hasRole(user, 'admin') ? <AdminGuide /> : <Navigate to="/" replace />} />
               
               {/* Redirect to login if accessing dashboard without auth */}
-              <Route path="*" element={!user ? <Navigate to="/login" /> : <Navigate to="/" />} />
+              <Route path="*" element={<NotFoundPage />} />
             </Routes>
           </Suspense>
         </div>
@@ -953,10 +949,7 @@ const AppContent: React.FC = () => {
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
               </svg>
             </button>
-            <CurriculumCoverageDashboard 
-              studentName={user?.name} 
-              studentYear={user?.yearGroup || 5} 
-            />
+            <CurriculumCoverageDashboard student={user && hasRole(user, 'student') ? user : undefined} />
           </div>
         </div>
       )}

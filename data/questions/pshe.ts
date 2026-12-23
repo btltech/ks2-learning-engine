@@ -15,7 +15,7 @@ export const psheQuestions: BankQuestion[] = [
 
   // ===== ONLINE SAFETY =====
   { id: 'ps-os-01', subject: 'PSHE', topic: 'Online Safety', ageGroup: [9, 10], difficulty: Difficulty.Medium, question: 'Should you share your password?', options: ['No, never', 'Yes, with friends', 'Yes, with strangers', 'Maybe'], correctAnswer: 'No, never' },
-  { id: 'ps-os-02', subject: 'PSHE', topic: 'Online Safety', ageGroup: [9, 10], difficulty: Difficulty.Medium, question: 'What is personal information?', options: ['Address', 'Favorite color', 'Pet name', 'Game score'], correctAnswer: 'Address' },
+  { id: 'ps-os-02', subject: 'PSHE', topic: 'Online Safety', ageGroup: [9, 10], difficulty: Difficulty.Medium, question: 'What is personal information?', options: ['Address', 'Favourite colour', 'Pet name', 'Game score'], correctAnswer: 'Address' },
   { id: 'ps-os-03', subject: 'PSHE', topic: 'Online Safety', ageGroup: [10, 11], difficulty: Difficulty.Hard, question: 'What is cyberbullying?', options: ['Bullying online', 'Playing games', 'Coding', 'Emailing'], correctAnswer: 'Bullying online' },
   { id: 'ps-os-04', subject: 'PSHE', topic: 'Online Safety', ageGroup: [10, 11], difficulty: Difficulty.Hard, question: 'If you see something bad online, you should...', options: ['Tell an adult', 'Share it', 'Ignore it', 'Laugh'], correctAnswer: 'Tell an adult' },
 

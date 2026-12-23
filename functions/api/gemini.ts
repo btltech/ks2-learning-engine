@@ -19,6 +19,7 @@ import {
   parseLessonContext,
   type CanonicalLessonContext,
 } from '../../functions-shared/lesson-cache';
+import { countAiRequest } from '../../functions-shared/ai-usage';
 import {
   buildLessonPrompt,
   LESSON_MODEL,
@@ -56,11 +57,9 @@ const MAX_PROMPT_CHARS = 30_000;
 const MAX_SCHEMA_CHARS = 20_000;
 const MAX_RESPONSE_BYTES = 2_000_000;
 
-const ALLOWED_MODELS = new Set([
-  'gemini-2.5-flash',
-  'gemini-2.5-pro',
-  'gemini-2.0-flash',
-]);
+const ALLOWED_MODELS = new Set([LESSON_MODEL]);
+// Pages opened before an update still ask for the retired model by name.
+const RETIRED_MODELS = new Set(['gemini-2.5-flash']);
 
 const jwks = createRemoteJWKSet(
   new URL('https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com')
@@ -361,7 +360,7 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
 
     const selectedModel = canonicalLessonContext
       ? LESSON_MODEL
-      : (typeof model === 'string' && model.trim() ? model.trim() : LESSON_MODEL);
+      : (typeof model === 'string' && model.trim() && !RETIRED_MODELS.has(model.trim()) ? model.trim() : LESSON_MODEL);
     if (!ALLOWED_MODELS.has(selectedModel)) {
       return new Response(
         JSON.stringify({ error: `Model not allowed: ${selectedModel}` }),
@@ -398,6 +397,30 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
     const clientConfig = generationConfig && typeof generationConfig === 'object'
       ? generationConfig as Record<string, unknown>
       : {};
+
+    // Counted in Firestore so the limits survive restarts and apply across
+    // every server. If the count cannot be read, the in-memory limit above still applies.
+    const usageAccount = getServiceAccount(env);
+    if (usageAccount?.client_email && usageAccount.private_key) {
+      try {
+        const usageToken = firestoreAccessToken || await getGoogleAccessToken(usageAccount);
+        const usage = await countAiRequest(projectId, usageToken, uid);
+        if (!usage.allowed) {
+          console.warn(JSON.stringify({ event: 'gemini_limit_reached', requestId, uid, limit: usage.reason }));
+          return new Response(
+            JSON.stringify({ error: usage.reason === 'day'
+              ? 'You have used all of today\'s MiRa questions. Please come back tomorrow.'
+              : 'Rate limit exceeded. Please try again later.' }),
+            {
+              status: 429,
+              headers: { ...corsHeaders, 'Content-Type': 'application/json', 'Retry-After': String(usage.retryAfterSeconds) },
+            }
+          );
+        }
+      } catch (error) {
+        console.error(JSON.stringify({ event: 'gemini_usage_count_failed', requestId, message: error instanceof Error ? error.message : 'Unknown error' }));
+      }
+    }
 
     // Forward to Gemini API
     const geminiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${selectedModel}:generateContent?key=${env.GEMINI_API_KEY}`;

@@ -612,7 +612,7 @@ export const MusicQuestions: BankQuestion[] = [
     question: "Which composer wrote the famous piece \"Ode to Joy\"?",
     options: ["Johann Sebastian Bach","Ludwig van Beethoven","Wolfgang Amadeus Mozart","Pyotr Ilyich Tchaikovsky"],
     correctAnswer: "Ludwig van Beethoven",
-    explanation: "Beethoven composed \"Ode to Joy\", a classic example of Western classical music. Great job recognizing the composer!",
+    explanation: "Beethoven composed \"Ode to Joy\", a classic example of Western classical music. Great job recognising the composer!",
     questionType: QuestionType.MultipleChoice,
     cognitiveLevel: CognitiveLevel.Remember,
     subject: 'Music',

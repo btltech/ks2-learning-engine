@@ -5,6 +5,8 @@ import { UserProfile, Badge, Difficulty, QuizSession, WeeklyProgress } from '../
 import { leaderboardService } from '../services/leaderboardService';
 import { firebaseAuthService } from '../services/firebaseAuthService';
 import { hasRole } from '../utils/roles';
+import { LEADERBOARD_ENABLED } from '../utils/features';
+import { switchDeviceChild } from '../utils/childDeviceData';
 import {
   createProgressBase,
   hasUnsavedQuizzes,
@@ -158,6 +160,10 @@ export const UserProvider: React.FC<{ children: React.ReactNode }> = ({ children
             // Only restore if the cached profile belongs to the authenticated user.
             if (parsedUser?.id === firebaseUser.uid) {
               const migratedUser = migrateUserData(parsedUser);
+              if (hasRole(migratedUser, 'student') && switchDeviceChild(migratedUser.id)) {
+                window.location.reload();
+                return;
+              }
               progressBaseRef.current = loadProgressBase(migratedUser.id);
               setUser(migratedUser);
               if (hasRole(migratedUser, 'student')) void refreshProgress(migratedUser.id);
@@ -190,23 +196,24 @@ export const UserProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
   }, []);
 
+  const isParent = hasRole(user, 'parent');
+  const isStudent = hasRole(user, 'student');
+
   // Save to local storage whenever user changes
   useEffect(() => {
     if (user) {
       localStorage.setItem('ks2_user', JSON.stringify(user));
-      // Sync to global leaderboard
-      const enableLeaderboard = (import.meta as any).env?.VITE_ENABLE_LEADERBOARD === 'true';
-      if (enableLeaderboard && hasRole(user, 'student')) {
-        leaderboardService.submitScore(user);
-      }
     }
   }, [user]);
+
+  // Only when the score changes, not on every change to the profile.
+  useEffect(() => {
+    if (LEADERBOARD_ENABLED && user && isStudent) void leaderboardService.submitScore(user);
+  }, [user?.id, user?.totalPoints, user?.streak, isStudent]);
 
   // Compute current child from selectedChildId
   const currentChild = linkedChildren.find(c => c.id === selectedChildId) || null;
 
-  const isParent = hasRole(user, 'parent');
-  const isStudent = hasRole(user, 'student');
   const isRefreshingChildren = useRef<boolean>(false);
 
   const refreshLinkedChildren = useCallback(async (): Promise<void> => {
@@ -272,6 +279,14 @@ export const UserProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const setUserProfile = (userProfile: UserProfile) => {
     // A new sign-in delivers the server's copy, so later changes are measured from it.
     if (userRef.current?.id !== userProfile.id) {
+      // Rewards on this device may be a brother's or sister's. After a swap the page
+      // is reloaded, because the services have already read the other child's data.
+      if (hasRole(userProfile, 'student') && switchDeviceChild(userProfile.id)) {
+        localStorage.setItem('ks2_user', JSON.stringify(userProfile));
+        storeProgressBase(createProgressBase(migrateUserData(userProfile)));
+        window.location.replace('/');
+        return;
+      }
       setProgressBase(hasRole(userProfile, 'student') ? createProgressBase(migrateUserData(userProfile)) : null);
     }
     setUser(userProfile);

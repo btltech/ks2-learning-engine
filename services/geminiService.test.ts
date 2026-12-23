@@ -68,7 +68,7 @@ describe('geminiService curriculum boundaries', () => {
 
   it('returns reviewed PSHE questions without invoking AI', async () => {
     const questions = await generateQuiz('PSHE', 'Friendship and respect', Difficulty.Medium, 7);
-    expect(questions).toHaveLength(3);
+    expect(questions).toHaveLength(10);
     expect(questions.every((question) => question.questionType === QuestionType.MultipleChoice)).toBe(true);
     expect(mockGenerateContent).not.toHaveBeenCalled();
   });

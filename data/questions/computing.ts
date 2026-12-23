@@ -8,7 +8,7 @@ export const computingQuestions: BankQuestion[] = [
   { id: 'c-ba-03', subject: 'Computing', topic: 'Basics', ageGroup: [7, 8], difficulty: Difficulty.Easy, question: 'What is a loop?', options: ['Repeating action', 'A circle', 'A knot', 'A stop sign'], correctAnswer: 'Repeating action' },
   { id: 'c-ba-04', subject: 'Computing', topic: 'Basics', ageGroup: [7, 8], difficulty: Difficulty.Easy, question: 'What is a sprite?', options: ['Character on screen', 'A drink', 'A code', 'A computer'], correctAnswer: 'Character on screen' },
   { id: 'c-ba-05', subject: 'Computing', topic: 'Basics', ageGroup: [7, 8], difficulty: Difficulty.Easy, question: 'What does "run" mean?', options: ['Start the program', 'Walk fast', 'Stop', 'Delete'], correctAnswer: 'Start the program' },
-  { id: 'c-ba-06', subject: 'Computing', topic: 'Basics', ageGroup: [7, 8], difficulty: Difficulty.Easy, question: 'What is an algorithm?', options: ['Steps to solve a problem', 'A dance', 'A math problem', 'A robot'], correctAnswer: 'Steps to solve a problem' },
+  { id: 'c-ba-06', subject: 'Computing', topic: 'Basics', ageGroup: [7, 8], difficulty: Difficulty.Easy, question: 'What is an algorithm?', options: ['Steps to solve a problem', 'A dance', 'A maths problem', 'A robot'], correctAnswer: 'Steps to solve a problem' },
   { id: 'c-ba-07', subject: 'Computing', topic: 'Basics', ageGroup: [7, 8], difficulty: Difficulty.Easy, question: 'What is input?', options: ['Information going in', 'Information coming out', 'A plug', 'A screen'], correctAnswer: 'Information going in' },
 
   // Medium (9-10)

@@ -3,11 +3,13 @@
 //
 // The app CSP only allows 'self' for connect-src/script-src, so nothing is
 // fetched from huggingface.co or a CDN: model files come from MODEL_BASE
-// (served by functions/api/kokoro-model from R2), and the ONNX wasm runtime
-// comes from /onnxruntime (already in public/).
+// (served by functions/api/kokoro-model from R2), and the ONNX wasm runtime is
+// built into /assets from the installed package, so the two always match.
 
 import { env } from '@huggingface/transformers';
 import { KokoroTTS } from 'kokoro-js';
+import runtimeLoader from '../node_modules/@huggingface/transformers/dist/ort-wasm-simd-threaded.jsep.mjs?url';
+import runtimeWasm from '../node_modules/@huggingface/transformers/dist/ort-wasm-simd-threaded.jsep.wasm?url';
 
 type KokoroVoice = NonNullable<NonNullable<Parameters<KokoroTTS['generate']>[1]>['voice']>;
 
@@ -46,7 +48,10 @@ const init = async (modelBase: string, voices: string[]) => {
   env.allowLocalModels = true;
   env.localModelPath = `${modelBase}/`;
   if (env.backends.onnx.wasm) {
-    env.backends.onnx.wasm.wasmPaths = '/onnxruntime/';
+    env.backends.onnx.wasm.wasmPaths = {
+      mjs: new URL(runtimeLoader, self.location.origin).href,
+      wasm: new URL(runtimeWasm, self.location.origin).href,
+    };
     // Cross-origin isolation is not enabled on the site, so threads are unavailable.
     env.backends.onnx.wasm.numThreads = 1;
   }

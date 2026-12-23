@@ -10,7 +10,7 @@ const HowItWorks: React.FC = () => {
     <InfoPage 
       title="How It Works" 
       emoji="🎯"
-      lastUpdated="August 10, 2026"
+      lastUpdated="10 August 2026"
     >
       <div className="prose max-w-none">
         <h2 className="text-2xl font-bold text-gray-900 mb-4">Learn, Practice, Master</h2>
@@ -56,7 +56,7 @@ const HowItWorks: React.FC = () => {
           <div className="flex items-start">
             <span className="text-2xl mr-3">🎨</span>
             <div>
-              <p className="font-bold text-gray-900">Customize Your Avatar</p>
+              <p className="font-bold text-gray-900">Customise Your Avatar</p>
               <p className="text-gray-700 text-sm">Express yourself with custom avatars and accessories.</p>
             </div>
           </div>

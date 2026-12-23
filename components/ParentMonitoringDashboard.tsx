@@ -8,6 +8,8 @@ import ProgressNotifications, { Notification } from './ProgressNotifications';
 import AgeGroupedLeaderboard from './AgeGroupedLeaderboard';
 import SubjectProgressCharts from './SubjectProgressCharts';
 import { useUser } from '../context/UserContext';
+import { LEADERBOARD_ENABLED } from '../utils/features';
+import { forgetDeviceChild } from '../utils/childDeviceData';
 import { firebaseAuthService } from '../services/firebaseAuthService';
 import { generateLearningInsights, generateProgressReport } from '../services/geminiService';
 import { parseParentWorkspaceTab } from '../utils/dashboardRoutes';
@@ -129,6 +131,7 @@ const ParentMonitoringDashboard: React.FC<ParentMonitoringDashboardProps> = ({ o
 
   const handleDeleteChild = async (childId: string) => {
     await firebaseAuthService.deleteChild(childId);
+    forgetDeviceChild(childId);
     await refreshLinkedChildren();
   };
 
@@ -307,7 +310,7 @@ const ParentMonitoringDashboard: React.FC<ParentMonitoringDashboardProps> = ({ o
 
         {/* Tabs */}
         <div className="cp-tabs flex gap-2 sm:gap-4 mb-8 overflow-x-auto pb-2" role="tablist" aria-label="Parent dashboard sections">
-          {(['overview', 'progress', 'insights', 'leaderboard', 'reports', 'settings'] as const).map((tab) => (
+          {(['overview', 'progress', 'insights', 'leaderboard', 'reports', 'settings'] as const).filter((tab) => tab !== 'leaderboard' || LEADERBOARD_ENABLED).map((tab) => (
             <button
               key={tab}
               type="button"
@@ -401,7 +404,7 @@ const ParentMonitoringDashboard: React.FC<ParentMonitoringDashboardProps> = ({ o
           </div>
         )}
 
-        {activeTab === 'leaderboard' && (
+        {LEADERBOARD_ENABLED && activeTab === 'leaderboard' && (
           <div id="parent-panel-leaderboard" role="tabpanel" aria-labelledby="parent-tab-leaderboard">
             <AgeGroupedLeaderboard
               studentId={selectedChild?.id || 'default'}
@@ -418,7 +421,7 @@ const ParentMonitoringDashboard: React.FC<ParentMonitoringDashboardProps> = ({ o
               <div className="text-center py-12 text-gray-500">
                 <p className="text-5xl mb-4">🔍</p>
                 <p className="text-lg">No insights available yet.</p>
-                <p className="text-sm">Complete some quizzes to see personalized learning insights.</p>
+                <p className="text-sm">Complete some quizzes to see personalised learning insights.</p>
               </div>
             ) : (
               <div className="space-y-6">

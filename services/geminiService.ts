@@ -329,7 +329,13 @@ export const generateQuiz = async (
   // Reviewed safeguarding/language topics may use validated stored questions,
   // but are never padded with newly improvised AI questions.
   if (priorityQuestions.length > 0 && finalQuestions.length < 10) {
-    if (finalQuestions.length === 0) finalQuestions = priorityQuestions;
+    // Everything has been used: start the cycle again and top the quiz up to ten.
+    resetUsedQuestions(subject, topic, studentAge, adaptedDifficulty);
+    const included = new Set(finalQuestions.map((question) => question.id));
+    finalQuestions = [
+      ...finalQuestions,
+      ...priorityQuestions.filter((question) => !included.has(question.id)).sort(() => Math.random() - 0.5),
+    ].slice(0, 10);
     const questionIds = finalQuestions.map((question) => question.id).filter(Boolean) as string[];
     markQuestionsAsUsed(subject, topic, studentAge, adaptedDifficulty, questionIds);
     return finalQuestions;
@@ -1153,7 +1159,7 @@ export const generateFeedback = async (incorrectQuestions: QuizResult[], student
         console.warn('Offline: Cannot generate new feedback');
         const offlineExplanations = questionsNeedingAI.map(q => ({
             question: q.question,
-            explanation: "You're offline, so we can't generate personalized feedback right now. But keep practicing!"
+            explanation: "You're offline, so we can't generate personalised feedback right now. But keep practising!"
         }));
         return [...explanationsWithPredefined, ...offlineExplanations];
     }
@@ -1666,7 +1672,7 @@ export const generateConceptReinforcement = async (
 
   // Check if offline
   if (!offlineManager.checkOnlineStatus()) {
-    return "Concept reinforcement exercises need an internet connection to generate personalized practice.";
+    return "Concept reinforcement exercises need an internet connection to generate personalised practice.";
   }
 
   const prompt = `

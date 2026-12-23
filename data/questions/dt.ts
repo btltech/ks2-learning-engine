@@ -20,7 +20,7 @@ export const dtQuestions: BankQuestion[] = [
   { id: 'dt-st-04', subject: 'D&T', topic: 'Structures', ageGroup: [10, 11], difficulty: Difficulty.Hard, question: 'Which force pulls structures down?', options: ['Gravity', 'Friction', 'Magnetism', 'Wind'], correctAnswer: 'Gravity' },
 
   // ===== MECHANISMS =====
-  { id: 'dt-me-01', subject: 'D&T', topic: 'Mechanisms', ageGroup: [9, 10], difficulty: Difficulty.Medium, question: 'What does a lever do?', options: ['Lifts loads', 'Cuts paper', 'Glues things', 'Colors'], correctAnswer: 'Lifts loads' },
+  { id: 'dt-me-01', subject: 'D&T', topic: 'Mechanisms', ageGroup: [9, 10], difficulty: Difficulty.Medium, question: 'What does a lever do?', options: ['Lifts loads', 'Cuts paper', 'Glues things', 'Colours'], correctAnswer: 'Lifts loads' },
   { id: 'dt-me-02', subject: 'D&T', topic: 'Mechanisms', ageGroup: [9, 10], difficulty: Difficulty.Medium, question: 'What is a pivot?', options: ['Turning point', 'Handle', 'Weight', 'Force'], correctAnswer: 'Turning point' },
   { id: 'dt-me-03', subject: 'D&T', topic: 'Mechanisms', ageGroup: [10, 11], difficulty: Difficulty.Hard, question: 'What do gears do?', options: ['Change speed/direction', 'Make light', 'Make sound', 'Heat up'], correctAnswer: 'Change speed/direction' },
   { id: 'dt-me-04', subject: 'D&T', topic: 'Mechanisms', ageGroup: [10, 11], difficulty: Difficulty.Hard, question: 'What is a pulley used for?', options: ['Lifting', 'Cutting', 'Drawing', 'Writing'], correctAnswer: 'Lifting' },

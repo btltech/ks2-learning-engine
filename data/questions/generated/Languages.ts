@@ -91,7 +91,7 @@ export const LanguagesQuestions: BankQuestion[] = [
   },
 {
     id: 'lan-list-mirgzj56-3',
-    question: "In the short speech about recycling, what main idea did the speaker emphasize?",
+    question: "In the short speech about recycling, what main idea did the speaker emphasise?",
     options: ["Recycling is fun","Every person can help keep Earth clean","Only schools should recycle","Recycling takes too much time"],
     correctAnswer: "Every person can help keep Earth clean",
     explanation: "The speaker highlighted that everyone has a role in keeping our planet tidy. Excellent analysis of the main point!",
@@ -610,7 +610,7 @@ export const LanguagesQuestions: BankQuestion[] = [
 {
     id: 'lan-writ-mirh3zvy-0',
     question: "Choose the sentence that uses a phrase from memory to describe a new setting:",
-    options: ["The rain fell gently on the quiet streets of London.","I think about my favorite colour when I see the sky.","She sings loudly in the classroom every morning.","We walked slowly through the park with our dogs."],
+    options: ["The rain fell gently on the quiet streets of London.","I think about my favourite colour when I see the sky.","She sings loudly in the classroom every morning.","We walked slowly through the park with our dogs."],
     correctAnswer: "The rain fell gently on the quiet streets of London.",
     explanation: "This sentence takes a familiar phrase about rain and adapts it to create a clear image of a setting. Great job using memory to build new ideas!",
     questionType: QuestionType.MultipleChoice,
@@ -1324,7 +1324,7 @@ export const LanguagesQuestions: BankQuestion[] = [
 {
     id: 'lan-spea-mirk0ang-5',
     question: "Imagine you are telling your class about a trip to the seaside. Which opening sentence would best start your oral presentation?",
-    options: ["Today I'm going to talk about my school lunch.","I want to show you how to bake bread.","Last summer, I visited the seaside and it was amazing!","Can anyone guess what color the sky is?"],
+    options: ["Today I'm going to talk about my school lunch.","I want to show you how to bake bread.","Last summer, I visited the seaside and it was amazing!","Can anyone guess what colour the sky is?"],
     correctAnswer: "Last summer, I visited the seaside and it was amazing!",
     explanation: "This sentence clearly tells your audience what you will talk about and sets a friendly tone.",
     questionType: QuestionType.MultipleChoice,

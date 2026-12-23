@@ -33,7 +33,7 @@ export const importedQuestions: BankQuestion[] = [
     difficulty: Difficulty.Medium,
     difficulty_score: null,
     question: "A pattern is:",
-    options: ["A single shape","A color","A repeated design","A texture"],
+    options: ["A single shape","A colour","A repeated design","A texture"],
     correctAnswer: "A repeated design",
     
   },
@@ -189,7 +189,7 @@ export const importedQuestions: BankQuestion[] = [
     difficulty: Difficulty.Medium,
     difficulty_score: null,
     question: "Practice 1: A pattern is:",
-    options: ["A color","A single shape","A repeated design","A texture"],
+    options: ["A colour","A single shape","A repeated design","A texture"],
     correctAnswer: "A repeated design",
     
   },
@@ -225,7 +225,7 @@ export const importedQuestions: BankQuestion[] = [
     difficulty: Difficulty.Medium,
     difficulty_score: null,
     question: "Practice 1: Texture refers to how something looks and feels rough, smooth, bumpy or soft",
-    options: ["looks and feels rough, smooth, bumpy or soft","smells like different materials","sounds when you touch it","changes color in the light"],
+    options: ["looks and feels rough, smooth, bumpy or soft","smells like different materials","sounds when you touch it","changes colour in the light"],
     correctAnswer: "looks and feels rough, smooth, bumpy or soft",
     explanation: "Texture describes how surfaces feel and look - whether they are rough like sandpaper, smooth like glass, bumpy like a sponge, or soft like velvet. This is an important art concept that helps artists create interesting visual effects."
   },
@@ -285,7 +285,7 @@ export const importedQuestions: BankQuestion[] = [
     difficulty: Difficulty.Medium,
     difficulty_score: null,
     question: "Practice 2: A pattern is:",
-    options: ["A repeated design","A texture","A color","A single shape"],
+    options: ["A repeated design","A texture","A colour","A single shape"],
     correctAnswer: "A repeated design",
     
   },
@@ -369,7 +369,7 @@ export const importedQuestions: BankQuestion[] = [
     difficulty: Difficulty.Medium,
     difficulty_score: null,
     question: "Practice 3: A pattern is:",
-    options: ["A repeated design","A texture","A color","A single shape"],
+    options: ["A repeated design","A texture","A colour","A single shape"],
     correctAnswer: "A repeated design",
     
   },
@@ -405,7 +405,7 @@ export const importedQuestions: BankQuestion[] = [
     difficulty: Difficulty.Medium,
     difficulty_score: null,
     question: "Practice 3: Texture refers to how something looks and feels rough or smooth",
-    options: ["is very big","is made of paper","looks and feels rough or smooth","has many colors"],
+    options: ["is very big","is made of paper","looks and feels rough or smooth","has many colours"],
     correctAnswer: "looks and feels rough or smooth",
     explanation: "Texture describes how surfaces feel and look - whether they are rough, smooth, bumpy, or soft. It's about the surface quality of materials."
   },
@@ -465,7 +465,7 @@ export const importedQuestions: BankQuestion[] = [
     difficulty: Difficulty.Medium,
     difficulty_score: null,
     question: "Texture refers to how something looks and feels when you touch it. Which of these best describes texture?",
-    options: ["Smells nice in the art room","Has many different colors","Makes a loud noise when touched","Looks and feels rough, smooth, bumpy or soft"],
+    options: ["Smells nice in the art room","Has many different colours","Makes a loud noise when touched","Looks and feels rough, smooth, bumpy or soft"],
     correctAnswer: "Looks and feels rough, smooth, bumpy or soft",
     explanation: "Texture describes how surfaces feel and look - whether they are rough like sandpaper, smooth like glass, bumpy like a ball, or soft like velvet. This is an important element artists use in their work."
   },
@@ -993,7 +993,7 @@ export const importedQuestions: BankQuestion[] = [
     difficulty: Difficulty.Medium,
     difficulty_score: null,
     question: "Which of these shows a pattern being made?",
-    options: ["Repeating a leaf shape","Splattering paint","Mixing two colors","Drawing one star"],
+    options: ["Repeating a leaf shape","Splattering paint","Mixing two colours","Drawing one star"],
     correctAnswer: "Repeating a leaf shape",
     
   },
@@ -1052,10 +1052,10 @@ export const importedQuestions: BankQuestion[] = [
     ageGroup: [7, 8],
     difficulty: Difficulty.Medium,
     difficulty_score: null,
-    question: "Which one is NOT a way to create patterns? A) Repeating shapes in a sequence B) Creating a design with alternating colors C) Making a series of identical objects D) Using random colors without repetition",
-    options: ["Using random colors without repetition","Repeating shapes in a sequence","Creating a design with alternating colors","Making a series of identical objects"],
-    correctAnswer: "Using random colors without repetition",
-    explanation: "Patterns are created by repeating elements in a predictable way. Using random colors without repetition breaks the pattern structure, while the other options show different ways to create patterns through repetition."
+    question: "Which one is NOT a way to create patterns? A) Repeating shapes in a sequence B) Creating a design with alternating colours C) Making a series of identical objects D) Using random colours without repetition",
+    options: ["Using random colours without repetition","Repeating shapes in a sequence","Creating a design with alternating colours","Making a series of identical objects"],
+    correctAnswer: "Using random colours without repetition",
+    explanation: "Patterns are created by repeating elements in a predictable way. Using random colours without repetition breaks the pattern structure, while the other options show different ways to create patterns through repetition."
   },
   {
     id: "art_y3_0036",

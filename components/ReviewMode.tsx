@@ -342,7 +342,7 @@ export const ReviewSummary: React.FC<ReviewSummaryProps> = ({ results, onClose }
     message = "Great job! You're retaining well!";
     emoji = '🎉';
   } else if (percentage >= 50) {
-    message = "Good effort! Keep practicing!";
+    message = "Good effort! Keep practising!";
     emoji = '👍';
   } else {
     message = "Don't worry! Practice makes perfect!";

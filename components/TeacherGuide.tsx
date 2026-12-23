@@ -7,7 +7,7 @@ const TeacherGuide: React.FC = () => {
     <InfoPage 
       title="Teacher Guide" 
       emoji="👩‍🏫"
-      lastUpdated="August 10, 2026"
+      lastUpdated="10 August 2026"
     >
       <div className="prose max-w-none">
         <h2 className="text-2xl font-bold text-gray-900 mb-4">Using DemiWura in Your Classroom</h2>

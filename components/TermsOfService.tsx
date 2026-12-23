@@ -2,7 +2,7 @@ import React from 'react';
 import InfoPage from './InfoPage';
 
 const TermsOfService: React.FC = () => (
-  <InfoPage title="Terms of Service" emoji="📜" lastUpdated="August 10, 2026">
+  <InfoPage title="Terms of Service" emoji="📜" lastUpdated="23 December 2026">
     <div className="prose max-w-none">
       <p className="text-gray-700 mb-4">
         These terms govern use of DemiWura at <strong>demiwuraks2.co.uk</strong>. DemiWura is a free
@@ -43,7 +43,7 @@ const TermsOfService: React.FC = () => (
       </ul>
       <p className="text-gray-700 mb-4">
         There is no public chat or public user profile. Limited display names or aliases may appear to authorised class
-        participants during class activities, quiz battles or leaderboards.
+        participants during class activities or quiz battles.
       </p>
 
       <h3 className="text-xl font-bold text-gray-900 mt-6 mb-3">4. AI and educational content</h3>

@@ -121,9 +121,11 @@ export const loadQuestionsForSubject = async (subject: string): Promise<BankQues
   try {
     const { customQuestions } = await import('./questions/custom');
     const { importedQuestions } = await import('./questions/imported');
+    const { foundationQuestions } = await import('./questions/foundation');
     
     const extra = [
       ...customQuestions,
+      ...foundationQuestions,
       ...importedQuestions.map(q => ({
         ...q,
         subject: normaliseSubject(q.subject),
