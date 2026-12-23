@@ -26,4 +26,5 @@ Confirmation and password-reset emails are sent through Resend from `noreply@dem
 2. In the Cloudflare Pages project, add the secret `RESEND_API_KEY`, then redeploy.
 3. Optional: `EMAIL_FROM` changes the sender. Its domain must also be verified in Resend.
 
-If any of this is missing or Resend fails, Firebase sends its own plain email instead.
+While any of this is missing, Firebase sends its own plain email instead. The site checks Resend again every five
+minutes when someone needs an email, and switches to it once it works.

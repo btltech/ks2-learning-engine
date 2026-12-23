@@ -18,6 +18,7 @@ let sent: any[];
 let firebase: any[];
 let resendStatus: number;
 let accountExists: boolean;
+let status: Record<string, any> | null;
 
 async function ask(body: unknown, { env = ENV as Record<string, string>, token = 'good', origin = 'https://demiwuraks2.co.uk' } = {}) {
   const background: Promise<unknown>[] = [];
@@ -32,15 +33,22 @@ async function ask(body: unknown, { env = ENV as Record<string, string>, token =
 }
 
 beforeEach(() => {
-  sent = []; firebase = []; resendStatus = 200; accountExists = true;
+  sent = []; firebase = []; resendStatus = 200; accountExists = true; status = { ok: { booleanValue: true } };
   usage.countUse.mockReset().mockResolvedValue({ allowed: true });
   vi.spyOn(console, 'error').mockImplementation(() => {});
   vi.stubGlobal('fetch', vi.fn(async (url: string, init: RequestInit) => {
     if (url.includes('oauth2')) return Response.json({ access_token: 'access' });
+    if (url.includes('firestore')) {
+      if (init.method !== 'POST') {
+        return status ? Response.json({ name: 'x/resend-status', fields: status }) : new Response('{}', { status: 404 });
+      }
+      status = JSON.parse(String(init.body)).writes[0].update.fields;
+      return Response.json({});
+    }
     const body = JSON.parse(String(init.body));
     if (url.includes('resend.com')) {
       sent.push(body);
-      return Response.json({}, { status: resendStatus });
+      return Response.json({ message: resendStatus === 200 ? '' : 'The demiwuraks2.co.uk domain is not verified.' }, { status: resendStatus });
     }
     firebase.push(body);
     if (!accountExists) return Response.json({ error: { message: 'EMAIL_NOT_FOUND' } }, { status: 400 });
@@ -91,7 +99,37 @@ describe('account emails', () => {
     resendStatus = 403;
     expect((await ask({ type: 'verify' })).status).toBe(502);
     firebase = [];
+    status = { ok: { booleanValue: true } };
     expect((await ask({ type: 'reset', email: 'parent@example.com' })).status).toBe(200);
     expect(firebase.map((body) => body.returnOobLink)).toEqual([true, false]);
+  });
+
+  it('never makes a Firebase link while Resend is not working, so the Firebase email still arrives', async () => {
+    status = null;
+    resendStatus = 403;
+    for (const type of ['verify', 'reset']) {
+      const response = await ask({ type, email: 'parent@example.com' });
+      expect(response.status).toBe(503);
+      expect(await response.json()).toMatchObject({ reason: 'domain-not-verified' });
+    }
+    expect(firebase).toEqual([]);
+    expect(usage.countUse).not.toHaveBeenCalled();
+    expect(sent.map((message) => message.to)).toEqual([['delivered@resend.dev']]); // one check, then remembered
+  });
+
+  it('starts using Resend by itself once it works', async () => {
+    status = { ok: { booleanValue: false }, reason: { stringValue: 'other' }, checkedAt: { integerValue: String(Date.now() - 6 * 60_000) } };
+    expect((await ask({ type: 'verify' })).status).toBe(200);
+    expect(sent.map((message) => message.to)).toEqual([['delivered@resend.dev'], ['parent@example.com']]);
+    expect((await ask({ type: 'verify' })).status).toBe(200);
+    expect(sent).toHaveLength(3);
+  });
+
+  it('goes straight to Firebase after a failed send', async () => {
+    resendStatus = 500;
+    expect((await ask({ type: 'verify' })).status).toBe(502);
+    firebase = [];
+    expect((await ask({ type: 'verify' })).status).toBe(503);
+    expect(firebase).toEqual([]);
   });
 });
