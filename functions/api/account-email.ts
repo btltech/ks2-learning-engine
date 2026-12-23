@@ -6,7 +6,8 @@
 // Firebase to send its own plain email instead.
 
 import {
-  getCors, getGoogleAccessToken, getProjectId, getServiceAccount, jsonResponse, verifyFirebaseIdToken,
+  commit, documentName, firestoreFields, getCors, getDocument, getGoogleAccessToken, getProjectId, getServiceAccount,
+  jsonResponse, verifyFirebaseIdToken,
   type FirebaseFunctionEnv,
 } from '../../functions-shared/firebase-admin';
 import { countUse, type UsageLimits } from '../../functions-shared/ai-usage';
@@ -19,6 +20,40 @@ type Context = { request: Request; env: Env; waitUntil: (promise: Promise<unknow
 const PER_ADDRESS: UsageLimits = { perMinute: 1, perDay: 6 };
 /** Password resets need no sign-in, so they are also limited by connection. A school shares one. */
 const PER_CONNECTION: UsageLimits = { perMinute: 5, perDay: 40 };
+
+const STATUS_PATH = 'emailLimits/resend-status';
+const RETRY_AFTER_MS = 5 * 60_000;
+
+/** Plain reasons only: Resend's own message can contain the account owner's address. */
+function failureReason(error: unknown): string {
+  const text = String(error);
+  if (/not verified|verify (a|your) domain/i.test(text)) return 'domain-not-verified';
+  return /api key/i.test(text) ? 'key-not-accepted' : 'other';
+}
+
+async function saveStatus(projectId: string, accessToken: string, reason: string) {
+  await commit(projectId, accessToken, [{
+    update: { name: documentName(projectId, STATUS_PATH), fields: firestoreFields({ ok: !reason, reason, checkedAt: Date.now() }) },
+  }]);
+}
+
+/**
+ * Is Resend able to send for us? This must be known before asking Firebase for a
+ * link: once it has made one, Firebase refuses to send its own email for a while,
+ * which would leave the person with no email at all. While Resend is not working,
+ * its test inbox is tried every few minutes, so it is picked up once it is set up.
+ * Returns the reason it cannot be used, or an empty string.
+ */
+async function resendProblem(env: Env, projectId: string, accessToken: string): Promise<string> {
+  const status = await getDocument(projectId, accessToken, STATUS_PATH);
+  if (status?.ok) return '';
+  if (status && Date.now() - Number(status.checkedAt) < RETRY_AFTER_MS) return String(status.reason || 'other');
+  const reason = await sendEmail(env, {
+    to: 'delivered@resend.dev', subject: 'DemiWura email check', html: '<p>Automatic check.</p>', text: 'Automatic check.',
+  }).then(() => '', failureReason);
+  await saveStatus(projectId, accessToken, reason);
+  return reason;
+}
 
 /** Counts are stored under a scrambled key, so the database never lists addresses. */
 async function limitPath(secret: string, value: string): Promise<string> {
@@ -82,6 +117,8 @@ export const onRequestPost = async ({ request, env, waitUntil }: Context): Promi
   let accessToken: string;
   try {
     accessToken = await getGoogleAccessToken(serviceAccount);
+    const problem = await resendProblem(env, projectId, accessToken);
+    if (problem) return reply(503, { error: 'Email service is not ready', reason: problem });
     const checks: Array<[string, UsageLimits]> = [[`${type}:${email}`, PER_ADDRESS]];
     if (type === 'reset') {
       checks.unshift([`ip:${request.headers.get('CF-Connecting-IP') || 'unknown'}`, PER_CONNECTION]);
@@ -100,7 +137,13 @@ export const onRequestPost = async ({ request, env, waitUntil }: Context): Promi
 
   const send = async () => {
     const code = await firebaseCode(projectId, accessToken, type, email, true);
-    await sendEmail(env, { to: email, ...accountEmail(type, code) });
+    try {
+      await sendEmail(env, { to: email, ...accountEmail(type, code) });
+    } catch (error) {
+      // The next person goes straight to Firebase instead of losing their email.
+      await saveStatus(projectId, accessToken, failureReason(error)).catch(() => {});
+      throw error;
+    }
   };
 
   if (type === 'verify') {
