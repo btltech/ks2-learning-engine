@@ -148,7 +148,7 @@ export const firebaseAuthService = {
     name: string,
     role: 'student' | 'parent' | 'teacher' | 'admin',
     age?: number
-  ): Promise<UserProfile> => {
+  ): Promise<UserProfile & { verificationEmailSent: boolean }> => {
     let firebaseUser: User | null = null;
     try {
       if (role !== 'parent') {
@@ -233,8 +233,9 @@ export const firebaseAuthService = {
       // been added to Firebase Authentication's authorised-domain list.
       // The account already exists here, so a failed email must not undo it: the
       // reminder shown after sign-in can send another.
-      await sendEmailVerification(firebaseUser).catch((error) => {
+      const verificationEmailSent = await sendEmailVerification(firebaseUser).then(() => true, (error) => {
         console.warn('Verification email not sent:', error);
+        return false;
       });
 
       // Reserve a guaranteed-unique parent code via server (best-effort).
@@ -263,7 +264,7 @@ export const firebaseAuthService = {
         }
       }
 
-      return userProfile;
+      return { ...userProfile, verificationEmailSent };
     } catch (error: any) {
       console.error('Registration error:', error);
       // If Firestore profile creation fails, avoid leaving the app in a signed-in state.

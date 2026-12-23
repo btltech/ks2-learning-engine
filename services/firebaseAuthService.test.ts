@@ -97,7 +97,7 @@ describe('FirebaseAuthService', () => {
 
       await expect(
         firebaseAuthService.register('test@example.com', 'password123', 'Test User', 'parent')
-      ).resolves.toMatchObject({ id: 'test-uid-123' });
+      ).resolves.toMatchObject({ id: 'test-uid-123', verificationEmailSent: false });
     });
 
     it('rejects public registration for privileged or child roles', async () => {
