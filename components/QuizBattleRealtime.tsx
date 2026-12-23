@@ -10,6 +10,7 @@ import { realtimeBattleService, RealtimeBattle, BattlePlayer } from '../services
 import { useUser } from '../context/UserContext';
 import { generateQuiz } from '../services/geminiService';
 import { Difficulty, QuizQuestion } from '../types';
+import { onlyChoiceQuestions, resolveCorrectOptionIndex } from '../utils/choiceQuestions';
 
 interface QuizBattleProps {
   onClose: () => void;
@@ -56,10 +57,9 @@ export const QuizBattleMode: React.FC<QuizBattleProps> = ({ onClose, onComplete 
   // Transform questions to have numeric correctAnswer
   const transformQuestions = (questions: QuizQuestion[]): BattleQuestion[] => {
     return questions.map(q => {
-      const correctIndex = q.options.findIndex(opt => opt === q.correctAnswer);
       return {
         ...q,
-        correctAnswer: correctIndex >= 0 ? correctIndex : 0,
+        correctAnswer: Math.max(0, resolveCorrectOptionIndex(q)),
         originalAnswer: q.correctAnswer,
       };
     });
@@ -229,7 +229,9 @@ export const QuizBattleMode: React.FC<QuizBattleProps> = ({ onClose, onComplete 
           setTimeout(() => reject(new Error('Quiz generation timeout')), 15000)
         );
         
-        rawQuestions = await Promise.race([quizPromise, timeoutPromise]);
+        rawQuestions = onlyChoiceQuestions(await Promise.race([quizPromise, timeoutPromise]));
+        // generateQuiz answers with an empty list, not an error, when the AI is unavailable.
+        if (rawQuestions.length < 5) throw new Error('Not enough questions with answer choices');
       } catch (quizError) {
         console.error('[QuizBattle] Quiz generation failed, using fallback questions:', quizError);
         // Fallback: Use simple pre-generated questions
@@ -735,6 +737,32 @@ export const QuizBattleMode: React.FC<QuizBattleProps> = ({ onClose, onComplete 
     const won = myScore > opponentScore;
     const tied = myScore === opponentScore;
     const pointsEarned = won ? 50 : tied ? 25 : 10;
+
+    // Finished first: nobody has won until the other child has finished or left.
+    if (battle.status !== 'completed' && opponent && opponent.id !== 'mira_bot' && opponent.isConnected !== false) {
+      const stopWaiting = () => {
+        addPoints(10);
+        onComplete(false, 10);
+        onClose();
+      };
+      return (
+        <BattleModal onClose={stopWaiting} title="You've finished!">
+          <div className="text-center py-6">
+            <div className="text-7xl mb-4" aria-hidden="true">⏳</div>
+            <div role="status">
+              <h3 className="text-2xl font-bold text-gray-900 mb-2">Waiting for {opponent.name} to finish</h3>
+              <p className="text-gray-600 mb-6">You scored {myScore} points. The result will appear here.</p>
+            </div>
+            <button
+              onClick={stopWaiting}
+              className="w-full bg-gray-100 text-gray-700 font-bold py-4 rounded-xl hover:bg-gray-200"
+            >
+              Leave without waiting (+10 points)
+            </button>
+          </div>
+        </BattleModal>
+      );
+    }
 
     return (
       <BattleModal

@@ -4,9 +4,10 @@ import { AnswerShape } from './sunny/AnswerShape';
 import './SunnyBitesClassroom.css';
 import React, { useState, useEffect } from 'react';
 import { classroomService, ClassroomSession, ClassroomStudent } from '../services/classroomService';
-import { QuizQuestion, Difficulty } from '../types';
+import { Difficulty } from '../types';
 import { generateQuiz } from '../services/geminiService';
 import { SUBJECTS } from '../constants';
+import { onlyChoiceQuestions, resolveCorrectOptionIndex } from '../utils/choiceQuestions';
 
 // Subject topics mapping for classroom mode
 const SUBJECT_TOPICS: Record<string, string[]> = {
@@ -24,37 +25,6 @@ const SUBJECT_TOPICS: Record<string, string[]> = {
   'D&T': ['Design Process', 'Materials', 'Food Technology', 'Structures'],
   'Religious Education': ['Christianity', 'Islam', 'Judaism', 'Hinduism', 'Festivals'],
   'Citizenship': ['Rights', 'Responsibilities', 'Community', 'Democracy']
-};
-
-const normalizeAnswerText = (value?: string): string => (value ?? '').trim().toLowerCase();
-
-const resolveCorrectOptionIndex = (question: QuizQuestion): number => {
-  if (!question || !question.options?.length) return -1;
-  const normalizedCorrect = normalizeAnswerText(question.correctAnswer);
-  if (normalizedCorrect) {
-    const exactMatch = question.options.findIndex(option => normalizeAnswerText(option) === normalizedCorrect);
-    if (exactMatch >= 0) return exactMatch;
-  }
-
-  const trimmed = question.correctAnswer?.trim();
-  if (!trimmed) return -1;
-
-  const parsedIndex = Number(trimmed);
-  if (!Number.isNaN(parsedIndex)) {
-    if (question.options[parsedIndex]) return parsedIndex;
-    const oneBasedIndex = parsedIndex - 1;
-    if (question.options[oneBasedIndex]) return oneBasedIndex;
-  }
-
-  const letterMatch = trimmed.match(/^([A-Za-z])/);
-  if (letterMatch) {
-    const letterIndex = letterMatch[1].toUpperCase().charCodeAt(0) - 65;
-    if (letterIndex >= 0 && letterIndex < question.options.length) {
-      return letterIndex;
-    }
-  }
-
-  return -1;
 };
 
 interface ClassroomModeProps {
@@ -156,7 +126,11 @@ const ClassroomMode: React.FC<ClassroomModeProps> = ({ userId, userName, isTeach
       );
       
       // Take only the requested number of questions
-      const questions = allQuestions.slice(0, questionCount);
+      const questions = onlyChoiceQuestions(allQuestions).slice(0, questionCount);
+      if (questions.length === 0) {
+        setError('We could not get questions for this topic just now. Please try again, or choose another topic.');
+        return;
+      }
 
       const newSession = await classroomService.createSession(
         userId,

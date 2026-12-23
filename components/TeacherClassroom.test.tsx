@@ -22,6 +22,15 @@ async function create(){
  return {...view,exit};
 }
 describe('Clear Path teacher classroom preserves realtime behavior',()=>{
+ it('leaves out questions pupils could not answer with a button, and never opens an empty quiz',async()=>{
+  api.generate.mockResolvedValueOnce([{question:'Fill in ____',options:[],correctAnswer:'add',explanation:''},...questions]);
+  const view=await create();expect(api.createSession.mock.calls[0][6]).toEqual(questions);view.unmount();api.createSession.mockClear();
+  api.generate.mockResolvedValueOnce([]);render(<ClassroomMode userId="synthetic-teacher" userName="Sample Teacher" isTeacher onExit={vi.fn()}/>);
+  fireEvent.click(screen.getByRole('button',{name:/Create New Session/}));fireEvent.change(screen.getByLabelText('Session Title'),{target:{value:'Fractions'}});
+  fireEvent.click(screen.getByRole('button',{name:/^Maths$/}));fireEvent.change(screen.getByLabelText('Topic'),{target:{value:'Fractions'}});
+  fireEvent.click(screen.getByRole('button',{name:/^Create Session$/}));
+  expect(await screen.findByText(/could not get questions for this topic/)).toBeVisible();expect(api.createSession).not.toHaveBeenCalled();
+ });
  it('preserves create, live membership, teacher timer, next and completion without submitting answers',async()=>{
   const view=await create();
   expect(api.generate).toHaveBeenCalledExactlyOnceWith('Maths','Fractions','Medium',10);
