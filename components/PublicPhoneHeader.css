@@ -1,7 +1,13 @@
 /* The entry-page disclosure is phone-only; desktop public navigation stays inline. */
-.public-entry-menu-toggle, .public-entry-phone-only { display: none; }
+.public-entry-menu-toggle { display: none; }
+/* Keep the footer below the first screen, so it does not jump while a page loads. */
+.sunny-landing-shell > main { min-height: 100vh; }
 
 @media (max-width: 767px) {
+  .sunny-landing-header:not(.sunny-public-entry-header) .landing-header-inner { flex-wrap: nowrap; padding: 10px 16px; }
+  .sunny-landing-header:not(.sunny-public-entry-header) .landing-header-logo { width: 200px; max-width: 100%; }
+  .sunny-landing-header:not(.sunny-public-entry-header) .sunny-logo svg { width: 100%; height: auto; }
+  .sunny-landing-header:not(.sunny-public-entry-header) .kid-button { flex: none; }
   .sunny-public-entry-header {
     --public-header-paper: var(--display-paper, #fff);
     --public-header-ink: var(--display-ink, #172033);
@@ -53,5 +59,4 @@
   .sunny-public-entry-header :is(button,a):focus-visible {
     outline: 4px solid #1E55C8 !important; outline-offset: 3px !important;
   }
-  .sunny-public-entry-header .public-entry-desktop-login { display: none; }
 }

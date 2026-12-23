@@ -102,6 +102,7 @@ export async function deleteChildData(projectId: string, accessToken: string, ch
     })),
     { delete: documentName(projectId, `gameProfiles/${childId}`) },
     { delete: documentName(projectId, `leaderboard/${childId}`) },
+    { delete: documentName(projectId, `aiUsage/${childId}`) },
   ]);
 }
 

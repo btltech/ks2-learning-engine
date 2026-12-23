@@ -287,10 +287,10 @@ export const EnglishQuestions: BankQuestion[] = [
   },
 {
     id: 'eng-read-miriac46-2',
-    question: "When Jack looks at the broken window and thinks, \"I must fix it before Mom sees,\" he is making an inference about his feelings. Which of the following best describes this inference?",
+    question: "When Jack looks at the broken window and thinks, \"I must fix it before Mum sees,\" he is making an inference about his feelings. Which of the following best describes this inference?",
     options: ["Jack feels scared","Jack feels angry","Jack feels guilty","Jack feels happy"],
     correctAnswer: "Jack feels guilty",
-    explanation: "He worries about Mom finding out, showing guilt. Nice work using evidence to support your answer!",
+    explanation: "He worries about Mum finding out, showing guilt. Nice work using evidence to support your answer!",
     questionType: QuestionType.MultipleChoice,
     cognitiveLevel: CognitiveLevel.Analyze,
     subject: 'English',

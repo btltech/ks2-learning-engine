@@ -2,7 +2,7 @@ import { CURATED_LANGUAGES, getCurriculumUnit, getYearGroupForAge } from '../dat
 import { Difficulty } from '../types';
 import { validateLesson } from './contentValidator';
 
-export const LESSON_MODEL = 'gemini-2.5-flash';
+export const LESSON_MODEL = 'gemini-3.5-flash-lite';
 export const LESSON_PROMPT_VERSION = 'ks2-lesson-v3';
 
 export interface LessonRequestContext {

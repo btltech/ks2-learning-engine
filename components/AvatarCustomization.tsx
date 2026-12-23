@@ -142,7 +142,7 @@ const AvatarCustomization: React.FC<AvatarCustomizationProps> = ({
           </button>
           <div className="text-center flex-1">
             <h1 className="text-2xl font-bold text-white">Make my picture</h1>
-            <p className="text-white/60">Personalize your character!</p>
+            <p className="text-white/60">Personalise your character!</p>
           </div>
           <div className="w-20" /> {/* Spacer for centering */}
         </div>
@@ -217,7 +217,6 @@ const AvatarCustomization: React.FC<AvatarCustomizationProps> = ({
               <div className="mt-4 pt-4 border-t border-white/10">
                 <p className="text-white/50 text-xs text-center">Your avatar appears in:</p>
                 <div className="flex justify-center gap-3 mt-2 text-xs text-white/70">
-                  <span>🏆 Leaderboard</span>
                   <span>👤 Profile</span>
                   <span>⚔️ Battles</span>
                 </div>

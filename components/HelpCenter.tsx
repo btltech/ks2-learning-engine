@@ -5,9 +5,9 @@ import { RADIUS } from '../constants';
 const HelpCenter: React.FC = () => {
   return (
     <InfoPage 
-      title="Help Center" 
+      title="Help Centre" 
       emoji="💬"
-      lastUpdated="August 10, 2026"
+      lastUpdated="10 August 2026"
     >
       <div className="prose max-w-none">
         <h2 className="text-2xl font-bold text-gray-900 mb-4">We're Here to Help</h2>

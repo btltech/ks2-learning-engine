@@ -3,7 +3,7 @@ import InfoPage from './InfoPage';
 
 const PrivacyPolicy: React.FC = () => {
   return (
-    <InfoPage title="Privacy Policy" emoji="🔒" lastUpdated="August 10, 2026">
+    <InfoPage title="Privacy Policy" emoji="🔒" lastUpdated="23 December 2026">
       <div className="prose max-w-none">
         <div className="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-6 text-sm text-blue-950">
           <p className="font-bold mb-1">A shorter explanation for children is available.</p>
@@ -49,7 +49,7 @@ const PrivacyPolicy: React.FC = () => {
         <ul className="list-disc pl-6 text-gray-700 space-y-1 mb-4">
           <li>First name, age, internal profile identifier and link to the managing parent</li>
           <li>A one-way hash of the private 4–6 digit PIN; the PIN itself is not kept</li>
-          <li>Class memberships and the display name or alias needed for a class, battle or leaderboard</li>
+          <li>Class memberships and the display name or alias needed for a class or battle</li>
           <li>Quiz history, answers, scores, time spent, points, streaks, rewards, difficulty and subject mastery</li>
           <li>MiRa questions and the subject or lesson context needed to answer them</li>
           <li>Avatar, sound, language, accessibility and interface preferences</li>
@@ -101,7 +101,7 @@ const PrivacyPolicy: React.FC = () => {
         <ul className="list-disc pl-6 text-gray-700 space-y-2 mb-4">
           <li><strong>Google Firebase:</strong> authentication, user profiles, learning records, classes and application data.</li>
           <li><strong>Google Gemini API:</strong> AI-assisted lessons, explanations, hints and reports described above.</li>
-          <li><strong>Cloudflare:</strong> website delivery, Pages Functions, security, Turnstile checks, short-lived rate-limit data, KV and R2-hosted learning audio.</li>
+          <li><strong>Cloudflare:</strong> website delivery, Pages Functions, security, Turnstile checks, short-lived rate-limit data and R2-hosted learning audio.</li>
           <li><strong>Resend:</strong> sends contact-form notifications to our support mailbox.</li>
           <li><strong>Sentry, only when configured:</strong> receives privacy-minimised technical error reports without session replay or account identifiers.</li>
         </ul>
@@ -125,7 +125,9 @@ const PrivacyPolicy: React.FC = () => {
           <li><strong>Child profiles:</strong> until the parent deletes the profile or asks us to remove it, subject to short operational backup and security-log cycles.</li>
           <li><strong>Contact messages:</strong> normally no longer than 12 months, unless needed for an ongoing safeguarding, complaint or legal matter.</li>
           <li><strong>Question-quality totals:</strong> while the associated question remains in use or while the aggregate is needed to assess content quality.</li>
-          <li><strong>Application rate-limit keys:</strong> normally no more than two minutes. Hosting and security logs follow Cloudflare's applicable retention settings.</li>
+          <li><strong>AI usage counts:</strong> how many AI requests an account made in the last minute and day, never what was asked. Each count is replaced by the next one and removed with the profile.</li>
+          <li><strong>Administrator role changes:</strong> a security record of which account changed another account's role, and when.</li>
+          <li><strong>Other rate-limit information:</strong> held in memory for a few minutes. Hosting and security logs follow Cloudflare's applicable retention settings.</li>
           <li><strong>Device storage:</strong> until the user signs out, clears it, resets the app or the app removes an expired cache.</li>
         </ul>
 

@@ -249,7 +249,7 @@ const SubjectProgressCharts: React.FC<SubjectProgressChartsProps> = ({
                 {data.progress >= 80 ? (
                   <p className="text-sm">Great work! Try challenging quizzes to master remaining topics.</p>
                 ) : data.progress >= 50 ? (
-                  <p className="text-sm">You're doing well! Keep practicing to improve mastery.</p>
+                  <p className="text-sm">You're doing well! Keep practising to improve mastery.</p>
                 ) : (
                   <p className="text-sm">Keep going! Complete more lessons to unlock new topics.</p>
                 )}
@@ -263,7 +263,7 @@ const SubjectProgressCharts: React.FC<SubjectProgressChartsProps> = ({
       <div className="bg-blue-50 border border-blue-200 rounded-xl p-6">
         <h3 className="font-bold text-blue-900 mb-4 flex items-center gap-2">
           <SparklesIcon className="h-5 w-5" />
-          Personalized Recommendations
+          Personalised Recommendations
         </h3>
         <div className="space-y-3">
           {rankedSubjects.length > 0 && getSubjectData(rankedSubjects[rankedSubjects.length - 1]).progress < 50 && (

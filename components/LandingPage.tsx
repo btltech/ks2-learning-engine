@@ -97,8 +97,9 @@ const LandingPage: React.FC = () => {
 
       <section className="landing-section landing-subjects" aria-labelledby="subjects-heading">
         <KidCard className="landing-subject-banner">
-          <div className="landing-subject-heading"><Owl pose="reading" height={94} /><h2 id="subjects-heading">Every Key Stage 2 subject</h2></div>
+          <div className="landing-subject-heading"><Owl pose="reading" height={94} /><h2 id="subjects-heading">Key Stage 2 subjects in one place</h2></div>
           <ul className="landing-subject-grid">{SUBJECTS.map(subject => <li key={subject.name} className={`landing-subject-tile landing-tint-${subject.tint}`} title={subject.desc}><SubjectIcon name={subject.icon} size={60} /><span>{subject.name}</span><span className="sr-only">{subject.desc}</span></li>)}</ul>
+          <p>Plus PE, PSHE, Design &amp; Technology and Religious Education.</p>
         </KidCard>
       </section>
 
@@ -114,8 +115,8 @@ const LandingPage: React.FC = () => {
       <section className="landing-section landing-grownups" aria-labelledby="audience-heading">
         <h2 id="audience-heading" className="sr-only">Designed for everyone in the classroom</h2>
         <h2 id="trust-heading" className="sr-only">Built around safe, focused learning</h2>
-        <KidCard><h3>For parents and carers</h3><p>See which topics your child is mastering and where they need a little more help. Parents create each child profile and private PIN; no child email is needed.</p><p>Parent codes help families support learning safely. Daily streaks, badges, a leaderboard and avatar customisation keep children motivated.</p><KidButton variant="white" onClick={() => navigate('/parent-guide')}><ArrowRightIcon aria-hidden="true" /> Read the parent guide</KidButton></KidCard>
-        <KidCard><h3>For teachers</h3><p>Quiz activities and SATs practice aligned to the Year 6 National Curriculum can support homework and lesson starters.</p><p>Times Table Sprint, History Match, Science Sorter and more — learning disguised as fun.</p><KidButton variant="white" onClick={() => navigate('/teacher-guide')}><ArrowRightIcon aria-hidden="true" /> Read the teacher guide</KidButton></KidCard>
+        <KidCard><h3>For parents and carers</h3><p>See which topics your child is mastering and where they need a little more help. Parents create each child profile and private PIN; no child email is needed.</p><p>Parent codes help families support learning safely. Daily streaks, badges and avatar customisation keep children motivated.</p><KidButton variant="white" onClick={() => navigate('/parent-guide')}><ArrowRightIcon aria-hidden="true" /> Read the parent guide</KidButton></KidCard>
+        <KidCard><h3>For teachers</h3><p>Quiz activities and SATs practice aligned to the Year 6 National Curriculum can support homework and lesson starters.</p><p>Times Table Sprint, Spelling Workshop, History Detective and more — learning disguised as fun.</p><KidButton variant="white" onClick={() => navigate('/teacher-guide')}><ArrowRightIcon aria-hidden="true" /> Read the teacher guide</KidButton></KidCard>
       </section>
       <section className="landing-section landing-final-note" aria-labelledby="cta-heading"><h2 id="cta-heading">Give your child the best start. It’s completely free.</h2><p>Create a free account and explore focused KS2 practice at your child’s pace.</p><div className="landing-actions"><KidButton onClick={startLearning}>Create a family account</KidButton><KidButton variant="white" onClick={() => navigate('/login')}>Sign In</KidButton></div><p>No credit card · No subscription · No ads</p></section>
     </div>

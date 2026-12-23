@@ -20,11 +20,12 @@ export class VersionService {
       
       if (storedVersion !== APP_VERSION) {
         console.log(`[Version] New version detected: ${storedVersion} → ${APP_VERSION}`);
-        await this.clearAllCaches();
+        // On a first visit there is nothing old to clear and nothing to announce.
+        if (storedVersion) {
+          await this.clearAllCaches();
+          this.showUpdateNotification();
+        }
         localStorage.setItem(CACHE_VERSION_KEY, APP_VERSION);
-        
-        // Show update notification briefly
-        this.showUpdateNotification();
       }
 
       // Start periodic version checks (detect server updates)
@@ -129,9 +130,6 @@ export class VersionService {
         }
       });
 
-      // Clear sessionStorage
-      sessionStorage.clear();
-
       console.log('[Version] All caches cleared successfully');
     } catch (error) {
       console.error('[Version] Cache clearing error:', error);
@@ -149,16 +147,17 @@ export class VersionService {
       top: 20px;
       left: 50%;
       transform: translateX(-50%);
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-      color: white;
+      background: #172033;
+      color: #fff;
       padding: 12px 24px;
       border-radius: 12px;
       box-shadow: 0 4px 12px rgba(0,0,0,0.15);
       font-weight: 600;
       z-index: 10000;
-      animation: slideDown 0.3s ease-out;
-      font-size: 14px;
+      animation: ${matchMedia('(prefers-reduced-motion: reduce)').matches ? 'none' : 'slideDown 0.3s ease-out'};
+      font-size: 18px;
     `;
+    toast.setAttribute('role', 'status');
     toast.textContent = message;
 
     // Add animation

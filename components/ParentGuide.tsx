@@ -7,7 +7,7 @@ const ParentGuide: React.FC = () => {
     <InfoPage 
       title="Parent Guide" 
       emoji="👨‍👩‍👧‍👦"
-      lastUpdated="August 10, 2026"
+      lastUpdated="10 August 2026"
     >
       <div className="prose max-w-none">
         <h2 className="text-2xl font-bold text-gray-900 mb-4">Supporting Your Child's Learning Journey</h2>

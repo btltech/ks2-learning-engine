@@ -4,31 +4,19 @@
 
 # KS2 Learning Engine
 
-**Version:** 1.4.0 | **Live Demo:** [https://67e255d7.ks2-learning-engine.pages.dev](https://67e255d7.ks2-learning-engine.pages.dev)
+A free learning app for children aged 7 to 11 (Key Stage 2), with tools for parents, teachers and administrators.
 
-An AI-powered, full-stack educational platform for KS2 primary students featuring adaptive learning, multi-language support, teacher analytics, and school integration.
+**Live site:** [https://demiwuraks2.co.uk](https://demiwuraks2.co.uk)
 
-**Now available on:** 🌐 Web (React) + 📱 iOS Native (Swift/SwiftUI)
+## Documentation
 
-📚 **[Read the Comprehensive Documentation →](COMPREHENSIVE_APP_DOCUMENTATION.md)**  
-📱 **[iOS App Setup Guide →](START_HERE_IOS.md)**
-
-## Quick Links
-
-### Web Application
-- 🎯 [Complete Roadmap Summary](COMPLETE_ROADMAP_SUMMARY.md)
-- 📊 [Final Implementation Report](FINAL_IMPLEMENTATION_REPORT.md)
-- 🚀 [Deployment Guide](DEPLOYMENT_GUIDE.md)
-
-### iOS Native App ✨ NEW
-- 📱 [iOS App - Start Here](START_HERE_IOS.md)
-- 🏗️ [iOS Setup Guide](ios/SETUP_GUIDE.md)
-- 📖 [iOS README](ios/README.md)
-- 📋 [File Structure](ios/FILE_STRUCTURE.md)
-
-### Complete Documentation
-- 📚 [Complete Project Documentation](COMPLETE_PROJECT_DOCUMENTATION.md)
-- ✅ [iOS App Complete Summary](IOS_APP_COMPLETE.md)
+- [Deployment guide](DEPLOYMENT_GUIDE.md)
+- [Contributing](CONTRIBUTING.md) and [changelog](CHANGELOG.md)
+- [Natural voice (Kokoro)](docs/KOKORO_TTS.md)
+- [Yoruba audio](docs/YORUBA_AUDIO_PIPELINE.md)
+- [Compliance runbook](docs/COMPLIANCE_RUNBOOK.md) and [artwork licences](docs/ARTWORK_LICENCES.md)
+- [iOS app](ios/README.md)
+- [Old status reports](docs/archive/README.md): kept for history, and often out of date
 
 ## Run Locally
 
@@ -37,6 +25,6 @@ An AI-powered, full-stack educational platform for KS2 primary students featurin
 
 1. Install dependencies:
    `npm install`
-2. Create a local env file (recommended: copy [.env.example](.env.example) to `.env.local`) and set `VITE_GEMINI_API_KEY` (plus the `VITE_FIREBASE_*` keys)
+2. Create a local env file (recommended: copy [.env.example](.env.example) to `.env.local`) and set the `VITE_FIREBASE_*` keys. The Gemini key belongs only in the Cloudflare server secret `GEMINI_API_KEY`
 3. Run the app:
    `npm run dev`

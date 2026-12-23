@@ -653,7 +653,7 @@ export const ArtandDesignQuestions: BankQuestion[] = [
   {
     id: 'art-crea-mirj3djl-3',
     question: "Which action best shows you are applying observation skills in a sketch book?",
-    options: ["Copying a picture from a magazine","Drawing a quick study of a plant’s leaves before adding details","Writing a poem about your favorite colour","Skipping the sketch book and starting straight with painting"],
+    options: ["Copying a picture from a magazine","Drawing a quick study of a plant’s leaves before adding details","Writing a poem about your favourite colour","Skipping the sketch book and starting straight with painting"],
     correctAnswer: "Drawing a quick study of a plant’s leaves before adding details",
     explanation: "Doing a quick study shows you’re using observation to inform your final artwork. Excellent choice!",
     questionType: QuestionType.MultipleChoice,

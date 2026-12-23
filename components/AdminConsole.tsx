@@ -440,6 +440,7 @@ const UserManagementView: React.FC = () => {
     admin: false,
   });
   const [savingRoles, setSavingRoles] = useState(false);
+  const [pendingRoles, setPendingRoles] = useState<{ email: string; roles: string[] } | null>(null);
 
   const loadUsers = async () => {
     setUsersLoading(true);
@@ -468,7 +469,7 @@ const UserManagementView: React.FC = () => {
     return candidate.role === roleFilter || candidate.roles?.includes(roleFilter as any);
   });
 
-  const submitRoleUpdate = async () => {
+  const requestRoleUpdate = () => {
     const email = manageEmail.trim().toLowerCase();
     if (!email) {
       showToast('error', 'Enter an email address');
@@ -482,6 +483,13 @@ const UserManagementView: React.FC = () => {
       showToast('error', 'Select at least one role');
       return;
     }
+
+    setPendingRoles({ email, roles });
+  };
+
+  const submitRoleUpdate = async () => {
+    if (!pendingRoles) return;
+    const { email, roles } = pendingRoles;
 
     const firebaseUser = auth.currentUser;
     if (!firebaseUser) {
@@ -513,6 +521,7 @@ const UserManagementView: React.FC = () => {
       showToast('error', e?.message || 'Failed to update roles');
     } finally {
       setSavingRoles(false);
+      setPendingRoles(null);
     }
   };
 
@@ -542,13 +551,30 @@ const UserManagementView: React.FC = () => {
             className="flex-1 px-4 py-2 border rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
           />
           <button
-            onClick={submitRoleUpdate}
+            onClick={requestRoleUpdate}
             disabled={savingRoles}
             className="bg-indigo-600 disabled:bg-indigo-300 text-white px-4 py-2 rounded-lg hover:bg-indigo-700 transition-colors"
           >
             {savingRoles ? 'Updating…' : 'Update Roles'}
           </button>
         </div>
+
+        {pendingRoles && (
+          <div role="alertdialog" aria-labelledby="confirm-roles-text" className="p-4 border-2 border-amber-500 bg-amber-50 rounded-lg space-y-3">
+            <p id="confirm-roles-text" className="text-gray-900">
+              Set <strong>{pendingRoles.email}</strong> to <strong>{pendingRoles.roles.join(', ')}</strong>? This replaces all of their current roles.
+              {pendingRoles.roles.includes('admin') && ' An admin can see and change every account.'}
+            </p>
+            <div className="flex flex-wrap gap-3">
+              <button type="button" autoFocus onClick={() => setPendingRoles(null)} disabled={savingRoles} className="min-h-[44px] px-4 py-2 border border-gray-400 bg-white text-gray-900 rounded-lg">
+                Cancel
+              </button>
+              <button type="button" onClick={submitRoleUpdate} disabled={savingRoles} className="min-h-[44px] px-4 py-2 bg-indigo-600 disabled:bg-indigo-300 text-white rounded-lg">
+                {savingRoles ? 'Changing…' : 'Change roles'}
+              </button>
+            </div>
+          </div>
+        )}
 
         <div className="flex flex-wrap gap-4">
           {(Object.keys(manageRoles) as Array<keyof typeof manageRoles>).map((r) => (

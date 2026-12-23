@@ -3,8 +3,10 @@
 // - Requires caller to have custom claim: { admin: true }
 // - Sets target user's custom claims via Identity Platform Admin REST API
 // - Syncs Firestore user profile role/roles via Firestore REST API
+// - Records who changed what in `adminAudit` before changing anything
 
 import { createRemoteJWKSet, jwtVerify, SignJWT, importPKCS8 } from 'jose';
+import { commit, documentName, firestoreFields, getDocument } from '../../../functions-shared/firebase-admin';
 
 type PagesFunction<E = unknown> = (context: {
   request: Request;
@@ -236,7 +238,7 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
   }
 
   try {
-    await verifyCallerIsAdmin(request, projectId);
+    const caller = await verifyCallerIsAdmin(request, projectId);
 
     const body = (await request.json()) as any;
     const email = typeof body?.email === 'string' ? body.email.trim().toLowerCase() : '';
@@ -269,6 +271,28 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
     if (!user) {
       return json(404, { error: 'No auth user found for that email' });
     }
+
+    // Every change needs an admin to make it. If admins cannot remove themselves,
+    // there is always at least one left.
+    if (user.localId === caller.uid && !uniqueRoles.includes('admin')) {
+      return json(400, { error: 'You cannot remove your own admin access. Ask another admin to do it.' });
+    }
+
+    const profile = await getDocument(projectId, accessToken, `users/${encodeURIComponent(user.localId)}`);
+    await commit(projectId, accessToken, [{
+      update: {
+        name: documentName(projectId, `adminAudit/${crypto.randomUUID()}`),
+        fields: firestoreFields({
+          action: 'set-user-roles',
+          actorUid: caller.uid,
+          targetUid: user.localId,
+          previousRoles: profile?.roles ?? (profile?.role ? [profile.role] : []),
+          newRoles: uniqueRoles,
+          createdAt: new Date(),
+        }),
+      },
+      currentDocument: { exists: false },
+    }]);
 
     await setCustomClaims(projectId, accessToken, user.localId, claims);
 

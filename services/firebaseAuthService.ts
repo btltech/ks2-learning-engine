@@ -231,7 +231,11 @@ export const firebaseAuthService = {
       // Use Firebase's hosted action handler. Supplying the current site origin here
       // makes email delivery fail whenever a newly-added custom domain has not yet
       // been added to Firebase Authentication's authorised-domain list.
-      await sendEmailVerification(firebaseUser);
+      // The account already exists here, so a failed email must not undo it: the
+      // reminder shown after sign-in can send another.
+      await sendEmailVerification(firebaseUser).catch((error) => {
+        console.warn('Verification email not sent:', error);
+      });
 
       // Reserve a guaranteed-unique parent code via server (best-effort).
       const isTestEnv =
@@ -391,14 +395,14 @@ export const firebaseAuthService = {
       const userDoc = await getDoc(doc(db, 'users', firebaseUser.uid));
       
       if (!userDoc.exists()) {
-        // Profile doesn't exist (orphaned auth account) - create a basic one
-        // User can update their details later
+        // Sign-up was interrupted before the profile was saved. Only parents can
+        // register themselves, and the database rules accept nothing else here.
         const childCode = Math.random().toString(36).substring(2, 8).toUpperCase();
         const newProfile: UserProfile = {
           id: firebaseUser.uid,
           name: firebaseUser.displayName || email.split('@')[0],
-          role: 'student', // Default role - user can contact support to change
-          roles: ['student'],
+          role: 'parent',
+          roles: ['parent'],
           age: 9,
           avatarConfig: { color: '#4F46E5' },
           totalPoints: 0,
@@ -411,11 +415,13 @@ export const firebaseAuthService = {
           quizHistory: [],
           preferredDifficulty: Difficulty.Medium,
           childCode,
+          childrenIds: [],
+          parentCode: Math.random().toString(36).substring(2, 8).toUpperCase(),
         };
         
         await setDoc(doc(db, 'users', firebaseUser.uid), {
           ...newProfile,
-          email: normalizedEmail,
+          email: firebaseUser.email || normalizedEmail,
           emailVerified: firebaseUser.emailVerified,
           createdAt: Timestamp.now(),
           updatedAt: Timestamp.now(),

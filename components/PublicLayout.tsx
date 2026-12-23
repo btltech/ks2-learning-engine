@@ -1,6 +1,5 @@
 import React, { useEffect, useId, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { GRADIENTS, SHADOWS } from '../constants';
 import { OwlLogo } from './sunny/OwlLogo';
 import { KidButton } from './sunny/KidButton';
 import './LandingPage.css';
@@ -46,19 +45,19 @@ export const PublicLayout: React.FC<PublicLayoutProps> = ({ children }) => {
     navigate(path);
   };
 
-  const headerAppearance = isLanding ? 'sunny-landing-header' : `bg-gradient-to-r ${GRADIENTS.primary} ${SHADOWS.large} sticky top-0 z-50`;
+  const headerAppearance = 'sunny-landing-header';
 
   return (
-    <div className={isLanding ? 'sunny-landing-shell min-h-screen flex flex-col' : 'min-h-screen flex flex-col bg-white'}>
+    <div className="sunny-landing-shell min-h-screen flex flex-col">
       <SkipToMainContent />
       {/* Simple Header */}
       <header className={`${isPublicEntry ? 'sunny-public-entry-header sunny-ui ' : ''}${headerAppearance}`}>
-        <div className={`${isPublicEntry ? 'public-entry-header-inner ' : ''}${isLanding ? 'landing-header-inner' : 'max-w-7xl mx-auto px-4 py-4 flex items-center justify-between'}`}>
+        <div className={`${isPublicEntry ? 'public-entry-header-inner ' : ''}landing-header-inner`}>
           <button
             onClick={() => navigate('/')}
-            className={isLanding ? 'sunny-brand-target landing-home' : 'sunny-brand-target flex min-w-0 items-center rounded-lg p-2'}
+            className="sunny-brand-target landing-home"
           >
-            <OwlLogo height={isLanding ? 56 : 48} sticker={!isLanding} className={isLanding ? 'landing-header-logo' : 'sunny-public-logo'} />
+            <OwlLogo height={56} sticker={false} className="landing-header-logo" />
           </button>
 
           {isPublicEntry && <>
@@ -73,7 +72,7 @@ export const PublicLayout: React.FC<PublicLayoutProps> = ({ children }) => {
             >
               <span aria-hidden="true">{menuOpen ? '✕' : '☰'}</span> Menu
             </button>
-            <nav id={navigationId} aria-label="Main" data-open={menuOpen} className={`landing-header-nav public-entry-menu${isLanding ? '' : ' public-entry-phone-only'}`}>
+            <nav id={navigationId} aria-label="Main" data-open={menuOpen} className={`landing-header-nav public-entry-menu`}>
               {[
                 ['How it works', 'how-it-works-heading'],
                 ['Subjects', 'subjects-heading'],
@@ -81,17 +80,12 @@ export const PublicLayout: React.FC<PublicLayoutProps> = ({ children }) => {
                 ['Grown-ups', 'audience-heading'],
               ].map(([label, anchor]) => <a key={anchor} href={`${isLanding ? '' : '/'}#${anchor}`} onClick={() => setMenuOpen(false)}>{label}</a>)}
             </nav>
-            <div className={`landing-header-actions${isLanding ? '' : ' public-entry-phone-only'}`}>
+            <div className={`landing-header-actions`}>
               <KidButton size="sm" variant="white" onClick={() => openAccountPage('/login')}>Sign in</KidButton>
               <KidButton size="sm" onClick={() => openAccountPage('/login?mode=register')}>Create a family account</KidButton>
             </div>
           </>}
-          {!isLanding && <button
-            onClick={() => navigate('/login')}
-            className={`${isPublicEntry ? 'public-entry-desktop-login ' : ''}bg-white text-blue-600 px-6 py-3 rounded-lg font-bold hover:bg-blue-50 motion-safe:transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white shadow-lg border-2 border-blue-100`}
-          >
-            Login
-          </button>}
+          {!isPublicEntry && <KidButton size="sm" onClick={() => navigate('/login')}>Sign in</KidButton>}
         </div>
       </header>
 
@@ -100,7 +94,7 @@ export const PublicLayout: React.FC<PublicLayoutProps> = ({ children }) => {
         {children}
       </main>
 
-      <Footer variant={isLanding ? 'sunny' : 'default'} />
+      <Footer variant="sunny" />
 
       {/* Cookie Consent Banner */}
       <CookieBanner />

@@ -16,7 +16,7 @@ export const languagesQuestions: BankQuestion[] = [
   { id: 'l-fr-nu-04', subject: 'Languages', topic: 'French: Numbers', ageGroup: [9, 10], difficulty: Difficulty.Medium, question: 'Ten', options: ['Dix', 'Neuf', 'Huit', 'Sept'], correctAnswer: 'Dix' },
   { id: 'l-fr-nu-05', subject: 'Languages', topic: 'French: Numbers', ageGroup: [9, 10], difficulty: Difficulty.Medium, question: 'Five', options: ['Cinq', 'Quatre', 'Six', 'Sept'], correctAnswer: 'Cinq' },
 
-  // Colors (Medium)
+  // Colours (Medium)
   { id: 'l-fr-co-01', subject: 'Languages', topic: 'French: Colors', ageGroup: [9, 10], difficulty: Difficulty.Medium, question: 'Red', options: ['Rouge', 'Bleu', 'Vert', 'Jaune'], correctAnswer: 'Rouge' },
   { id: 'l-fr-co-02', subject: 'Languages', topic: 'French: Colors', ageGroup: [9, 10], difficulty: Difficulty.Medium, question: 'Blue', options: ['Bleu', 'Rouge', 'Noir', 'Blanc'], correctAnswer: 'Bleu' },
   { id: 'l-fr-co-03', subject: 'Languages', topic: 'French: Colors', ageGroup: [9, 10], difficulty: Difficulty.Medium, question: 'Green', options: ['Vert', 'Jaune', 'Rouge', 'Gris'], correctAnswer: 'Vert' },
@@ -46,7 +46,7 @@ export const languagesQuestions: BankQuestion[] = [
   { id: 'l-es-nu-05', subject: 'Languages', topic: 'Spanish: Numbers', ageGroup: [9, 10], difficulty: Difficulty.Medium, question: 'Five', options: ['Cinco', 'Cuatro', 'Seis', 'Siete'], correctAnswer: 'Cinco' },
 
   // ===== GERMAN =====
-  // Colors
+  // Colours
   { id: 'l-de-co-01', subject: 'Languages', topic: 'German: Colors', ageGroup: [9, 10], difficulty: Difficulty.Medium, question: 'Red', options: ['Rot', 'Blau', 'Grün', 'Gelb'], correctAnswer: 'Rot' },
 
   // ===== WELSH (Cymraeg) =====
@@ -64,7 +64,7 @@ export const languagesQuestions: BankQuestion[] = [
   { id: 'l-cy-nu-04', subject: 'Languages', topic: 'Welsh: Numbers', ageGroup: [9, 10], difficulty: Difficulty.Medium, question: 'Four', options: ['Pedwar', 'Pump', 'Tri', 'Dau'], correctAnswer: 'Pedwar' },
   { id: 'l-cy-nu-05', subject: 'Languages', topic: 'Welsh: Numbers', ageGroup: [9, 10], difficulty: Difficulty.Medium, question: 'Five', options: ['Pump', 'Pedwar', 'Chwech', 'Saith'], correctAnswer: 'Pump' },
 
-  // Colors
+  // Colours
   { id: 'l-cy-co-01', subject: 'Languages', topic: 'Welsh: Colors', ageGroup: [9, 10], difficulty: Difficulty.Medium, question: 'Red', options: ['Coch', 'Glas', 'Gwyrdd', 'Melyn'], correctAnswer: 'Coch' },
   { id: 'l-cy-co-02', subject: 'Languages', topic: 'Welsh: Colors', ageGroup: [9, 10], difficulty: Difficulty.Medium, question: 'Blue', options: ['Glas', 'Coch', 'Du', 'Gwyn'], correctAnswer: 'Glas' },
   { id: 'l-cy-co-03', subject: 'Languages', topic: 'Welsh: Colors', ageGroup: [9, 10], difficulty: Difficulty.Medium, question: 'Green', options: ['Gwyrdd', 'Melyn', 'Coch', 'Llwyd'], correctAnswer: 'Gwyrdd' },

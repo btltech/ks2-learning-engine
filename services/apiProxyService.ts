@@ -52,7 +52,7 @@ export const callGeminiProxy = async (request: GeminiRequest): Promise<GeminiRes
       Authorization: `Bearer ${token}`,
     },
     body: JSON.stringify({
-      model: request.model || 'gemini-2.5-flash',
+      ...(request.model ? { model: request.model } : {}), // the server picks the default
       contents: [{ parts: [{ text: request.contents }] }],
       generationConfig: request.config ? {
         responseMimeType: request.config.responseMimeType,

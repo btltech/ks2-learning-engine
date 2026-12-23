@@ -43,11 +43,11 @@ describe('public landing navigation', () => {
     expect(within(preview).getByText('✓ Correct')).toBeTruthy();
   });
 
-  it.each(['/?verified=true', '/privacy-policy'])('keeps the calmer public header on %s', path => {
+  it.each(['/?verified=true', '/privacy-policy'])('keeps a simple header in the same design on %s', path => {
     renderLanding(path);
     expect(screen.queryByRole('navigation', { name: 'Main' })).toBeNull();
-    expect(screen.getByRole('button', { name: 'Login' })).toBeTruthy();
-    expect(document.querySelector('.sunny-landing-footer')).toBeNull();
+    expect(within(screen.getByRole('banner')).getByRole('button', { name: 'Sign in' })).toBeTruthy();
+    expect(document.querySelector('.sunny-landing-footer')).toBeTruthy();
   });
 
   it.each(['/', '/login'])('exposes a named phone disclosure and returns focus on Escape on %s', path => {
@@ -69,12 +69,11 @@ describe('public landing navigation', () => {
     expect(screen.getByLabelText('Current route')).toHaveTextContent('/login?mode=register');
   });
 
-  it('links the sign-in phone menu to real landing sections and keeps its desktop login control', () => {
+  it('links the sign-in phone menu to real landing sections and keeps its sign-in control', () => {
     renderLanding('/login');
     const header = within(screen.getByRole('banner'));
     const navigation = header.getByRole('navigation', { name: 'Main' });
-    expect(navigation).toHaveClass('public-entry-phone-only');
-    expect(header.getByRole('button', { name: 'Login' })).toHaveClass('public-entry-desktop-login');
+    expect(header.getByRole('button', { name: 'Sign in' })).toBeTruthy();
     for (const link of within(navigation).getAllByRole('link')) {
       expect(link.getAttribute('href')).toMatch(/^\/#/);
       expect(document.getElementById(link.getAttribute('href')!.slice(2))).toBeTruthy();

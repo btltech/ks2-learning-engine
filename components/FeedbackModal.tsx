@@ -57,7 +57,7 @@ const FeedbackModal: React.FC<FeedbackModalProps> = ({ quizResults, studentAge, 
       celebrationTimer = setTimeout(() => speakCelebration(message, 'English', category), 250);
     } else if (percentage >= 40) {
       const messages = [
-        `Good effort! You got ${score} out of ${total}. Keep practicing!`,
+        `Good effort! You got ${score} out of ${total}. Keep practising!`,
         `Nice try! ${score} out of ${total}. You're getting better!`,
         `Well done for trying! Let's review the ones you missed.`
       ];
@@ -161,7 +161,7 @@ const FeedbackModal: React.FC<FeedbackModalProps> = ({ quizResults, studentAge, 
         {incorrectAnswers.length > 0 && (
           <section className="sunny-worth-review text-left my-8 p-4 bg-gray-50 rounded-lg" aria-labelledby="review-heading">
             <h3 id="review-heading" className="text-xl font-bold text-gray-800 mb-4">Worth another look</h3>
-            {loading ? <LoadingSpinner message="Preparing your personalized explanations..." /> : error ? (
+            {loading ? <LoadingSpinner message="Preparing your personalised explanations..." /> : error ? (
               <div className="bg-yellow-50 border border-yellow-200 rounded p-4 mb-4">
                 <p className="text-yellow-700 text-sm">{error}</p>
               </div>

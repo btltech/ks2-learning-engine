@@ -108,7 +108,7 @@ export const AccessibilitySettingsModal: React.FC<AccessibilitySettingsModalProp
               
               <div className="bg-gray-50 rounded-xl p-4">
                 <label htmlFor="display-colour-vision" className="block text-sm font-medium text-gray-900 mb-2">
-                  Color Blind Mode
+                  Colour blind mode
                 </label>
                 <p className="text-sm text-gray-500 mb-3">
                   Adjust colors for color vision deficiency

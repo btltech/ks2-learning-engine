@@ -413,7 +413,7 @@ export const HistoryQuestions: BankQuestion[] = [
   },
 {
     id: 'his-worl-mirgyxe6-2',
-    question: "What was a key cultural contribution of the early Islamic civilization in Baghdad around AD 900?",
+    question: "What was a key cultural contribution of the early Islamic civilisation in Baghdad around AD 900?",
     options: ["The invention of paper and printing presses","The creation of the first electric light bulbs","The development of advanced surgical techniques and medical knowledge","The design of the first steam engines"],
     correctAnswer: "The development of advanced surgical techniques and medical knowledge",
     explanation: "Baghdad’s House of Wisdom became a centre for learning where scholars translated Greek texts and improved medicine, including surgery. Excellent work on recognising this impact!",
@@ -1128,7 +1128,7 @@ export const HistoryQuestions: BankQuestion[] = [
   },
   {
     id: 'his-worl-mirjwnb9-4',
-    question: "The Mayan civilization was located in which modern country?",
+    question: "The Mayan civilisation was located in which modern country?",
     options: ["Mexico","Peru","Brazil","Argentina"],
     correctAnswer: "Mexico",
     explanation: "Maya cities like Tikal and Chichén Itzá were mainly in what is now Mexico, Belize and Guatemala.",
@@ -1156,9 +1156,9 @@ export const HistoryQuestions: BankQuestion[] = [
   },
   {
     id: 'his-worl-mirjwnb9-6',
-    question: "The city of Baghdad was a major center for learning during which period?",
-    options: ["Roman Empire","Early Islamic civilization around AD 900","Mongol Empire","Victorian Era"],
-    correctAnswer: "Early Islamic civilization around AD 900",
+    question: "The city of Baghdad was a major centre for learning during which period?",
+    options: ["Roman Empire","Early Islamic civilisation around AD 900","Mongol Empire","Victorian Era"],
+    correctAnswer: "Early Islamic civilisation around AD 900",
     explanation: "Baghdad became famous for its House of Wisdom, where scholars translated many ancient texts.",
     questionType: QuestionType.MultipleChoice,
     cognitiveLevel: CognitiveLevel.Understand,

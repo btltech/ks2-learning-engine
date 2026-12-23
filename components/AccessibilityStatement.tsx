@@ -2,7 +2,7 @@ import React from 'react';
 import InfoPage from './InfoPage';
 
 const AccessibilityStatement: React.FC = () => (
-  <InfoPage title="Accessibility Statement" emoji="♿" lastUpdated="August 10, 2026">
+  <InfoPage title="Accessibility Statement" emoji="♿" lastUpdated="10 August 2026">
     <div className="prose max-w-none">
       <h2 className="text-2xl font-bold text-gray-900 mb-4">Our accessibility commitment</h2>
       <p className="text-gray-700 mb-4">

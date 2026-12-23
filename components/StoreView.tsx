@@ -169,7 +169,7 @@ const StoreView: React.FC<StoreViewProps> = ({ user, onUpdateUser, onClose }) =>
                 <h2 id="store-title" className="text-4xl font-black flex items-center gap-3">
                 <span className="text-5xl" aria-hidden="true">🛍️</span> Gift Shop
               </h2>
-              <p className="opacity-90 mt-1 font-medium">Customize your avatar with amazing items!</p>
+              <p className="opacity-90 mt-1 font-medium">Customise your avatar with amazing items!</p>
               
               {/* Collection Progress */}
               <div className="mt-3 bg-white/20 rounded-full px-4 py-2 inline-flex items-center gap-2">

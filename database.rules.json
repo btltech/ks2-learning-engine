@@ -2,17 +2,30 @@
   "rules": {
     "battles": {
       "$battleId": {
-        // Battles contain children's display names and answers.  A signed-in
-        // user is the minimum safe boundary while the battle protocol is
-        // client-hosted.  Do not change these back to `true`.
-        ".read": "auth != null",
-        ".write": "auth != null",
-        
+        // A battle holds two children's names and answers, so only those two can
+        // read or change it. Until someone joins, a signed-in player who has the
+        // battle code may read it in order to join. Nobody can list battles.
+        ".read": "auth != null && (!data.exists() || data.child('host/id').val() === auth.uid || data.child('challenger/id').val() === auth.uid || (data.child('status').val() === 'waiting' && !data.child('challenger').exists()))",
+        // Create your own battle; change or delete one you are in; or take the
+        // empty place in a waiting battle. The host can never be replaced.
+        ".write": "auth != null && ((!data.exists() && newData.child('host/id').val() === auth.uid) || (data.exists() && (data.child('host/id').val() === auth.uid || data.child('challenger/id').val() === auth.uid) && (!newData.exists() || newData.child('host/id').val() === data.child('host/id').val())) || (data.child('status').val() === 'waiting' && !data.child('challenger').exists() && newData.child('challenger/id').val() === auth.uid && newData.child('host/id').val() === data.child('host/id').val()))",
+
         "host": {
-          ".validate": "newData.hasChildren(['id', 'name', 'score', 'isReady'])"
+          ".validate": "newData.hasChildren(['id', 'name', 'score', 'isReady'])",
+          "score": {
+            // Players can change their own score only.
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 2000 && (newData.val() === data.val() || newData.parent().child('id').val() === auth.uid)"
+          }
         },
         "challenger": {
-          ".validate": "newData.hasChildren(['id', 'name', 'score', 'isReady']) || !newData.exists()"
+          ".validate": "newData.hasChildren(['id', 'name', 'score', 'isReady']) && (newData.child('id').val() === auth.uid || newData.child('id').val() === data.child('id').val() || (newData.child('id').val() === 'mira_bot' && newData.parent().child('host/id').val() === auth.uid))",
+          "score": {
+            // MiRa has no sign-in, so the host's device plays for her.
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 2000 && (newData.val() === data.val() || newData.parent().child('id').val() === auth.uid || (newData.parent().child('id').val() === 'mira_bot' && newData.parent().parent().child('host/id').val() === auth.uid))"
+          }
+        },
+        "winnerId": {
+          ".validate": "newData.val() === newData.parent().child('host/id').val() || newData.val() === newData.parent().child('challenger/id').val()"
         },
         "status": {
           ".validate": "newData.val() == 'waiting' || newData.val() == 'ready' || newData.val() == 'countdown' || newData.val() == 'in_progress' || newData.val() == 'completed' || newData.val() == 'cancelled'"
@@ -21,10 +34,10 @@
     },
     "battleCodes": {
       "$code": {
-        // Codes are only useful to authenticated players.  Keeping this
-        // private prevents anonymous code enumeration and room scraping.
+        // Codes are only useful to signed-in players and cannot be listed. Only
+        // someone in the battle can create or delete its code.
         ".read": "auth != null",
-        ".write": "auth != null",
+        ".write": "auth != null && (data.exists() ? (!root.child('battles').child(data.child('battleId').val()).exists() || root.child('battles').child(data.child('battleId').val()).child('host/id').val() === auth.uid || root.child('battles').child(data.child('battleId').val()).child('challenger/id').val() === auth.uid) : root.child('battles').child(newData.child('battleId').val()).child('host/id').val() === auth.uid)",
         ".validate": "newData.hasChildren(['battleId', 'createdAt'])"
       }
     },

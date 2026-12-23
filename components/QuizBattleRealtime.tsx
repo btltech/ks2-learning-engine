@@ -753,7 +753,7 @@ export const QuizBattleMode: React.FC<QuizBattleProps> = ({ onClose, onComplete 
             {won ? 'Victory!' : tied ? "It's a Tie!" : 'Good Fight!'}
           </h3>
           <p className="text-gray-600 mb-6">
-            {won ? 'You dominated this battle!' : tied ? 'Perfectly matched!' : 'Keep practicing!'}
+            {won ? 'You dominated this battle!' : tied ? 'Perfectly matched!' : 'Keep practising!'}
           </p>
 
           <div className="flex justify-center items-center gap-6 my-8">

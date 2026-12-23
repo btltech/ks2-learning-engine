@@ -81,7 +81,7 @@ export default function AdaptiveDashboard({ studentId, onClose }: AdaptiveDashbo
           <div className="flex justify-between items-center">
             <div>
               <h2 id="adaptive-dashboard-title" className="text-2xl font-bold">🧠 AI-Powered Learning Dashboard</h2>
-              <p className="text-purple-100 mt-1">Personalized insights and recommendations</p>
+              <p className="text-purple-100 mt-1">Personalised insights and recommendations</p>
             </div>
             <button
               onClick={onClose}
@@ -175,7 +175,7 @@ export default function AdaptiveDashboard({ studentId, onClose }: AdaptiveDashbo
                         </div>
                       ))
                     ) : (
-                      <p className="text-gray-500 italic">Keep practicing to build strengths!</p>
+                      <p className="text-gray-500 italic">Keep practising to build strengths!</p>
                     )}
                   </div>
                 </div>
@@ -226,7 +226,7 @@ export default function AdaptiveDashboard({ studentId, onClose }: AdaptiveDashbo
           {activeTab === 'recommendations' && (
             <div className="space-y-4">
               <div className="bg-purple-50 border-2 border-purple-200 rounded-lg p-4 mb-6">
-                <h3 className="font-bold text-purple-900">✨ Personalized for You</h3>
+                <h3 className="font-bold text-purple-900">✨ Personalised for You</h3>
                 <p className="text-gray-700 mt-1">
                   These recommendations are based on your learning style, performance, and goals
                 </p>
@@ -265,7 +265,7 @@ export default function AdaptiveDashboard({ studentId, onClose }: AdaptiveDashbo
                   <div className="bg-indigo-50 border-2 border-indigo-200 rounded-lg p-6 mb-6">
                     <h3 className="font-bold text-indigo-900 text-lg">🗺️ Create Your Learning Path</h3>
                     <p className="text-gray-700 mt-2">
-                      Choose a subject and target level to generate a personalized learning journey
+                      Choose a subject and target level to generate a personalised learning journey
                     </p>
                   </div>
 

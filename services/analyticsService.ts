@@ -277,7 +277,7 @@ class AnalyticsService {
 
   private getSuggestionForTopic(perf: TopicPerformance): string {
     if (perf.trend === 'improving') {
-      return 'Keep practicing! You\'re getting better!';
+      return 'Keep practising! You\'re getting better!';
     }
     if (perf.avgScore < 40) {
       return `Try starting with Easy difficulty on ${perf.topic} lessons.`;

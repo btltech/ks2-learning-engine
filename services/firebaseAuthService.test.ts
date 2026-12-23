@@ -90,6 +90,16 @@ describe('FirebaseAuthService', () => {
       expect(result.age).toBe(9);
     });
 
+    it('keeps the new account when only the verification email fails', async () => {
+      (createUserWithEmailAndPassword as Mock).mockResolvedValue({ user: mockFirebaseUser('test-uid-123') });
+      (setDoc as Mock).mockResolvedValue(undefined);
+      (sendEmailVerification as Mock).mockRejectedValueOnce(new Error('auth/too-many-requests'));
+
+      await expect(
+        firebaseAuthService.register('test@example.com', 'password123', 'Test User', 'parent')
+      ).resolves.toMatchObject({ id: 'test-uid-123' });
+    });
+
     it('rejects public registration for privileged or child roles', async () => {
       await expect(
         firebaseAuthService.register('test@example.com', 'password123', 'Test User', 'teacher')
@@ -178,7 +188,11 @@ describe('FirebaseAuthService', () => {
 
       expect(setDoc).toHaveBeenCalled();
       expect(result.id).toBe('test-uid-123');
-      expect(result.role).toBe('student');
+      // The only profile the database rules let someone create for themselves.
+      expect((setDoc as Mock).mock.calls[0][1]).toMatchObject({
+        id: 'test-uid-123', email: 'test@example.com', role: 'parent', roles: ['parent'], childrenIds: [],
+      });
+      expect(result.role).toBe('parent');
     });
 
     it('should throw error for wrong credentials', async () => {

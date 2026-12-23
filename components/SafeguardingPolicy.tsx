@@ -2,7 +2,7 @@ import React from 'react';
 import InfoPage from './InfoPage';
 
 const SafeguardingPolicy: React.FC = () => (
-  <InfoPage title="Safeguarding and Child Safety" emoji="🛡️" lastUpdated="August 10, 2026">
+  <InfoPage title="Safeguarding and Child Safety" emoji="🛡️" lastUpdated="23 December 2026">
     <div className="prose max-w-none">
       <h2 className="text-2xl font-bold text-gray-900 mb-4">Keeping children safe on DemiWura</h2>
       <p className="text-gray-700 mb-4">
@@ -15,7 +15,7 @@ const SafeguardingPolicy: React.FC = () => (
       <h3 className="text-xl font-bold text-gray-900 mt-6 mb-3">1. Our current safeguards</h3>
       <ul className="list-disc pl-6 text-gray-700 space-y-2 mb-4">
         <li><strong>Parent-managed child access:</strong> a parent creates each child profile and private PIN. Children do not need an email address.</li>
-        <li><strong>Limited social exposure:</strong> there is no public chat, direct messaging or public profile. A limited display name or alias may be visible to authorised participants in a class, quiz battle or leaderboard.</li>
+        <li><strong>Limited social exposure:</strong> there is no public chat, direct messaging or public profile. A limited display name or alias may be visible to authorised participants in a class or quiz battle.</li>
         <li><strong>No advertising:</strong> DemiWura does not display adverts or use child data for advertising profiles.</li>
         <li><strong>No geolocation:</strong> child profiles do not request location, school, address, photograph or contact details.</li>
         <li><strong>Role-based access:</strong> parent, teacher and administrator tools require the appropriate authenticated role.</li>
@@ -23,7 +23,7 @@ const SafeguardingPolicy: React.FC = () => (
         <li><strong>Educational personalisation:</strong> progress and quiz results can adjust difficulty and recommend practice. This is not used for advertising or a legally significant decision.</li>
       </ul>
 
-      <h3 className="text-xl font-bold text-gray-900 mt-6 mb-3">2. Classes, battles and leaderboards</h3>
+      <h3 className="text-xl font-bold text-gray-900 mt-6 mb-3">2. Classes and battles</h3>
       <p className="text-gray-700 mb-3">
         These features allow limited real-time or shared participation, so the following rules apply:
       </p>

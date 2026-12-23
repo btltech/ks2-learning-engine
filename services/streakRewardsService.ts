@@ -362,7 +362,7 @@ class StreakRewardsService {
   // === Challenges ===
 
   private loadChallenges(): Challenge[] {
-    const stored = localStorage.getItem('ks2_challenges');
+    const stored = localStorage.getItem('ks2_reward_challenges');
     if (stored) {
       const parsed = JSON.parse(stored);
       const today = new Date().toISOString().split('T')[0];
@@ -378,7 +378,7 @@ class StreakRewardsService {
   }
 
   private saveChallenges(): void {
-    localStorage.setItem('ks2_challenges', JSON.stringify({
+    localStorage.setItem('ks2_reward_challenges', JSON.stringify({
       challenges: this.challenges,
       lastDailyReset: new Date().toISOString().split('T')[0],
     }));

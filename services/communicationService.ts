@@ -279,7 +279,7 @@ class CommunicationService {
     if (score >= 80) {
       return `Excellent progress in ${subject}. Keep up the great work!`;
     } else if (score >= 60) {
-      return `Good understanding of ${subject} concepts. ${trend === 'improving' ? 'Progress is improving!' : 'Continue practicing regularly.'}`;
+      return `Good understanding of ${subject} concepts. ${trend === 'improving' ? 'Progress is improving!' : 'Continue practising regularly.'}`;
     } else {
       return `More practice needed in ${subject}. Consider using the review features more regularly.`;
     }
