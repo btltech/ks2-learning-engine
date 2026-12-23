@@ -17,3 +17,13 @@ The website deployment does not publish database rules. After changing `database
 ```bash
 firebase deploy --only database,firestore:rules --project ks2-learning-engine
 ```
+
+## Emails
+
+Confirmation and password-reset emails are sent through Resend from `noreply@demiwuraks2.co.uk`.
+
+1. In Resend, add and verify the domain `demiwuraks2.co.uk`. Leave click tracking off.
+2. In the Cloudflare Pages project, add the secret `RESEND_API_KEY`, then redeploy.
+3. Optional: `EMAIL_FROM` changes the sender. Its domain must also be verified in Resend.
+
+If any of this is missing or Resend fails, Firebase sends its own plain email instead.

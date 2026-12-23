@@ -20,6 +20,9 @@ export const PUBLIC_PAGES: Record<string, { title: string; description: string }
   '/accessibility': { title: 'Accessibility statement', description: 'The accessibility support in DemiWura, known limitations and how to ask for help.' },
 };
 
+/** Where the links in account emails lead. Works signed in or out, and is kept out of search. */
+export const ACCOUNT_ACTION_PATH = '/account-action';
+
 /** First part of every address that needs an account. */
 const ACCOUNT_SECTIONS = new Set([
   'login', 'subject', 'games', 'avatar', 'art-studio', 'rewards', 'classroom', 'teacher-dashboard',
@@ -30,7 +33,7 @@ export const normalisePath = (pathname: string) => pathname.replace(/\/+$/, '') 
 
 export const isKnownPath = (pathname: string) => {
   const path = normalisePath(pathname);
-  return path === '/' || path in PUBLIC_PAGES || ACCOUNT_SECTIONS.has(path.split('/')[1]);
+  return path === '/' || path === ACCOUNT_ACTION_PATH || path in PUBLIC_PAGES || ACCOUNT_SECTIONS.has(path.split('/')[1]);
 };
 
 export function getPageMeta(pathname: string) {
@@ -42,7 +45,7 @@ export function getPageMeta(pathname: string) {
     return { title: 'Sign in or create a family account | DemiWura', description: 'Sign in to DemiWura, or create a free family account.', canonical: `${SITE}/login`, index: true };
   }
   return {
-    title: isKnownPath(path) ? 'DemiWura' : 'Page not found | DemiWura',
+    title: path === ACCOUNT_ACTION_PATH ? 'Your account | DemiWura' : isKnownPath(path) ? 'DemiWura' : 'Page not found | DemiWura',
     description: HOME_DESCRIPTION, canonical: null, index: false,
   };
 }

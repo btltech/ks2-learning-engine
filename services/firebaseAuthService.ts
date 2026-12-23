@@ -9,6 +9,9 @@ import {
   signOut,
   sendPasswordResetEmail,
   sendEmailVerification,
+  applyActionCode,
+  confirmPasswordReset,
+  verifyPasswordResetCode,
   User,
   setPersistence,
   browserLocalPersistence,
@@ -31,6 +34,37 @@ import {
 } from 'firebase/firestore';
 import { UserProfile, Difficulty } from '../types';
 import { mergeProgress, type ProgressBase, type ProgressFields } from '../utils/progressSync';
+
+/**
+ * Ask our own server to send a DemiWura email. False means it could not, and
+ * Firebase's plain email should be used instead.
+ */
+async function sendBrandedEmail(body: { type: 'verify' } | { type: 'reset'; email: string }, user?: User): Promise<boolean> {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 10_000);
+  let response: Response;
+  try {
+    const authorization = user ? { Authorization: `Bearer ${await user.getIdToken()}` } : {};
+    response = await fetch('/api/account-email', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', ...authorization },
+      body: JSON.stringify(body),
+      signal: controller.signal,
+    });
+    if (response.ok) return (await response.json())?.sent === true;
+  } catch {
+    return false;
+  } finally {
+    clearTimeout(timer);
+  }
+  // Too many emails already: asking Firebase as well would get round the limit.
+  if (response.status === 429) throw Object.assign(new Error('Too many emails requested'), { code: 'auth/too-many-requests' });
+  return false;
+}
+
+const sendVerification = async (user: User): Promise<void> => {
+  if (!(await sendBrandedEmail({ type: 'verify' }, user))) await sendEmailVerification(user);
+};
 
 const stripZeroWidth = (value: string) => value.replace(/[\u200B-\u200D\uFEFF]/g, '');
 const normalizeEmail = (email: string) => stripZeroWidth(email).trim();
@@ -228,12 +262,9 @@ export const firebaseAuthService = {
 
       await setDoc(doc(db, 'users', userId), firestoreDoc);
 
-      // Use Firebase's hosted action handler. Supplying the current site origin here
-      // makes email delivery fail whenever a newly-added custom domain has not yet
-      // been added to Firebase Authentication's authorised-domain list.
       // The account already exists here, so a failed email must not undo it: the
       // reminder shown after sign-in can send another.
-      const verificationEmailSent = await sendEmailVerification(firebaseUser).then(() => true, (error) => {
+      const verificationEmailSent = await sendVerification(firebaseUser).then(() => true, (error) => {
         console.warn('Verification email not sent:', error);
         return false;
       });
@@ -659,7 +690,7 @@ export const firebaseAuthService = {
       throw new Error('Email is already verified');
     }
     try {
-      await sendEmailVerification(user);
+      await sendVerification(user);
     } catch (error: any) {
       if (error.code === 'auth/too-many-requests') {
         throw new Error('Too many requests. Please wait a few minutes and try again.');
@@ -683,16 +714,16 @@ export const firebaseAuthService = {
    */
   sendPasswordReset: async (email: string): Promise<void> => {
     try {
-      // The reset form is hosted by Firebase, so no custom continuation URL is
-      // required. This also prevents an unapproved custom domain from blocking
-      // the reset email before it is sent.
-      await sendPasswordResetEmail(auth, normalizeEmail(email));
+      const address = normalizeEmail(email);
+      if (await sendBrandedEmail({ type: 'reset', email: address })) return;
+      // The backup uses Firebase's own page and needs no address of ours to be approved.
+      await sendPasswordResetEmail(auth, address);
     } catch (error: any) {
+      // Never reveal which addresses have an account; the screen's wording covers both.
+      if (error.code === 'auth/user-not-found') return;
       console.error('Password reset error:', error);
       // Provide user-friendly error messages
-      if (error.code === 'auth/user-not-found') {
-        throw new Error('No account found with this email address.');
-      } else if (error.code === 'auth/invalid-email') {
+      if (error.code === 'auth/invalid-email') {
         throw new Error('Please enter a valid email address.');
       } else if (error.code === 'auth/too-many-requests') {
         throw new Error('Too many requests. Please try again later.');
@@ -708,6 +739,18 @@ export const firebaseAuthService = {
       throw new Error('Failed to send reset email. Please try again.');
     }
   },
+
+  /** Confirm an email address with the code from the email. */
+  confirmEmail: async (code: string): Promise<void> => {
+    await applyActionCode(auth, code);
+    await auth.currentUser?.reload().catch(() => {});
+  },
+
+  /** Check a password-reset code. Returns the email address it is for. */
+  checkPasswordResetCode: (code: string): Promise<string> => verifyPasswordResetCode(auth, code),
+
+  /** Save the new password chosen from a password-reset email. */
+  savePasswordReset: (code: string, password: string): Promise<void> => confirmPasswordReset(auth, code, password),
 
   /**
    * Update user profile

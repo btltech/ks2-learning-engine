@@ -112,7 +112,7 @@ const LoginView: React.FC<LoginViewProps> = ({ onLogin }) => {
     setLoading(true);
     try {
       await firebaseAuthService.sendPasswordReset(email);
-      setSuccessMessage('Password reset email sent! Check your inbox (and spam folder).');
+      setSuccessMessage('If an account uses that email address, a reset link is on its way. Check your inbox (and spam folder).');
     } catch (err: any) {
       setError(err.message || 'Failed to send reset email. Please try again.');
     } finally {

@@ -102,7 +102,7 @@ const PrivacyPolicy: React.FC = () => {
           <li><strong>Google Firebase:</strong> authentication, user profiles, learning records, classes and application data.</li>
           <li><strong>Google Gemini API:</strong> AI-assisted lessons, explanations, hints and reports described above.</li>
           <li><strong>Cloudflare:</strong> website delivery, Pages Functions, security, Turnstile checks, short-lived rate-limit data and R2-hosted learning audio.</li>
-          <li><strong>Resend:</strong> sends contact-form notifications to our support mailbox.</li>
+          <li><strong>Resend:</strong> sends the emails that confirm a grown-up's address or reset a password, and contact-form notifications to our support mailbox. It receives the email address and the message.</li>
           <li><strong>Sentry, only when configured:</strong> receives privacy-minimised technical error reports without session replay or account identifiers.</li>
         </ul>
         <p className="text-gray-700 mb-4">

@@ -169,7 +169,7 @@ describe('sign-in behaviour through the redesigned controls', () => {
     const email = screen.getByPlaceholderText('email@example.com');
     fireEvent.change(email, { target: { value: 'parent@example.invalid' } });
     fireEvent.submit(email.closest('form')!);
-    expect(await screen.findByText('Password reset email sent! Check your inbox (and spam folder).')).toBeTruthy();
+    expect(await screen.findByText('If an account uses that email address, a reset link is on its way. Check your inbox (and spam folder).')).toBeTruthy();
     expect(auth.sendPasswordReset).toHaveBeenCalledWith('parent@example.invalid');
   });
 });

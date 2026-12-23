@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach, vi, Mock } from 'vitest';
+import { describe, it, expect, afterEach, beforeEach, vi, Mock } from 'vitest';
 
 const authTestState = vi.hoisted(() => ({ user: null as any }));
 
@@ -26,6 +26,9 @@ vi.mock('firebase/auth', () => ({
   signOut: vi.fn(),
   sendEmailVerification: vi.fn(() => Promise.resolve()),
   sendPasswordResetEmail: vi.fn(() => Promise.resolve()),
+  applyActionCode: vi.fn(() => Promise.resolve()),
+  confirmPasswordReset: vi.fn(() => Promise.resolve()),
+  verifyPasswordResetCode: vi.fn(() => Promise.resolve('test@example.com')),
   setPersistence: vi.fn(() => Promise.resolve()),
   browserLocalPersistence: {},
 }));
@@ -304,6 +307,41 @@ describe('FirebaseAuthService', () => {
       } finally {
         consoleErrorSpy.mockRestore();
       }
+    });
+  });
+
+  describe('emails in our own design', () => {
+    const serverSays = (status: number, body: unknown = {}) => {
+      const fetchMock = vi.fn(async (_url: string, _init?: RequestInit) => new Response(JSON.stringify(body), { status }));
+      vi.stubGlobal('fetch', fetchMock);
+      return fetchMock;
+    };
+    afterEach(() => vi.unstubAllGlobals());
+
+    it('sends the reset email through our server and leaves Firebase out of it', async () => {
+      const fetchMock = serverSays(200, { sent: true });
+      await firebaseAuthService.sendPasswordReset(' Parent@Example.com ');
+      expect(fetchMock.mock.calls[0][0]).toBe('/api/account-email');
+      expect(JSON.parse(String(fetchMock.mock.calls[0][1]?.body))).toMatchObject({ type: 'reset' });
+      expect(sendPasswordResetEmail).not.toHaveBeenCalled();
+    });
+
+    it.each([502, 503])('uses Firebase when our server answers %s', async (status) => {
+      serverSays(status);
+      await firebaseAuthService.sendPasswordReset('parent@example.com');
+      expect(sendPasswordResetEmail).toHaveBeenCalledTimes(1);
+    });
+
+    it('does not get round the limit by asking Firebase as well', async () => {
+      serverSays(429);
+      await expect(firebaseAuthService.sendPasswordReset('parent@example.com')).rejects.toThrow(/too many requests/i);
+      expect(sendPasswordResetEmail).not.toHaveBeenCalled();
+    });
+
+    it('does not reveal that an address has no account', async () => {
+      serverSays(503);
+      (sendPasswordResetEmail as Mock).mockRejectedValueOnce({ code: 'auth/user-not-found' });
+      await expect(firebaseAuthService.sendPasswordReset('nobody@example.com')).resolves.toBeUndefined();
     });
   });
 
