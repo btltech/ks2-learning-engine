@@ -5,27 +5,13 @@ import './SunnyBitesClassroom.css';
 import React, { useState, useEffect } from 'react';
 import { classroomService, ClassroomSession, ClassroomStudent } from '../services/classroomService';
 import { Difficulty } from '../types';
-import { generateQuiz } from '../services/geminiService';
+import { getLiveGameQuestions, getLiveGameTopics, type LiveGameTopic } from '../services/liveGameQuestions';
 import { SUBJECTS } from '../constants';
-import { onlyChoiceQuestions, resolveCorrectOptionIndex } from '../utils/choiceQuestions';
+import { resolveCorrectOptionIndex } from '../utils/choiceQuestions';
 
-// Subject topics mapping for classroom mode
-const SUBJECT_TOPICS: Record<string, string[]> = {
-  'English': ['Reading Comprehension', 'Grammar', 'Spelling', 'Creative Writing', 'Vocabulary'],
-  'Maths': ['Addition', 'Subtraction', 'Multiplication', 'Division', 'Fractions', 'Decimals', 'Geometry', 'Time'],
-  'Science': ['Living Things', 'Materials', 'Forces', 'Light', 'Sound', 'Earth and Space', 'Animals', 'Plants'],
-  'History': ['Romans', 'Victorians', 'World War II', 'Ancient Egypt', 'Tudor Period', 'Anglo-Saxons'],
-  'Geography': ['Maps', 'UK Regions', 'Rivers', 'Mountains', 'Climate', 'Continents'],
-  'Art': ['Drawing', 'Painting', 'Sculpture', 'Colour Theory', 'Famous Artists'],
-  'Computing': ['Coding Basics', 'Algorithms', 'Internet Safety', 'Digital Literacy'],
-  'Languages': ['French Basics', 'Spanish Basics', 'German Basics'],
-  'Music': ['Rhythm', 'Instruments', 'Composers', 'Music Notation'],
-  'PE': ['Sports Rules', 'Fitness', 'Team Games', 'Athletics'],
-  'PSHE': ['Health', 'Relationships', 'Safety', 'Wellbeing'],
-  'D&T': ['Design Process', 'Materials', 'Food Technology', 'Structures'],
-  'Religious Education': ['Christianity', 'Islam', 'Judaism', 'Hinduism', 'Festivals'],
-  'Citizenship': ['Rights', 'Responsibilities', 'Community', 'Democracy']
-};
+/** Pupils' age at the start of each Key Stage 2 year. */
+const YEAR_GROUPS = [3, 4, 5, 6].map((year) => ({ year, age: year + 4 }));
+const QUESTION_COUNTS = [5, 10, 15, 20];
 
 interface ClassroomModeProps {
   userId: string;
@@ -47,10 +33,32 @@ const ClassroomMode: React.FC<ClassroomModeProps> = ({ userId, userName, isTeach
   // Create session form
   const [title, setTitle] = useState('');
   const [selectedSubject, setSelectedSubject] = useState<string>('');
+  const [yearGroup, setYearGroup] = useState(0);
+  const [topics, setTopics] = useState<LiveGameTopic[] | null>(null);
+  const [topicsFailed, setTopicsFailed] = useState(false);
   const [selectedTopic, setSelectedTopic] = useState('');
   const [difficulty, setDifficulty] = useState<Difficulty>('Medium');
   const [questionCount, setQuestionCount] = useState(10);
   
+  // A language topic belongs to one language, so its key names both.
+  const topicKey = (topic: LiveGameTopic) => `${topic.subject}: ${topic.title}`;
+  const topic = topics?.find((item) => topicKey(item) === selectedTopic);
+  const countOptions = QUESTION_COUNTS.filter((count) => count <= (topic?.available ?? 20));
+  const chosenCount = Math.min(questionCount, countOptions[countOptions.length - 1]);
+
+  // Topics with enough checked questions for the chosen subject and year
+  useEffect(() => {
+    setSelectedTopic('');
+    setTopics(null);
+    setTopicsFailed(false);
+    if (!selectedSubject || !yearGroup) return;
+    let current = true;
+    getLiveGameTopics(selectedSubject, yearGroup + 4, Difficulty.Medium)
+      .then((found) => { if (current) setTopics(found); })
+      .catch(() => { if (current) setTopicsFailed(true); });
+    return () => { current = false; };
+  }, [selectedSubject, yearGroup]);
+
   // Quiz state
   const [timeLeft, setTimeLeft] = useState(30);
   const [selectedAnswer, setSelectedAnswer] = useState<number | null>(null);
@@ -108,7 +116,7 @@ const ClassroomMode: React.FC<ClassroomModeProps> = ({ userId, userName, isTeach
   }, [session?.currentQuestionIndex, session?.timePerQuestion]);
 
   const handleCreateSession = async () => {
-    if (!title.trim() || !selectedSubject || !selectedTopic) {
+    if (!title.trim() || !topic) {
       setError('Please fill in all fields');
       return;
     }
@@ -117,16 +125,7 @@ const ClassroomMode: React.FC<ClassroomModeProps> = ({ userId, userName, isTeach
     setError('');
 
     try {
-      // Generate quiz questions (use studentAge of 10 for KS2)
-      const allQuestions = await generateQuiz(
-        selectedSubject,
-        selectedTopic,
-        difficulty,
-        10 // KS2 age
-      );
-      
-      // Take only the requested number of questions
-      const questions = onlyChoiceQuestions(allQuestions).slice(0, questionCount);
+      const questions = await getLiveGameQuestions(topic.subject, topic.title, difficulty, yearGroup + 4, chosenCount);
       if (questions.length === 0) {
         setError('We could not get questions for this topic just now. Please try again, or choose another topic.');
         return;
@@ -136,8 +135,8 @@ const ClassroomMode: React.FC<ClassroomModeProps> = ({ userId, userName, isTeach
         userId,
         userName,
         title,
-        selectedSubject,
-        selectedTopic,
+        topic.subject,
+        topic.title,
         difficulty,
         questions
       );
@@ -315,7 +314,7 @@ const ClassroomMode: React.FC<ClassroomModeProps> = ({ userId, userName, isTeach
                     <button
                       key={subject.name}
                       aria-pressed={selectedSubject === subject.name}
-                      onClick={() => { setSelectedSubject(subject.name); setSelectedTopic(''); }}
+                      onClick={() => setSelectedSubject(subject.name)}
                       className={`p-3 rounded-xl text-left transition-all ${
                         selectedSubject === subject.name
                           ? 'bg-white/30 ring-2 ring-white'
@@ -328,19 +327,43 @@ const ClassroomMode: React.FC<ClassroomModeProps> = ({ userId, userName, isTeach
                 </div>
               </div>
 
-              {selectedSubject && SUBJECT_TOPICS[selectedSubject] && (
+              <div>
+                <label htmlFor="teacher-session-year" className="text-white/80 text-sm mb-1 block">Year group</label>
+                <select id="teacher-session-year"
+                  value={yearGroup}
+                  onChange={(e) => setYearGroup(parseInt(e.target.value))}
+                  className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-xl text-white appearance-none cursor-pointer"
+                >
+                  <option value={0} className="bg-gray-800">Select a year group</option>
+                  {YEAR_GROUPS.map(({ year, age }) => (
+                    <option key={year} value={year} className="bg-gray-800">Year {year} (ages {age} to {age + 1})</option>
+                  ))}
+                </select>
+              </div>
+
+              {selectedSubject && yearGroup > 0 && (
                 <div>
                   <label htmlFor="teacher-session-topic" className="text-white/80 text-sm mb-1 block">Topic</label>
                   <select id="teacher-session-topic"
                     value={selectedTopic}
                     onChange={(e) => setSelectedTopic(e.target.value)}
+                    disabled={!topics?.length}
                     className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-xl text-white appearance-none cursor-pointer"
                   >
-                    <option value="" className="bg-gray-800">Select a topic</option>
-                    {SUBJECT_TOPICS[selectedSubject].map(topic => (
-                      <option key={topic} value={topic} className="bg-gray-800">{topic}</option>
+                    <option value="" className="bg-gray-800">{topics || topicsFailed ? 'Select a topic' : 'Loading topics…'}</option>
+                    {topics?.map((item) => (
+                      <option key={topicKey(item)} value={topicKey(item)} className="bg-gray-800">
+                        {selectedSubject === 'Languages' ? topicKey(item) : item.title}
+                      </option>
                     ))}
                   </select>
+                  {(topicsFailed || topics?.length === 0) && (
+                    <p role="status" className="text-white/80 text-sm mt-1">
+                      {topicsFailed
+                        ? 'Topics could not be loaded. Check your connection, then choose the year group again.'
+                        : 'There are no live quiz topics for this year group yet. Please choose another year or subject.'}
+                    </p>
+                  )}
                 </div>
               )}
 
@@ -361,14 +384,13 @@ const ClassroomMode: React.FC<ClassroomModeProps> = ({ userId, userName, isTeach
                 <div>
                   <label htmlFor="teacher-session-count" className="text-white/80 text-sm mb-1 block">Questions</label>
                   <select id="teacher-session-count"
-                    value={questionCount}
+                    value={chosenCount}
                     onChange={(e) => setQuestionCount(parseInt(e.target.value))}
                     className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-xl text-white appearance-none cursor-pointer"
                   >
-                    <option value={5} className="bg-gray-800">5 questions</option>
-                    <option value={10} className="bg-gray-800">10 questions</option>
-                    <option value={15} className="bg-gray-800">15 questions</option>
-                    <option value={20} className="bg-gray-800">20 questions</option>
+                    {countOptions.map((count) => (
+                      <option key={count} value={count} className="bg-gray-800">{count} questions</option>
+                    ))}
                   </select>
                 </div>
               </div>

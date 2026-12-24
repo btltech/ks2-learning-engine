@@ -24,7 +24,7 @@ export const PUBLIC_PAGES: Record<string, { title: string; description: string }
 export const ACCOUNT_ACTION_PATH = '/account-action';
 
 /** First part of every address that needs an account. */
-const ACCOUNT_SECTIONS = new Set([
+export const ACCOUNT_SECTIONS = new Set([
   'login', 'subject', 'games', 'avatar', 'art-studio', 'rewards', 'classroom', 'teacher-dashboard',
   'parent-monitoring', 'progress', 'leaderboard', 'analytics', 'microlearning', 'admin-guide',
 ]);

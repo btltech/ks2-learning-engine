@@ -1,1 +1,31 @@
-/*    /index.html   200
+# Addresses the app answers. Anything else gets 404.html with a real "not found"
+# status, so a file missing during an update is never saved in place of code.
+# Keep in step with utils/pageMeta.ts (checked by utils/pageMeta.test.tsx).
+/account-action / 200
+/how-it-works / 200
+/getting-started / 200
+/parent-guide / 200
+/teacher-guide / 200
+/help / 200
+/contact / 200
+/privacy-policy / 200
+/privacy-for-children / 200
+/terms-of-service / 200
+/cookie-policy / 200
+/safeguarding / 200
+/accessibility / 200
+/login / 200
+/games / 200
+/avatar / 200
+/art-studio / 200
+/rewards / 200
+/classroom / 200
+/teacher-dashboard / 200
+/parent-monitoring / 200
+/progress / 200
+/leaderboard / 200
+/analytics / 200
+/microlearning / 200
+/admin-guide / 200
+/subject/* / 200
+/art-studio/* / 200

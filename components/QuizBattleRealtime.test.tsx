@@ -10,12 +10,11 @@ vi.mock('../services/realtimeBattleService', () => ({ realtimeBattleService: {
   saveBattleToHistory: api.saveBattleToHistory, getUserBattleStats: () => ({ totalBattles: 0, wins: 0, losses: 0, winRate: 0 }),
   subscribeToBattle: (_id: string, callback: (battle: unknown) => void) => { api.listener = callback; return () => {}; },
 } }));
-vi.mock('../services/geminiService', () => ({ generateQuiz: api.generate }));
+vi.mock('../services/liveGameQuestions', () => ({ getMixedGameQuestions: api.generate, MIN_GAME_QUESTIONS: 5 }));
 vi.mock('../context/UserContext', () => ({ useUser: () => ({ user: { id: 'ada', name: 'Ada', age: 9 }, addPoints: api.addPoints }) }));
 import { QuizBattleMode } from './QuizBattleRealtime';
 
 const choice = (n: number) => ({ id: `q${n}`, question: `Question ${n}?`, options: ['Right', 'Wrong'], correctAnswer: 'Right', explanation: '' });
-const typed = { id: 'typed', question: 'Fill in ____', options: [], correctAnswer: 'add', explanation: '' };
 const player = (id: string, name: string, score = 0) => ({ id, name, score, answers: [], currentQuestion: 0, isReady: true, isConnected: true, lastSeen: Date.now() });
 
 const create = async () => {
@@ -37,13 +36,15 @@ beforeEach(() => {
 });
 
 describe('quiz battle', () => {
-  it('sends only questions with answer buttons to the other player', async () => {
-    api.generate.mockResolvedValue([typed, ...[1, 2, 3, 4, 5].map(choice)]);
-    expect((await create()).questions).toEqual([1, 2, 3, 4, 5].map(choice));
+  it('plays ten checked Maths questions for the child\'s age', async () => {
+    const chosen = Array.from({ length: 10 }, (_, i) => choice(i));
+    api.generate.mockResolvedValue(chosen);
+    expect((await create()).questions).toEqual(chosen);
+    expect(api.generate).toHaveBeenCalledExactlyOnceWith('Maths', 'Medium', 9, 10);
   });
 
-  it('uses the built-in questions when the AI has none', async () => {
-    api.generate.mockResolvedValue([]);
+  it('uses the built-in questions when the bank cannot be loaded', async () => {
+    api.generate.mockRejectedValue(new Error('offline'));
     const { questions } = await create();
     expect(questions).toHaveLength(5);
     expect(questions.every((question) => question.options.length === 4)).toBe(true);

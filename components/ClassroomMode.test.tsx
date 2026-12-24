@@ -6,7 +6,7 @@ vi.mock('../services/classroomService',()=>({classroomService:{
   joinSession:api.joinSession,submitAnswer:api.submitAnswer,getLeaderboard:()=>[],
   subscribeToSession:(_id:string,callback:(session:ClassroomSession)=>void)=>{api.listener=callback;return api.unsubscribe;},
 }}));
-vi.mock('../services/geminiService',()=>({generateQuiz:vi.fn()}));
+vi.mock('../services/liveGameQuestions',()=>({getLiveGameTopics:vi.fn(),getLiveGameQuestions:vi.fn()}));
 import ClassroomMode from './ClassroomMode';
 const waiting:ClassroomSession={id:'local-session',sessionCode:'ABC123',teacherId:'teacher',teacherName:'Teacher',title:'Fractions practice',subject:'Maths',topic:'Fractions',difficulty:'Medium',status:'waiting',questions:[{question:'Which is the same as one half?',options:['2/4','1/4','2/3','3/4'],correctAnswer:'2/4',explanation:'Two quarters make one half.'}],currentQuestionIndex:0,timePerQuestion:30,students:{},createdAt:0,settings:{showLeaderboardDuringQuiz:false,showCorrectAnswers:true,allowLateJoin:true,randomizeQuestions:false,randomizeOptions:false}};
 beforeEach(()=>{vi.clearAllMocks();api.listener=null;api.joinSession.mockResolvedValue(waiting);api.submitAnswer.mockResolvedValue(undefined);});

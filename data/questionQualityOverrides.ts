@@ -105,8 +105,20 @@ const QUESTION_OVERRIDES: Record<string, QuestionOverride> = {
   'mat-stat-miri0buf-1': { quarantineReason: MISSING_MATERIAL },
   'mat-stat-mirllyed-0': { quarantineReason: MISSING_MATERIAL },
   'mat-stat-mirllyed-5': { quarantineReason: MISSING_MATERIAL },
+  'mat-stat-miri0buf-0': { quarantineReason: MISSING_MATERIAL },
+  'mat-stat-mirllyed-2': { quarantineReason: MISSING_MATERIAL },
+  'mat-stat-mirlmjzn-0': { quarantineReason: MISSING_MATERIAL },
+  'mat-stat-mirlmjzn-2': { quarantineReason: MISSING_MATERIAL },
+  'mat-stat-mirlmjzn-3': { quarantineReason: MISSING_MATERIAL },
+  'mat-stat-mirlmjzn-7': { quarantineReason: MISSING_MATERIAL },
+  'mus-list-mirka3a0-1': { quarantineReason: MISSING_MATERIAL },
+  'mus-list-mirka3a0-2': { quarantineReason: MISSING_MATERIAL },
+  'mus-list-mirka3a0-3': { quarantineReason: MISSING_MATERIAL },
+  'mus-list-mirka3a0-4': { quarantineReason: MISSING_MATERIAL },
+  'mus-list-mirka3a0-5': { quarantineReason: MISSING_MATERIAL },
 
   // Questions whose stored answer was wrong.
+  'mat-stat-mirln62s-3': { quarantineReason: 'Attendance rose by 10 in three of the four years offered, so there is no single answer.' },
   'art-arth-mirgilor-3': {
     quarantineReason: 'Frank Lloyd Wright was American, and the Guggenheim Museum is in New York, not Arizona.',
   },

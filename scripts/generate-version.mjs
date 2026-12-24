@@ -1,4 +1,4 @@
-import { writeFileSync, readFileSync } from 'fs';
+import { copyFileSync, writeFileSync, readFileSync } from 'fs';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
 
@@ -24,3 +24,7 @@ writeFileSync(distPath, JSON.stringify(versionInfo, null, 2), 'utf-8');
 
 console.log(`✅ Generated version.json: ${version}`);
 
+// With a 404.html, Cloudflare Pages answers unknown addresses and missing files with
+// a real 404 instead of the home page. It is the app itself, so visitors see our own
+// "page not found" screen.
+copyFileSync(join(__dirname, '../dist/index.html'), join(__dirname, '../dist/404.html'));

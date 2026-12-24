@@ -8,9 +8,9 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { realtimeBattleService, RealtimeBattle, BattlePlayer } from '../services/realtimeBattleService';
 import { useUser } from '../context/UserContext';
-import { generateQuiz } from '../services/geminiService';
+import { getMixedGameQuestions, MIN_GAME_QUESTIONS } from '../services/liveGameQuestions';
 import { Difficulty, QuizQuestion } from '../types';
-import { onlyChoiceQuestions, resolveCorrectOptionIndex } from '../utils/choiceQuestions';
+import { resolveCorrectOptionIndex } from '../utils/choiceQuestions';
 
 interface QuizBattleProps {
   onClose: () => void;
@@ -213,27 +213,21 @@ export const QuizBattleMode: React.FC<QuizBattleProps> = ({ onClose, onComplete 
     botModeRef.current = withBot;
 
     try {
-      console.log('[QuizBattle] Step 1: Generating quiz questions...');
+      console.log('[QuizBattle] Step 1: Choosing quiz questions...');
       
       let rawQuestions;
       try {
-        // Add timeout for quiz generation (15 seconds)
-        const quizPromise = generateQuiz(
-          'Maths',
-          'Mixed',
-          Difficulty.Medium,
-          user?.age || 9
-        );
+        // The checked question bank is a separate file, so allow for a slow connection.
+        const quizPromise = getMixedGameQuestions('Maths', Difficulty.Medium, user?.age || 9, 10);
         
         const timeoutPromise = new Promise<never>((_, reject) => 
-          setTimeout(() => reject(new Error('Quiz generation timeout')), 15000)
+          setTimeout(() => reject(new Error('Loading questions took too long')), 15000)
         );
         
-        rawQuestions = onlyChoiceQuestions(await Promise.race([quizPromise, timeoutPromise]));
-        // generateQuiz answers with an empty list, not an error, when the AI is unavailable.
-        if (rawQuestions.length < 5) throw new Error('Not enough questions with answer choices');
+        rawQuestions = await Promise.race([quizPromise, timeoutPromise]);
+        if (rawQuestions.length < MIN_GAME_QUESTIONS) throw new Error('Not enough questions');
       } catch (quizError) {
-        console.error('[QuizBattle] Quiz generation failed, using fallback questions:', quizError);
+        console.error('[QuizBattle] Question bank unavailable, using fallback questions:', quizError);
         // Fallback: Use simple pre-generated questions
         rawQuestions = [
           { id: '1', question: 'What is 5 + 3?', options: ['6', '7', '8', '9'], correctAnswer: '8', subject: 'Maths', topic: 'Addition', difficulty: 'Medium', ageGroup: [9, 10] },
