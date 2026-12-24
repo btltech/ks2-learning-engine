@@ -43,6 +43,19 @@ describe('cloudQuestionRepository', () => {
     expect(source.correctAnswer).toBe('B');
   });
 
+  it('removes letters stored inside the options, whatever order they are in', () => {
+    const source = {
+      question: 'Why do families share chores?', difficulty: 'Easy', age: 8,
+      options: ['A) So one person does it all', 'D) To see who is fastest', 'C) To be fair to everyone'],
+    };
+    for (const correctAnswer of ['C', 'C) To be fair to everyone', 'To be fair to everyone']) {
+      expect(normalizeCloudQuestion('cloud-2', { ...source, correctAnswer }, 'PSHE', 'Money')).toMatchObject({
+        options: ['So one person does it all', 'To see who is fastest', 'To be fair to everyone'],
+        correctAnswer: 'To be fair to everyone',
+      });
+    }
+  });
+
   it('accepts fill-in questions with no options and unscored drawing tasks', () => {
     expect(normalizeCloudQuestion('fill-1', {
       question: 'The capital of France is ___.', questionType: 'fill-in-blank',

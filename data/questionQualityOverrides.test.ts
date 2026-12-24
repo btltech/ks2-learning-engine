@@ -43,6 +43,12 @@ describe('question quality controls', () => {
     }
   });
 
+  it('never shows the online questions that gave unsafe advice', () => {
+    for (const id of ['vE6eH5tpNL9gIHg8ZzUF', 'Flfizuo5pEzyt5yGmNyf', 'F2Wu9SSBckPWZlmdN3m6']) {
+      expect(applyQuestionQualityControls({ ...baseQuestion, id })).toBeNull();
+    }
+  });
+
   it('quarantines duplicate options and unresolvable answers', () => {
     expect(applyQuestionQualityControls({
       ...baseQuestion,

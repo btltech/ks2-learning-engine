@@ -45,6 +45,20 @@ const resolveAnswer = (answer: string, options: string[]): string | null => {
   return letter ? options[letter[1].toLowerCase().charCodeAt(0) - 97] ?? null : null;
 };
 
+// Some records store "A) …", "B) …" inside the options. Options are shuffled
+// before they are shown, so those letters would appear out of order.
+const OPTION_LABEL = /^([a-f])[).]\s+/i;
+
+const stripOptionLabels = (options: string[], answer: string): { options: string[]; answer: string } => {
+  const labels = options.map((option) => option.match(OPTION_LABEL)?.[1].toLowerCase());
+  if (options.length < 2 || labels.some((label) => !label) || new Set(labels).size !== labels.length) {
+    return { options, answer };
+  }
+  const labelled = labels.indexOf(answer.match(/^([a-f])(?:[).:]|$)/i)?.[1].toLowerCase());
+  const stripped = options.map((option) => option.replace(OPTION_LABEL, ''));
+  return { options: stripped, answer: labelled >= 0 ? stripped[labelled] : answer };
+};
+
 /**
  * Adapts old and new Firestore records for the current quiz UI. This function
  * is read-only: it never writes changes back to the stored question.
@@ -74,7 +88,9 @@ export const normalizeCloudQuestion = (
     correctAnswer = correctAnswer || 'Creative response';
   } else if (questionType === QuestionType.MultipleChoice) {
     if (options.length < 2 || !correctAnswer) return null;
-    const resolved = resolveAnswer(correctAnswer, options);
+    const unlabelled = stripOptionLabels(options, correctAnswer);
+    options.splice(0, options.length, ...unlabelled.options);
+    const resolved = resolveAnswer(unlabelled.answer, options);
     if (!resolved) return null;
     correctAnswer = resolved;
   } else if (questionType === QuestionType.Ordering) {
