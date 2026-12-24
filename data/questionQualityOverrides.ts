@@ -154,6 +154,122 @@ const QUESTION_OVERRIDES: Record<string, QuestionOverride> = {
       question: 'True or False: A ledger line is a short extra line for notes that are too high or too low to fit on the staff.',
     },
   },
+
+  // Religious Education and PSHE questions held in Firestore.
+  'vE6eH5tpNL9gIHg8ZzUF': { quarantineReason: 'It teaches children never to share a friend’s secret, even when an adult asks. Unsafe secrets must be told.' },
+  'Flfizuo5pEzyt5yGmNyf': { quarantineReason: 'It marks “never go with strangers” as the wrong answer.' },
+  'F2Wu9SSBckPWZlmdN3m6': { quarantineReason: 'It tells a child to deal with a fire alone and to call for help only if that fails.' },
+  'nMzbTCVuosMPMQjl2zOo': { quarantineReason: 'It tells children they must forgive someone who upset them. Forgiving is their own choice.' },
+  'CjC2i2HrnupOGIgq8Pfm': { quarantineReason: '“Fire space” is not a term anyone uses, so a child cannot know the answer.' },
+  'wKj8PS1JyHls7emN0EaS': { quarantineReason: 'Parliament is changing the voting age for general elections, so the stored answer may go out of date.' },
+  'xNWjjvsPnj18nL3dFWej': { quarantineReason: 'The law on kites in the street has not been repealed, so “used to be” is misleading.' },
+  'H5Y0rsZauUChfYZYXBJM': { quarantineReason: 'It marks a personal opinion about a Bible story as right or wrong.' },
+  'sf5EJpbdvu8to5WND1De': { quarantineReason: 'It marks a guess about what might have happened in a Bible story as right or wrong.' },
+  'QVmnJ86NZIKIDoWRyagO': { quarantineReason: 'It treats being upset as a failure, and the story does not say that Lily was upset.' },
+  'JCCDOV2hBlMCFK8dnG0W': { quarantineReason: 'More than one option is a sensible answer.' },
+  'Ov9HWDbIRi6bV8r4v0dT': { quarantineReason: 'Many different words fit the gap, so the answer is a guess.' },
+  'OUzxFKZTtkUIIpEpZ6AO': { quarantineReason: 'Many different words fit the gap, so the answer is a guess.' },
+  // Many Hindus celebrate this. Sikhs and Jains celebrate at the same time.
+  'B8nK1BsRC8WCmg8m7Na4': {
+    patch: {
+      question: 'Which festival of lights do many Hindus celebrate with lamps, sweets and fireworks?',
+      options: ['Hanukkah', 'Easter', 'Diwali', 'Eid al-Fitr'],
+      correctAnswer: 'Diwali',
+      explanation: 'At Diwali, many Hindus celebrate light over darkness and good over evil. Sikhs and Jains also celebrate at this time.',
+    },
+  },
+  // Two wrong options were claims about which religion is true.
+  'YnoQ44pa71Xeg1IjGc3o': {
+    patch: {
+      options: ['Everyone wants to be different from each other.', 'People choose a religion by drawing lots.', 'Different communities and cultures have developed their own ways of understanding life’s big questions.', 'Every country has a law that picks one religion.'],
+      correctAnswer: 'Different communities and cultures have developed their own ways of understanding life’s big questions.',
+      question: 'What is one reason why there are many different religions and beliefs around the world?',
+    },
+  },
+  // Some Christians would choose the old option about ruling over other creatures.
+  '8e1jkq8bshHLOggLrrAN': {
+    patch: {
+      question: 'Many Christians believe God created humans “in His own image”. What do they often take this to mean?',
+      options: ['Humans were made to be servants.', 'Humans look exactly like God.', 'Humans are special and have a unique connection to God.', 'Humans can never make mistakes.'],
+      correctAnswer: 'Humans are special and have a unique connection to God.',
+      explanation: 'Many Christians say it means that people share something of God’s nature, such as love, reason and creativity.',
+    },
+  },
+  // It asked for an order but only has one gap.
+  'nSFaMY5LSkjbMesuEvB0': {
+    patch: {
+      question: 'In the Genesis creation story, the sky is made on the second day. On which day do dry land and plants appear? The _____ day.',
+    },
+  },
+  // Karma is a living belief, not only an ancient idea.
+  'o5itESn8upj0nlkApr2f': {
+    patch: {
+      question: 'Many Hindus, Buddhists, Jains and Sikhs believe in karma. Which of these best describes the idea of karma?',
+      explanation: 'Karma is the belief that what you do has effects that come back to you, so it matters how you act.',
+    },
+  },
+  // Not every adult can vote in a general election.
+  'BgTbXpuFx1BQFYZqpmgX': {
+    patch: {
+      question: 'True or false: In the UK, how much money you have makes no difference to whether you can vote in a general election.',
+      explanation: 'Long ago, only people with enough property could vote. That is no longer a rule.',
+    },
+  },
+  // The UK is a monarchy and a democracy.
+  'Pux6tDa0sxbo4SAi2Qf1': {
+    patch: {
+      question: 'What is the main difference between a country where a king or queen makes all the rules and a democracy?',
+      options: ['In a democracy, everyone gets to be king or queen for a day.', 'In a democracy, nobody has to follow any rules.', 'In a democracy, the people have a say in who makes decisions.', 'In a democracy, everyone earns the same amount of money.'],
+      correctAnswer: 'In a democracy, the people have a say in who makes decisions.',
+      explanation: 'Some countries have both. The UK has a king, but the people vote for Members of Parliament, who make the laws.',
+    },
+  },
+  // One wrong option was close to the right answer.
+  'iDwngIDAOYziSECntK4j': {
+    patch: {
+      options: ['There is no real difference; they mean the same thing.', 'Actively listening means paying attention to their words and feelings, and understanding their message.', 'Hearing is for loud voices, listening is for quiet ones.', 'Hearing happens all the time, listening only happens in school.'],
+      correctAnswer: 'Actively listening means paying attention to their words and feelings, and understanding their message.',
+    },
+  },
+  // Telling a teacher was marked wrong, but it is a kind thing to do.
+  'im9PJDUMWvf52FAVckhX': {
+    patch: {
+      question: 'You see a new child sitting alone in the playground. What is a kind thing to do?',
+      options: ['Point them out to your friends.', 'Stare at them to see if they make friends.', 'Invite them to play with you and your friends.', 'Keep playing and ignore them.'],
+      correctAnswer: 'Invite them to play with you and your friends.',
+      explanation: 'Inviting someone to join in helps them to feel that they belong. You can also tell a teacher if someone looks lonely.',
+    },
+  },
+  // Several names for this are in common use.
+  '98lqyJvqSkJetstYN6LQ': {
+    patch: {
+      acceptableAnswers: ['safe', 'support', 'trusted', 'trust', 'help'],
+    },
+  },
+  // The same answer can be written in several ways.
+  'O3BQKftreDRBWBNwjN81': {
+    patch: {
+      acceptableAnswers: ['stop drop roll', 'stop drop and roll', 'stop, drop and roll', 'stop, drop, and roll', 'stop, drop & roll', 'stop and drop and roll'],
+    },
+  },
+  // Spelling.
+  '43uxPv6p6khx1ZICYbig': {
+    patch: {
+      question: 'Complete this sentence: When we vote for our School Council representative, we are practising ___________ in our school, which means everyone gets a say.',
+    },
+  },
+  // Spelling.
+  'nYbPMSpEwPeY7yOtw9am': {
+    patch: {
+      question: 'What is the main purpose of practising deep breathing exercises when you feel stressed or anxious?',
+    },
+  },
+  // Spelling.
+  'DaRUM03ttZaWEehLSMep': {
+    patch: {
+      question: 'Why is it a good idea for every family to have a fire escape plan and practise it together, even if they hope never to use it?',
+    },
+  },
 };
 
 const normalized = (value: unknown): string => String(value ?? '').replace(/\s+/g, ' ').trim().toLocaleLowerCase();
