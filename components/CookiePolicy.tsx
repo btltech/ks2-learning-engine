@@ -2,7 +2,7 @@ import React from 'react';
 import InfoPage from './InfoPage';
 
 const CookiePolicy: React.FC = () => (
-  <InfoPage title="Cookies and Device Storage" emoji="🍪" lastUpdated="10 August 2026">
+  <InfoPage title="Cookies and Device Storage" emoji="🍪" lastUpdated="27 December 2026">
     <div className="prose max-w-none">
       <h2 className="text-2xl font-bold text-gray-900 mb-4">What DemiWura stores in your browser</h2>
       <p className="text-gray-700 mb-4">
@@ -62,7 +62,8 @@ const CookiePolicy: React.FC = () => (
       <p className="text-gray-700 mb-3">
         DemiWura uses groups of keys beginning with <code>ks2_</code> and browser caches to store recent lessons,
         quiz sessions, question history, daily challenges, streaks, rewards, skill trees, certificates, battle history,
-        drawing work and offline actions. Some detailed information remains only on the current device. Core profile,
+        drawing work and offline actions. What a child writes or ticks in an activity after a lesson
+        (<code>ks2_practical_work</code>) is kept on the current device only and is not sent to us. Some detailed information remains only on the current device. Core profile,
         quiz and class information may also be synchronised to Firebase when the user is authenticated.
       </p>
       <p className="text-gray-700 mb-4">

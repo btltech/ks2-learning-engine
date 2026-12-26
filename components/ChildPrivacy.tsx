@@ -17,6 +17,10 @@ const ChildPrivacy: React.FC = () => (
         Your parent gives us your first name and age and creates a private PIN. We also remember the quizzes you take,
         your scores, rewards, learning time and the subjects you practise. This helps the app show your progress.
       </p>
+      <p className="text-gray-700 mb-4">
+        After a lesson you can write an answer or tick off an activity. That stays on the device you are using. We do not
+        see it, and your teacher does not see it unless you show them.
+      </p>
 
       <h2 className="text-2xl font-bold text-gray-900 mt-6 mb-3">What happens when you ask MiRa?</h2>
       <p className="text-gray-700 mb-4">

@@ -2,6 +2,7 @@
 # status, so a file missing during an update is never saved in place of code.
 # Keep in step with utils/pageMeta.ts (checked by utils/pageMeta.test.tsx).
 /account-action / 200
+/try / 200
 /how-it-works / 200
 /getting-started / 200
 /parent-guide / 200

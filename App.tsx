@@ -41,6 +41,7 @@ initAccessibility();
 // Lazy loaded components - move more to lazy loading for smaller initial bundle
 const LoginView = lazy(() => import('./components/LoginView'));
 const LandingPage = lazy(() => import('./components/LandingPage'));
+const GuestDemo = lazy(() => import('./components/GuestDemo'));
 const HomeView = lazy(() => import('./components/HomeView'));
 const GuidedHomeView = lazy(() => import('./components/GuidedHomeView'));
 const LanguageSelector = lazy(() => import('./components/LanguageSelector'));
@@ -484,6 +485,8 @@ const AppContent: React.FC = () => {
         return <ParentGuide />;
       case '/teacher-guide':
         return <TeacherGuide />;
+      case '/try':
+        return <GuestDemo />;
       case '/how-it-works':
         return <HowItWorks />;
       case '/help':

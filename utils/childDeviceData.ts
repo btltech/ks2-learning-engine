@@ -11,7 +11,7 @@ const CHILD_KEYS = [
   'ks2_certificates', 'ks2_challenges', 'ks2_current_streak', 'ks2_daily_challenges', 'ks2_daily_missions',
   'ks2_daily_rewards', 'ks2_daily_streak', 'ks2_drawing_submissions', 'ks2_feature_usage', 'ks2_friend_requests',
   'ks2_friends', 'ks2_homework_submissions', 'ks2_learning_paths', 'ks2_micro_sessions', 'ks2_micro_streak',
-  'ks2_path_progress', 'ks2_progress_certificates', 'ks2_progress_data', 'ks2_reward_challenges',
+  'ks2_path_progress', 'ks2_practical_work', 'ks2_progress_certificates', 'ks2_progress_data', 'ks2_reward_challenges',
   'ks2_reward_notifications', 'ks2_session_history', 'ks2_skill_trees', 'ks2_spaced_repetition',
   'ks2_streak_protection', 'ks2_struggle_tracking', 'ks2_tournaments', 'ks2_used_questions', 'ks2_virtual_pet',
 ] as const;
