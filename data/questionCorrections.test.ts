@@ -1,11 +1,12 @@
 import { describe, expect, it } from 'vitest';
+import { SUBJECTS } from '../constants';
 import { QuestionType, type BankQuestion } from '../types';
 import { answerContradictsCalculation } from '../utils/arithmeticCheck';
 import { loadQuestionsForSubject } from './questionBank';
 import { QUESTION_CORRECTIONS } from './questionCorrections';
 import { getQuestionQuarantineReason } from './questionQualityOverrides';
 
-const patches = Object.entries(QUESTION_CORRECTIONS).filter(([, correction]) => correction.patch?.question);
+const patches = Object.entries(QUESTION_CORRECTIONS).filter(([, correction]) => correction.patch?.questionType);
 
 describe('question corrections', () => {
   it.each(patches)('%s can be shown and marked', (id, { patch }) => {
@@ -27,5 +28,11 @@ describe('question corrections', () => {
     const questions = await loadQuestionsForSubject('Maths');
     expect(questions.length).toBeGreaterThan(400);
     expect(questions.filter((q) => answerContradictsCalculation(q.question, q.correctAnswer)).map((q) => q.id)).toEqual([]);
+  });
+
+  it('never relies on an "All of the above" option, because options are shuffled', async () => {
+    const all = (await Promise.all(SUBJECTS.map(({ name }) => loadQuestionsForSubject(name)))).flat();
+    expect(all.length).toBeGreaterThan(2000);
+    expect(all.filter((q) => q.options.some((option) => /of the above|both a and b/i.test(option))).map((q) => q.id)).toEqual([]);
   });
 });

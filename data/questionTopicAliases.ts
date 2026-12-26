@@ -204,3 +204,12 @@ export const getCloudSubjectAliases = (subject: string): string[] =>
   subject === 'PSHE' ? ['PSHE', 'Citizenship']
     : subject === 'English' ? ['English', 'Languages']
       : [subject];
+
+/**
+ * Whether an online question belongs in a subject's quizzes. English also uses
+ * the general "Languages" records (vocabulary, reading, speaking, writing), but
+ * their Grammar records are about French, Spanish, German and Italian.
+ */
+export const isCloudQuestionForSubject = (subject: string, cloudSubject: string, cloudTopic: string): boolean =>
+  getCloudSubjectAliases(subject).includes(cloudSubject)
+  && !(subject === 'English' && cloudSubject === 'Languages' && cloudTopic === 'Grammar');

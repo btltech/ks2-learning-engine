@@ -10,7 +10,7 @@ import { db } from './firebase';
 import { collection, query, where, getDocs, orderBy, limit } from 'firebase/firestore';
 import { getAuth } from 'firebase/auth';
 import { normalizeCloudQuestion } from './cloudQuestionRepository';
-import { getCloudSubjectAliases, getCloudTopicAliases } from '../data/questionTopicAliases';
+import { getCloudTopicAliases, isCloudQuestionForSubject } from '../data/questionTopicAliases';
 import { CURATED_LANGUAGES, getCurriculumUnits } from '../data/curriculumSequences';
 
 const STORAGE_KEY = 'ks2_question_performance';
@@ -287,7 +287,6 @@ export const getQuestionBankStats = async (options?: { forceRefresh?: boolean })
       getCurriculumUnits(subject, age).map((unit) => ({
         subject,
         bankTopic: unit.bankTopic,
-        subjects: new Set(getCloudSubjectAliases(subject)),
         topics: new Set(getCloudTopicAliases(subject, unit.bankTopic)),
       })),
     ));
@@ -304,7 +303,7 @@ export const getQuestionBankStats = async (options?: { forceRefresh?: boolean })
       const rawSubject = String(data.subject || '').trim();
       const rawTopic = String(data.topic || '').trim();
       const location = publishedLocations.find((candidate) =>
-        candidate.subjects.has(rawSubject) && candidate.topics.has(rawTopic)
+        isCloudQuestionForSubject(candidate.subject, rawSubject, rawTopic) && candidate.topics.has(rawTopic)
       );
       if (normalizeCloudQuestion(doc.id, data, location?.subject || rawSubject, location?.bankTopic || rawTopic)) {
         displayable++;

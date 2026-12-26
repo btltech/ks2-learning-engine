@@ -1,12 +1,12 @@
 import { collection, getDocs, query, where, type DocumentData } from 'firebase/firestore';
 import { getQuestionsForCurriculumUnit } from '../data/questionBank';
-import { getCloudSubjectAliases, getCloudTopicAliases } from '../data/questionTopicAliases';
+import { getCloudTopicAliases, isCloudQuestionForSubject } from '../data/questionTopicAliases';
 import { applyQuestionQualityControls } from '../data/questionQualityOverrides';
 import { BankQuestion, CognitiveLevel, Difficulty, QuestionType } from '../types';
 import { db } from './firebase';
 
 const QUERY_CHUNK_SIZE = 30;
-const CLOUD_TOPIC_CACHE_PREFIX = 'ks2_cloud_topic_questions_v2:';
+const CLOUD_TOPIC_CACHE_PREFIX = 'ks2_cloud_topic_questions_v3:';
 const CLOUD_TOPIC_CACHE_TTL_MS = 24 * 60 * 60 * 1000;
 const cloudTopicCache = new Map<string, Promise<BankQuestion[]>>();
 
@@ -184,7 +184,6 @@ const fetchCloudQuestionsForTopic = async (subject: string, bankTopic: string): 
   if (persisted?.fresh) return persisted.questions;
 
   const aliases = getCloudTopicAliases(subject, bankTopic);
-  const allowedSubjects = new Set(getCloudSubjectAliases(subject));
   try {
     const snapshots = await Promise.all(
       chunk(aliases, QUERY_CHUNK_SIZE).map((topicChunk) =>
@@ -196,7 +195,7 @@ const fetchCloudQuestionsForTopic = async (subject: string, bankTopic: string): 
     for (const snapshot of snapshots) {
       snapshot.forEach((document) => {
         const data = document.data();
-        if (!allowedSubjects.has(normalizeText(data.subject))) return;
+        if (!isCloudQuestionForSubject(subject, normalizeText(data.subject), normalizeText(data.topic))) return;
         const normalized = normalizeCloudQuestion(document.id, data, subject, bankTopic);
         if (normalized) questions.push(normalized);
       });

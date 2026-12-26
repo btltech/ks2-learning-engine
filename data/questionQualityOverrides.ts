@@ -58,9 +58,6 @@ const QUESTION_OVERRIDES: Record<string, QuestionOverride> = {
   'his-loca-mirjvlp3-3': { quarantineReason: UNNAMED_PLACE },
   'his-loca-mirjvlp3-4': { quarantineReason: UNNAMED_PLACE },
   'his-loca-mirjvlp3-5': { quarantineReason: UNNAMED_PLACE },
-  'his-loca-mirjujqf-3': {
-    patch: { question: 'Which activity would help you learn more about a town’s history?' },
-  },
 
   // Questions about a story, recording or chart that the child is never given.
   'lan-list-mirgzj56-0': { quarantineReason: MISSING_MATERIAL },
