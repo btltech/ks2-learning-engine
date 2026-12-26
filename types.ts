@@ -58,6 +58,7 @@ export interface QuizQuestion {
   // For fill-in-blank questions
   blankPosition?: number; // Index where blank should appear
   acceptableAnswers?: string[]; // Alternative correct answers
+  passage?: string; // Text the child reads before answering
   // For ordering questions
   correctOrder?: string[]; // Correct sequence of items
   // For matching questions
@@ -169,7 +170,8 @@ export interface UserProfile {
    * Keep `role` for backward compatibility and as the primary role.
    */
   roles?: Array<'student' | 'parent' | 'teacher' | 'admin'>;
-  age: number; // Student age for content adaptation
+  age: number; // Used for child sign-in, and for content when year3Start is not set
+  year3Start?: number; // Calendar year of the September the child started Year 3 (see utils/schoolYear)
   avatarConfig: AvatarConfig;
   totalPoints: number;
   unlockedItems: string[]; // IDs of unlocked items

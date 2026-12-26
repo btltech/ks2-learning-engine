@@ -8,6 +8,7 @@ import { generateProgressReport, generateLearningInsights } from '../services/ge
 import CurriculumTracking from './CurriculumTracking';
 import { OwlLogo } from './sunny/OwlLogo';
 import { Chip } from './sunny/Chip';
+import { getLearningAge } from '../utils/schoolYear';
 
 interface ParentDashboardProps {
   onClose: () => void;
@@ -47,7 +48,7 @@ const ParentDashboard: React.FC<ParentDashboardProps> = ({ onClose }) => {
     if (!currentChild) return;
     setIsGeneratingReport(true);
     try {
-      const report = await generateProgressReport(currentChild, currentChild.age, currentChild.name);
+      const report = await generateProgressReport(currentChild, getLearningAge(currentChild), currentChild.name);
       setProgressReport(report);
     } catch (error) {
       console.error('Error generating progress report:', error);
@@ -64,7 +65,7 @@ const ParentDashboard: React.FC<ParentDashboardProps> = ({ onClose }) => {
       const insights = await generateLearningInsights(
         currentChild,
         currentChild.quizHistory || [],
-        currentChild.age,
+        getLearningAge(currentChild),
         currentChild.name,
       );
       setLearningInsights(insights);

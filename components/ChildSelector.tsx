@@ -1,20 +1,23 @@
 import React, { useState } from 'react';
 import { UserGroupIcon, ArrowPathIcon } from '@heroicons/react/24/solid';
 import './SignIn.css';
+import { SCHOOL_YEARS } from '../utils/schoolYear';
+import type { YearGroup } from '../types';
 
 interface ChildSelectorProps {
-  children: Array<{ id: string; name: string; age: number }>;
+  children: Array<{ id: string; name: string; age: number; schoolYear?: YearGroup | null }>;
   selectedChildId: string | null;
   onSelectChild: (childId: string) => void;
   parentCode?: string;
   onRefresh?: () => void | Promise<void>;
   onCopyCode?: () => void;
   onRegenerateCode?: () => void | Promise<void>;
-  onCreateChild?: (details: { name: string; age: number; pin: string }) =>
+  onCreateChild?: (details: { name: string; age: number; pin: string; schoolYear: YearGroup | null }) =>
     | Promise<{ id: string; name: string; age: number }>
     | { id: string; name: string; age: number };
   onSetChildPin?: (childId: string, pin: string) => void | Promise<void>;
   onRenameChild?: (childId: string, newName: string) => void | Promise<void>;
+  onSetSchoolYear?: (childId: string, year: YearGroup) => void | Promise<void>;
   onDeleteChild?: (childId: string) => void | Promise<void>;
 }
 
@@ -29,6 +32,7 @@ const ChildSelector: React.FC<ChildSelectorProps> = ({
   onCreateChild,
   onSetChildPin,
   onRenameChild,
+  onSetSchoolYear,
   onDeleteChild
 }) => {
   const [copiedText, setCopiedText] = useState(false);
@@ -37,6 +41,9 @@ const ChildSelector: React.FC<ChildSelectorProps> = ({
   const [showCreateChild, setShowCreateChild] = useState(children.length === 0);
   const [childName, setChildName] = useState('');
   const [childAge, setChildAge] = useState(9);
+  const [childSchoolYear, setChildSchoolYear] = useState<YearGroup | null>(null);
+  const [savingYear, setSavingYear] = useState(false);
+  const [yearError, setYearError] = useState('');
   const [childPin, setChildPin] = useState('');
   const [confirmChildPin, setConfirmChildPin] = useState('');
   const [showPin, setShowPin] = useState(false);
@@ -89,6 +96,19 @@ const ChildSelector: React.FC<ChildSelectorProps> = ({
     }
   };
 
+  const handleSchoolYearChange = async (year: YearGroup) => {
+    if (!selectedChild || !onSetSchoolYear) return;
+    setSavingYear(true);
+    setYearError('');
+    try {
+      await onSetSchoolYear(selectedChild.id, year);
+    } catch (error: any) {
+      setYearError(error?.message || 'The school year was not saved. Please try again.');
+    } finally {
+      setSavingYear(false);
+    }
+  };
+
   const handleDeleteSelected = async () => {
     if (!selectedChild || !onDeleteChild) return;
     if (!confirm(`Delete ${selectedChild.name}'s profile? This cannot be undone.`)) return;
@@ -138,10 +158,11 @@ const ChildSelector: React.FC<ChildSelectorProps> = ({
     setCreateError('');
     try {
       const pinToShare = childPin;
-      const child = await onCreateChild({ name, age: childAge, pin: pinToShare });
+      const child = await onCreateChild({ name, age: childAge, pin: pinToShare, schoolYear: childSchoolYear });
       setCreatedDetails({ name: child.name, pin: pinToShare });
       setChildName('');
       setChildAge(9);
+      setChildSchoolYear(null);
       setChildPin('');
       setConfirmChildPin('');
       setShowCreateChild(false);
@@ -189,7 +210,7 @@ const ChildSelector: React.FC<ChildSelectorProps> = ({
               <div className="flex items-center justify-between">
                 <div>
                   <p className="text-lg font-bold text-gray-800">{child.name}</p>
-                  <p className="text-sm text-gray-600">Age: {child.age}</p>
+                  <p className="text-sm text-gray-600">Age: {child.age}{child.schoolYear ? ` · Year ${child.schoolYear}` : ''}</p>
                 </div>
                 <div className="sunny-child-avatar text-3xl">👧</div>
               </div>
@@ -208,6 +229,25 @@ const ChildSelector: React.FC<ChildSelectorProps> = ({
           <p className="text-sm text-gray-500">
             Create their profile and PIN below. Then they can sign in using their details and your parent code.
           </p>
+        </div>
+      )}
+
+      {selectedChild && onSetSchoolYear && (
+        <div className="mt-4 p-4 bg-purple-50 rounded-lg border border-purple-200">
+          <label className="text-sm font-bold text-gray-700">
+            {selectedChild.name}'s school year
+            <select
+              value={selectedChild.schoolYear ?? ''}
+              onChange={(event) => void handleSchoolYearChange(Number(event.target.value) as YearGroup)}
+              disabled={savingYear}
+              className="mt-1 block w-full sm:w-64 px-3 py-2 bg-white border border-gray-300 rounded-lg font-normal"
+            >
+              <option value="" disabled>Not set (using age {selectedChild.age})</option>
+              {SCHOOL_YEARS.map((year) => <option key={year} value={year}>Year {year}</option>)}
+            </select>
+          </label>
+          <p className="mt-2 text-sm text-gray-600">Lessons and quizzes match this year. It moves up by itself every September.</p>
+          {yearError && <p role="alert" className="mt-2 text-sm font-bold text-red-700">{yearError}</p>}
         </div>
       )}
 
@@ -260,6 +300,17 @@ const ChildSelector: React.FC<ChildSelectorProps> = ({
                     className="mt-1 w-full px-3 py-2 bg-white border border-gray-300 rounded-lg font-normal"
                     required
                   />
+                </label>
+                <label className="text-sm font-bold text-gray-700 sm:col-span-2">
+                  School year
+                  <select
+                    value={childSchoolYear ?? ''}
+                    onChange={(event) => setChildSchoolYear(event.target.value ? Number(event.target.value) as YearGroup : null)}
+                    className="mt-1 w-full px-3 py-2 bg-white border border-gray-300 rounded-lg font-normal"
+                  >
+                    <option value="">Not sure (use their age)</option>
+                    {SCHOOL_YEARS.map((year) => <option key={year} value={year}>Year {year}</option>)}
+                  </select>
                 </label>
                 <label className="text-sm font-bold text-gray-700">
                   PIN (4–6 digits)

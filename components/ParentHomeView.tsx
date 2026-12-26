@@ -14,6 +14,7 @@ import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useUser } from '../context/UserContext';
 import { useModalAccessibility } from '../hooks/useModalAccessibility';
+import { getSchoolYear } from '../utils/schoolYear';
 
 interface ParentHomeViewProps {
   onOpenParentMonitoring: () => void;
@@ -120,7 +121,7 @@ export const ParentHomeView: React.FC<ParentHomeViewProps> = ({
               </div>
               <div>
                 <h2 className="text-xl font-bold text-gray-800">{currentChild.name}</h2>
-                <p className="text-gray-500">Age {currentChild.age} • {currentChild.totalPoints || 0} points</p>
+                <p className="text-gray-500">Age {currentChild.age}{getSchoolYear(currentChild) ? `, Year ${getSchoolYear(currentChild)}` : ''} • {currentChild.totalPoints || 0} points</p>
                 <div className="flex items-center gap-2 mt-1">
                   <span className="text-orange-500">🔥</span>
                   <span className="text-sm font-medium">{currentChild.streak || 0} day streak</span>

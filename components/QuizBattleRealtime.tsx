@@ -11,6 +11,7 @@ import { useUser } from '../context/UserContext';
 import { getMixedGameQuestions, MIN_GAME_QUESTIONS } from '../services/liveGameQuestions';
 import { Difficulty, QuizQuestion } from '../types';
 import { resolveCorrectOptionIndex } from '../utils/choiceQuestions';
+import { getLearningAge } from '../utils/schoolYear';
 
 interface QuizBattleProps {
   onClose: () => void;
@@ -218,7 +219,7 @@ export const QuizBattleMode: React.FC<QuizBattleProps> = ({ onClose, onComplete 
       let rawQuestions;
       try {
         // The checked question bank is a separate file, so allow for a slow connection.
-        const quizPromise = getMixedGameQuestions('Maths', Difficulty.Medium, user?.age || 9, 10);
+        const quizPromise = getMixedGameQuestions('Maths', Difficulty.Medium, getLearningAge(user), 10);
         
         const timeoutPromise = new Promise<never>((_, reject) => 
           setTimeout(() => reject(new Error('Loading questions took too long')), 15000)

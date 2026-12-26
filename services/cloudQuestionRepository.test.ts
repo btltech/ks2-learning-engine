@@ -56,6 +56,14 @@ describe('cloudQuestionRepository', () => {
     }
   });
 
+  it('keeps the first spelling when options differ only by capital letters', () => {
+    const question = normalizeCloudQuestion('capitals', {
+      subject: 'English', topic: 'Punctuation', age: 7, difficulty: 'Easy', question: 'Which is a day of the week?',
+      options: ['Monday', 'monday', 'Lunch', 'Winter'], correctAnswer: 'Monday',
+    }, 'English', 'Punctuation');
+    expect(question?.options).toEqual(['Monday', 'Lunch', 'Winter']);
+  });
+
   it('accepts fill-in questions with no options and unscored drawing tasks', () => {
     expect(normalizeCloudQuestion('fill-1', {
       question: 'The capital of France is ___.', questionType: 'fill-in-blank',

@@ -1,9 +1,6 @@
 import { QuestionType, type BankQuestion } from '../types';
-
-interface QuestionOverride {
-  patch?: Partial<BankQuestion>;
-  quarantineReason?: string;
-}
+import { answerContradictsCalculation } from '../utils/arithmeticCheck';
+import { QUESTION_CORRECTIONS, type QuestionOverride } from './questionCorrections';
 
 const UNNAMED_PLACE = 'The question is about a town that is never named, so its answer cannot be known.';
 const MISSING_MATERIAL = 'The question refers to a story, recording or chart that is not shown.';
@@ -14,6 +11,7 @@ const MISSING_MATERIAL = 'The question refers to a story, recording or chart tha
  * and reversible.
  */
 const QUESTION_OVERRIDES: Record<string, QuestionOverride> = {
+  ...QUESTION_CORRECTIONS,
   'geo-plac-mirgtd6f-1': {
     patch: {
       question: 'True or False: The River Thames flows through London and is the longest river entirely within England.',
@@ -305,6 +303,7 @@ export function getQuestionQuarantineReason(question: BankQuestion): string | nu
   if (!Array.isArray(question.options)) return 'Answer options are malformed.';
   if (new Set(question.options.map(normalized)).size !== question.options.length) return 'Answer options are duplicated.';
   if (!answerCanBeResolved(question)) return 'The stored correct answer cannot be resolved.';
+  if (answerContradictsCalculation(question.question, question.correctAnswer)) return 'The stored answer does not match the calculation.';
   if (!Array.isArray(question.ageGroup) || question.ageGroup.length === 0 || question.ageGroup.some((age) => ![7, 8, 9, 10, 11].includes(age))) {
     return 'The question has no valid KS2 age range.';
   }

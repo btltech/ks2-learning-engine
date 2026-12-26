@@ -156,16 +156,6 @@ export const SATsPracticeMode: React.FC<SATsPracticeModeProps> = ({ onExit }) =>
     return score;
   };
 
-  const getScaledScore = (rawScore: number, totalMarks: number) => {
-    // Rough approximation of KS2 scaled scores
-    // 100 is the expected standard
-    const percentage = (rawScore / totalMarks) * 100;
-    if (percentage >= 85) return 110; // High score
-    if (percentage >= 55) return 100; // Expected standard
-    if (percentage >= 40) return 95;
-    return 85;
-  };
-
   // --- RENDER: LOADING ---
   if (sessionState === 'loading') {
     return (
@@ -177,7 +167,7 @@ export const SATsPracticeMode: React.FC<SATsPracticeModeProps> = ({ onExit }) =>
           <div className="w-full bg-gray-200 rounded-full h-2.5 mb-2">
             <div className="bg-indigo-600 h-2.5 rounded-full animate-pulse w-2/3"></div>
           </div>
-          <p className="text-xs text-gray-400 mt-4">Aligning with DfE National Curriculum</p>
+          <p className="text-xs text-gray-400 mt-4">Writing new practice questions</p>
         </div>
       </div>
     );
@@ -195,7 +185,7 @@ export const SATsPracticeMode: React.FC<SATsPracticeModeProps> = ({ onExit }) =>
           <div className="bg-white rounded-xl shadow-lg overflow-hidden">
             <div className="bg-indigo-600 p-8 text-white">
               <h1 className="text-3xl font-bold mb-2">Year 6 SATs Practice</h1>
-              <p className="text-indigo-100">AI-generated practice papers aligned with DfE standards.</p>
+              <p className="text-indigo-100">Short practice quizzes in the style of the Year 6 SATs, written by AI.</p>
             </div>
 
             <div className="p-8">
@@ -207,7 +197,7 @@ export const SATsPracticeMode: React.FC<SATsPracticeModeProps> = ({ onExit }) =>
               )}
               
               <h2 className="text-xl font-semibold text-gray-800 mb-4">Select a Paper</h2>
-              <p className="text-sm text-gray-500 mb-4">Each paper is freshly generated using AI to match official DfE SATs format.</p>
+              <p className="text-sm text-gray-500 mb-4">AI writes new questions each time. They are not official SATs papers, and AI can make mistakes.</p>
               <div className="grid grid-cols-1 gap-4">
                 {papers.map(paper => (
                   <button
@@ -292,7 +282,14 @@ export const SATsPracticeMode: React.FC<SATsPracticeModeProps> = ({ onExit }) =>
         <div className="flex-1 max-w-4xl mx-auto w-full p-6">
           <div className="bg-white rounded-xl shadow-sm p-8 min-h-[400px] flex flex-col">
             <div className="flex justify-between items-start mb-6">
-              <h2 className="text-xl font-medium text-gray-900">{currentQ.question}</h2>
+              <div>
+                {currentQ.passage && (
+                  <section aria-label="Reading text" className="mb-6 p-5 rounded-lg bg-amber-50 border border-amber-200 text-gray-900 leading-relaxed whitespace-pre-line">
+                    {currentQ.passage}
+                  </section>
+                )}
+                <h2 className="text-xl font-medium text-gray-900">{currentQ.question}</h2>
+              </div>
               <button 
                 onClick={toggleFlag}
                 className={`p-2 rounded-full hover:bg-gray-100 ${isFlagged ? 'text-amber-500' : 'text-gray-300'}`}
@@ -380,7 +377,6 @@ export const SATsPracticeMode: React.FC<SATsPracticeModeProps> = ({ onExit }) =>
   if (sessionState === 'review') {
     const score = calculateScore();
     const totalMarks = questions.reduce((acc, q) => acc + (q.satsMetadata?.marks || 1), 0);
-    const scaledScore = getScaledScore(score, totalMarks);
     const percentage = Math.round((score / totalMarks) * 100);
 
     return (
@@ -394,14 +390,12 @@ export const SATsPracticeMode: React.FC<SATsPracticeModeProps> = ({ onExit }) =>
               <div className="flex justify-center gap-8 mt-8">
                 <div className="text-center">
                   <div className="text-4xl font-bold mb-1">{score}/{totalMarks}</div>
-                  <div className="text-sm opacity-70">Raw Score ({percentage}%)</div>
+                  <div className="text-sm opacity-70">Marks</div>
                 </div>
                 <div className="w-px bg-indigo-700"></div>
                 <div className="text-center">
-                  <div className={`text-4xl font-bold mb-1 ${scaledScore >= 100 ? 'text-green-400' : 'text-amber-400'}`}>
-                    {scaledScore}
-                  </div>
-                  <div className="text-sm opacity-70">Scaled Score</div>
+                  <div className="text-4xl font-bold mb-1">{percentage}%</div>
+                  <div className="text-sm opacity-70">Percentage</div>
                 </div>
                 <div className="w-px bg-indigo-700"></div>
                 <div className="text-center">
@@ -409,9 +403,17 @@ export const SATsPracticeMode: React.FC<SATsPracticeModeProps> = ({ onExit }) =>
                   <div className="text-sm opacity-70">Time Taken</div>
                 </div>
               </div>
+              <p className="mt-6 text-sm opacity-80 max-w-xl mx-auto">
+                This is a short practice, so it does not give a SATs scaled score. Those are worked out each year from the real test papers.
+              </p>
             </div>
 
             <div className="p-8">
+              {questions[0]?.passage && (
+                <section aria-label="Reading text" className="mb-6 p-5 rounded-lg bg-amber-50 border border-amber-200 text-gray-900 leading-relaxed whitespace-pre-line">
+                  {questions[0].passage}
+                </section>
+              )}
               <h3 className="text-lg font-bold text-gray-900 mb-4">Question Analysis</h3>
               <div className="space-y-4">
                 {questions.map((q, idx) => {

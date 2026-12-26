@@ -37,7 +37,7 @@ vi.mock('./questionPerformance', () => ({
   getAdaptedDifficulty: vi.fn((difficulty) => difficulty),
 }));
 
-import { generateLesson, generateQuiz, getTopicsForSubject } from './geminiService';
+import { generateLesson, generateQuiz, generateSATsQuiz, getTopicsForSubject } from './geminiService';
 
 describe('geminiService curriculum boundaries', () => {
   beforeEach(() => {
@@ -127,5 +127,31 @@ Write 805 as hundreds, tens and ones.`,
     expect(mockGetUnitQuestions).toHaveBeenCalledWith('Maths', 'Algebra', 10, Difficulty.Easy, 10, [], []);
     expect(questions).toHaveLength(6);
     expect(questions[0].id).toBe('bank-1');
+  });
+
+  const satsQuestion = (question: string, options: string[], correctAnswer?: string) => ({ question, options, correctAnswer, questionType: 'multiple-choice' });
+  const goodSums = [3, 4, 5, 6, 7].map((n) => satsQuestion(`What is ${n} × 10?`, [`${n * 10}`, `${n}`, `${n + 10}`, `${n * 100}`], `${n * 10}`));
+
+  it('drops SATs questions with a wrong, missing or invented answer', async () => {
+    mockGenerateContent.mockResolvedValueOnce({ text: JSON.stringify({ quiz: [
+      ...goodSums,
+      satsQuestion('What is 3/8 + 5/8?', ['7/8', '1', '8/16', '2/8'], '7/8'),
+      satsQuestion('What is 20 + 30?', ['50', '60'], '50'),
+      satsQuestion('What is 40 + 30?', ['70', '60', '10', '80']),
+    ] }) });
+    const questions = await generateSATsQuiz('arithmetic', 8);
+    expect(questions.map((q) => q.question)).toEqual(goodSums.map((q) => q.question));
+  });
+
+  it('gives a SATs reading quiz only with the text it asks about', async () => {
+    const quiz = ['Where', 'When', 'Why', 'How', 'Who'].map((word) => satsQuestion(`${word} did Ada find the map in the story?`, ['One', 'Two', 'Three', 'Four'], 'One'));
+    mockGenerateContent.mockResolvedValueOnce({ text: JSON.stringify({ quiz }) });
+    await expect(generateSATsQuiz('reading', 5)).rejects.toThrow('reading text is missing');
+
+    const passage = 'Ada climbed the hill and found an old map under a stone. '.repeat(12).trim();
+    mockGenerateContent.mockResolvedValueOnce({ text: JSON.stringify({ passage, quiz }) });
+    const questions = await generateSATsQuiz('reading', 5);
+    expect(questions).toHaveLength(5);
+    expect(questions.every((q) => q.passage === passage)).toBe(true);
   });
 });

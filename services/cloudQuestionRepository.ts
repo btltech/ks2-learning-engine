@@ -74,7 +74,9 @@ export const normalizeCloudQuestion = (
 
   const questionType = normalizeQuestionType(data.questionType);
   const rawOptions = Array.isArray(data.options) ? data.options.map(normalizeText).filter(Boolean) : [];
-  const options = [...new Map(rawOptions.map((option) => [comparisonText(option), option])).values()];
+  // Keep the first spelling: capital letters can be the point of the question.
+  const options = rawOptions.filter((option, index) =>
+    rawOptions.findIndex((other) => comparisonText(other) === comparisonText(option)) === index);
   let correctAnswer = normalizeText(data.correctAnswer);
 
   if (questionType === QuestionType.TrueFalse) {
