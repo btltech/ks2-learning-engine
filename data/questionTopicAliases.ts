@@ -132,21 +132,21 @@ const TOPIC_ALIASES: Record<string, Record<string, readonly string[]>> = {
   },
   PSHE: {
     Friendship: [
-      'Being Kind to Myself', 'Being Kind and Respectful to Everyone',
-      'Listening to Others: Being a good friend and citizen.', 'My Responsibility to Be Kind',
-      'Listening to Different Ideas and Opinions', 'Why Rules and Laws Keep Us Safe',
-      'Understanding What Democracy Means', 'Working Together to Make Decisions',
+      'Being Kind and Respectful to Everyone', 'Listening to Others: Being a good friend and citizen.',
+      'My Responsibility to Be Kind', 'Listening to Different Ideas and Opinions',
+    ],
+    Citizenship: [
+      'Why Rules and Laws Keep Us Safe', 'Understanding What Democracy Means', 'Working Together to Make Decisions',
       'How Our School Council Works to Help Us All', 'Why Our Voices Matter (Voting and Speaking Up)',
       'Understanding My Rights as a Child', 'My Responsibilities at Home and School',
     ],
     Emotions: [
-      'What Makes Me Happy', 'Being Resilient (Bouncing Back)', 'Celebrating My Strengths',
-      'Managing Big Emotions', 'Talking About Feelings', 'How to Relax and Calm Down',
-      'Understanding Feelings', 'Understanding My Feelings', 'Building My Confidence', 'Dealing with Worries',
+      'What Makes Me Happy', 'Managing Big Emotions', 'Talking About Feelings',
+      'Understanding Feelings', 'Understanding My Feelings', 'Dealing with Worries',
     ],
-    'Online Safety': ['My Rights to Be Safe', 'Fire Safety at Home'],
+    Wellbeing: ['Being Kind to Myself', 'How to Relax and Calm Down', 'What Makes Me Happy'],
+    'Change and Resilience': ['Being Resilient (Bouncing Back)', 'Building My Confidence', 'Celebrating My Strengths', 'Dealing with Worries'],
     Relationships: ['Being Kind and Respectful to Everyone', 'Listening to Others: Being a good friend and citizen.', 'Listening to Different Ideas and Opinions'],
-    Money: ['Helping at Home: Doing chores and looking after our space.', 'Making Good Choices and Being Accountable'],
   },
   'D&T': {
     'Design Process': ['What is D&T? Making Fun Things!', 'What is Design and Technology?', 'Thinking of Ideas (Brainstorming Bonanza!)', 'What is Design? (Problem Solving Fun!)', 'Being a Brilliant Designer', 'Brainstorming Awesome Ideas', 'Finding Problems to Solve', "What is D&T? Let's Explore!"],

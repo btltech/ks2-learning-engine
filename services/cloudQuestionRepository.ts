@@ -1,5 +1,6 @@
 import { collection, getDocs, query, where, type DocumentData } from 'firebase/firestore';
 import { getQuestionsForCurriculumUnit } from '../data/questionBank';
+import { keepToUnit } from '../data/unitFocus';
 import { getCloudTopicAliases, isCloudQuestionForSubject } from '../data/questionTopicAliases';
 import { applyQuestionQualityControls } from '../data/questionQualityOverrides';
 import { BankQuestion, CognitiveLevel, Difficulty, QuestionType } from '../types';
@@ -283,6 +284,7 @@ export const selectCanonicalQuestions = (
 /**
  * Canonical question source: priority reviewed content, then the user's live
  * Firestore bank, then the bundled offline bank. No source records are mutated.
+ * With a lesson title, questions belonging to other lessons are left out.
  */
 export const getCanonicalQuestionsForCurriculumUnit = async (
   subject: string,
@@ -292,11 +294,13 @@ export const getCanonicalQuestionsForCurriculumUnit = async (
   count: number,
   excludeIds: string[] = [],
   priorityQuestions: BankQuestion[] = [],
+  unitTitle?: string,
 ): Promise<BankQuestion[]> => {
-  const [cloudQuestions, offlineQuestions] = await Promise.all([
+  const [cloudTopicQuestions, offlineQuestions] = await Promise.all([
     loadCloudQuestionsForCurriculumUnit(subject, bankTopic),
-    getQuestionsForCurriculumUnit(subject, bankTopic, age, difficulty, Math.max(count * 3, 30), excludeIds),
+    getQuestionsForCurriculumUnit(subject, bankTopic, age, difficulty, Math.max(count * 3, 30), excludeIds, unitTitle),
   ]);
+  const cloudQuestions = keepToUnit(cloudTopicQuestions, subject, unitTitle);
   const priority = selectCanonicalQuestions(priorityQuestions, age, difficulty, count, excludeIds);
   if (priority.length >= count) return priority;
 
@@ -307,8 +311,24 @@ export const getCanonicalQuestionsForCurriculumUnit = async (
     count - priority.length,
     [...excludeIds, ...priority.map((question) => question.id)],
   );
-  const priorityText = new Set(priority.map((question) => comparisonText(question.question)));
-  return [...priority, ...selected.filter((question) => !priorityText.has(comparisonText(question.question)))].slice(0, count);
+  const chosen = [...priority, ...selected];
+  if (chosen.length < count && excludeIds.length > 0) {
+    // Every question for this lesson has been used, so revisit some of them
+    // rather than borrow from a different lesson.
+    const alreadyUsed = [
+      ...priorityQuestions,
+      ...cloudQuestions,
+      ...await getQuestionsForCurriculumUnit(subject, bankTopic, age, difficulty, Number.MAX_SAFE_INTEGER, [], unitTitle),
+    ].filter((question) => excludeIds.includes(question.id));
+    chosen.push(...selectCanonicalQuestions(alreadyUsed, age, difficulty, count));
+  }
+  const seen = new Set<string>();
+  return chosen.filter((question) => {
+    const text = comparisonText(question.question);
+    if (seen.has(text)) return false;
+    seen.add(text);
+    return true;
+  }).slice(0, count);
 };
 
 export const clearCloudQuestionCacheForTests = (): void => cloudTopicCache.clear();

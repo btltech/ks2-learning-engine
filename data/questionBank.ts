@@ -1,7 +1,8 @@
 /* eslint-disable no-case-declarations -- each case returns immediately; declarations are not shared. */
 import { Difficulty, QuestionType, BankQuestion } from '../types';
-import { CURATED_LANGUAGES } from './curriculumSequences';
+import { CURATED_LANGUAGES, getCurriculumUnits } from './curriculumSequences';
 import { applyQuestionQualityControls } from './questionQualityOverrides';
+import { keepToUnit } from './unitFocus';
 
 export type { BankQuestion };
 
@@ -30,6 +31,13 @@ const normaliseSubject = (raw: string): string => {
     default:
       return s;
   }
+};
+
+/** Questions written for a single lesson, loaded only with their subject. */
+const loadUnitQuestions = async (subject: string): Promise<BankQuestion[]> => {
+  const { getUnitQuestionSet, buildUnitQuestions } = await import('./questions/units');
+  const units = [7, 8, 9, 10].flatMap((age) => getCurriculumUnits(subject, age).map((unit) => ({ ...unit, age })));
+  return buildUnitQuestions(subject, getUnitQuestionSet(subject), units);
 };
 
 // Cache for loaded questions to prevent redundant imports
@@ -132,7 +140,7 @@ export const loadQuestionsForSubject = async (subject: string): Promise<BankQues
       }))
     ].filter(q => q.subject === s || (s === 'Languages' && isCuratedLanguage(q.subject)));
     
-    questions = [...questions, ...extra];
+    questions = [...questions, ...extra, ...await loadUnitQuestions(s)];
   } catch (e) {
     console.warn('Failed to load custom/imported questions:', e);
   }
@@ -241,7 +249,8 @@ const shuffleQuestionOptions = (question: BankQuestion): BankQuestion => {
  * Select reviewed bank questions for a published curriculum unit.
  * The topic never broadens to the whole subject. When the exact age/difficulty
  * cell is sparse, it relaxes difficulty first and age second while keeping the
- * same curriculum topic.
+ * same curriculum topic. With a lesson title, it also keeps to that lesson when
+ * several lessons share the topic.
  */
 export const getQuestionsForCurriculumUnit = async (
   subject: string,
@@ -249,15 +258,17 @@ export const getQuestionsForCurriculumUnit = async (
   age: number,
   difficulty: Difficulty,
   count: number,
-  excludeIds: string[] = []
+  excludeIds: string[] = [],
+  unitTitle?: string,
 ): Promise<BankQuestion[]> => {
   const bankSubject = isCuratedLanguage(subject) ? 'Languages' : subject;
-  const questions = (await loadQuestionsForSubject(bankSubject)).filter((question) =>
+  const topicQuestions = (await loadQuestionsForSubject(bankSubject)).filter((question) =>
     question.topic === bankTopic &&
-    !excludeIds.includes(question.id) &&
     answerCanBeResolved(question) &&
     new Set(question.options.map((option) => String(option).trim().toLowerCase())).size === question.options.length
   );
+  const questions = keepToUnit(topicQuestions, subject, unitTitle)
+    .filter((question) => !excludeIds.includes(question.id));
 
   const adjacentAges = [age - 1, age + 1];
   const ranked = questions

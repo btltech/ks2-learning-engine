@@ -319,6 +319,7 @@ export const generateQuiz = async (
       10,
       usedQuestionIds,
       priorityQuestions,
+      curriculumUnit.title,
     );
     bankQuestions = filterPoorlyPerformingQuestions(bankQuestions);
     bankQuestions = filterSimilarQuestions(bankQuestions, existingQuestionTexts);

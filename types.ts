@@ -98,6 +98,7 @@ export interface BankQuestion extends QuizQuestion {
   id: string;
   subject: string;
   topic: string;
+  unit?: string; // Set when the question was written for one lesson in a shared topic
   ageGroup: number[]; // e.g., [7, 8] or [9, 10, 11]
   difficulty: Difficulty;
   difficulty_score?: number;

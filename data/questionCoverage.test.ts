@@ -11,7 +11,7 @@ describe('built-in question coverage', () => {
   it.each(SUBJECTS)('has a full quiz for every %s topic', async (subject) => {
     for (const age of [7, 8, 9, 10]) {
       for (const unit of getCurriculumUnits(subject, age)) {
-        const bank = await getQuestionsForCurriculumUnit(subject, unit.bankTopic, age, Difficulty.Medium, 30);
+        const bank = await getQuestionsForCurriculumUnit(subject, unit.bankTopic, age, Difficulty.Medium, 30, [], unit.title);
         const reviewed = getReviewedQuestions(subject, unit.title, age);
         expect(bank.length + reviewed.length, `${subject}: ${unit.title}`).toBeGreaterThanOrEqual(10);
       }

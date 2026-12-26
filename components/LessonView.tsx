@@ -205,6 +205,7 @@ const LessonView: React.FC<LessonViewProps> = ({ subject, topic, difficulty, stu
       2,
       [],
       reviewed,
+      curriculumUnit.title,
     );
     void questionsPromise
       .then((questions) => {
