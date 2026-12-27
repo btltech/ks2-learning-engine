@@ -132,13 +132,24 @@ Write 805 as hundreds, tens and ones.`,
   const satsQuestion = (question: string, options: string[], correctAnswer?: string) => ({ question, options, correctAnswer, questionType: 'multiple-choice' });
   const goodSums = [3, 4, 5, 6, 7].map((n) => satsQuestion(`What is ${n} × 10?`, [`${n * 10}`, `${n}`, `${n + 10}`, `${n * 100}`], `${n * 10}`));
 
+  // The second look: answers each question in the prompt with the option given for it.
+  const secondLook = (pick: (question: string, options: string[]) => string[]) => async (request: { contents: [{ parts: [{ text: string }] }] }) => {
+    const questions = request.contents[0].parts[0].text.split('QUESTIONS:\n')[1].split('\n\nFor every question')[0].split('\n\n');
+    return { text: JSON.stringify({ answers: questions.map((block, index) => {
+      const [question, ...options] = block.split('\n');
+      const wanted = pick(question.replace(/^\d+\. /, ''), options.map((option) => option.slice(3)));
+      return { number: index + 1, working: '', ...Object.fromEntries(options.map((option) => [option[0], wanted.includes(option.slice(3)) ? 'right' : 'wrong'])) };
+    }) }) };
+  };
+  const markedAnswer = (quiz: ReturnType<typeof satsQuestion>[]) => secondLook((question) => [quiz.find((q) => q.question === question)?.correctAnswer ?? '']);
+
   it('drops SATs questions with a wrong, missing or invented answer', async () => {
     mockGenerateContent.mockResolvedValueOnce({ text: JSON.stringify({ quiz: [
       ...goodSums,
       satsQuestion('What is 3/8 + 5/8?', ['7/8', '1', '8/16', '2/8'], '7/8'),
       satsQuestion('What is 20 + 30?', ['50', '60'], '50'),
       satsQuestion('What is 40 + 30?', ['70', '60', '10', '80']),
-    ] }) });
+    ] }) }).mockImplementationOnce(markedAnswer(goodSums));
     const questions = await generateSATsQuiz('arithmetic', 8);
     expect(questions.map((q) => q.question)).toEqual(goodSums.map((q) => q.question));
   });
@@ -149,9 +160,32 @@ Write 805 as hundreds, tens and ones.`,
     await expect(generateSATsQuiz('reading', 5)).rejects.toThrow('reading text is missing');
 
     const passage = 'Ada climbed the hill and found an old map under a stone. '.repeat(12).trim();
-    mockGenerateContent.mockResolvedValueOnce({ text: JSON.stringify({ passage, quiz }) });
+    mockGenerateContent.mockResolvedValueOnce({ text: JSON.stringify({ passage, quiz }) }).mockImplementationOnce(markedAnswer(quiz));
     const questions = await generateSATsQuiz('reading', 5);
     expect(questions).toHaveLength(5);
     expect(questions.every((q) => q.passage === passage)).toBe(true);
+  });
+
+  it('drops SATs questions that a second look answers differently, and never shows it the marked answers', async () => {
+    const synonym = satsQuestion('Which word is a synonym of happy?', ['glad', 'joyful', 'table', 'cold'], 'glad');
+    const quiz = [synonym, ...goodSums];
+    mockGenerateContent.mockResolvedValueOnce({ text: JSON.stringify({ quiz }) })
+      .mockImplementationOnce(secondLook((question) => question === synonym.question ? ['glad', 'joyful'] : [quiz.find((q) => q.question === question)!.correctAnswer!]));
+    const questions = await generateSATsQuiz('spag', 5);
+    expect(questions.map((q) => q.question)).toEqual(goodSums.map((q) => q.question));
+    expect(JSON.stringify(mockGenerateContent.mock.calls[1])).not.toContain('correctAnswer');
+  });
+
+  it('asks for spares and gives the number of SATs questions the paper needs', async () => {
+    const quiz = [...goodSums, ...[8, 9, 11].map((n) => satsQuestion(`What is ${n} × 10?`, [`${n * 10}`, `${n}`, `${n + 10}`, `${n * 100}`], `${n * 10}`))];
+    mockGenerateContent.mockResolvedValueOnce({ text: JSON.stringify({ quiz }) }).mockImplementationOnce(markedAnswer(quiz));
+    expect(await generateSATsQuiz('arithmetic', 6)).toHaveLength(6);
+    expect(JSON.stringify(mockGenerateContent.mock.calls[0])).toContain('exactly 11 questions');
+  });
+
+  it('does not give a child a SATs paper that could not be checked', async () => {
+    mockGenerateContent.mockResolvedValueOnce({ text: JSON.stringify({ quiz: goodSums }) }).mockResolvedValue({ text: '{}' });
+    await expect(generateSATsQuiz('arithmetic', 5)).rejects.toThrow('Not enough checked');
+    mockGenerateContent.mockReset();
   });
 });

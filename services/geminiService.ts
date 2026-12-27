@@ -8,6 +8,7 @@ import {
 } from './contentValidator';
 import { contentMonitor } from './contentMonitor';
 import { offlineManager } from './offlineManager';
+import { buildBlindCheckPrompt, findSATsFault, keepAgreedQuestions } from './satsChecks';
 import { getCanonicalQuestionsForCurriculumUnit } from './cloudQuestionRepository';
 import { getUsedQuestions, markQuestionsAsUsed, resetUsedQuestions } from './questionTracker';
 import { 
@@ -855,6 +856,9 @@ Generate 10 varied, engaging questions:`,
 // DEDICATED SATs QUESTION GENERATOR - ALWAYS USES AI
 // Designed to strictly follow DfE KS2 SATs specifications
 // ============================================================
+const SATS_SPARE_QUESTIONS = 5;
+const MIN_SATS_QUESTIONS = 5;
+
 export type SATsPaperType = 'arithmetic' | 'reasoning' | 'reading' | 'spag';
 
 export const generateSATsQuiz = async (
@@ -868,6 +872,9 @@ export const generateSATsQuiz = async (
     console.warn('Offline: Cannot generate SATs paper');
     throw new Error('You need to be online to generate SATs practice papers');
   }
+
+  // Faulty questions are dropped, so ask for a few more than the paper needs.
+  const askFor = questionCount + SATS_SPARE_QUESTIONS;
 
   // SATs-specific prompts aligned with DfE specifications
   const satsPrompts: Record<SATsPaperType, string> = {
@@ -953,7 +960,7 @@ CONTENT DOMAINS TO COVER (DfE):
 - 2g: Identify/explain how meaning is enhanced through word choice
 - 2h: Make comparisons within the text
 
-Write ONE original passage of 150 to 250 words about a child's adventure and put it in the "passage" field. Every question must be answerable from that passage alone.`,
+Write ONE original passage of 150 to 250 words about a child's adventure and put it in the "passage" field. Every question must be answerable from that passage alone. When a question quotes the passage, copy the words exactly as they appear in it.`,
 
     spag: `You are creating questions for the KS2 SATs English GPS (Grammar, Punctuation & Spelling) Paper.
 
@@ -984,13 +991,18 @@ SPECIFIC GRAMMAR TO COVER (DfE statutory Year 6):
 - Cohesive devices
 - Colons and semi-colons
 - Hyphens for clarity
-- Bullet points`
+- Bullet points
+
+ACCURACY:
+- A colon before a list must follow a complete clause: "I need three things: a pen, a ruler and a rubber." is correct, and "I need: a pen, a ruler and a rubber." is not
+- For synonyms, antonyms and formal wording, the three wrong options must be clearly wrong. Never offer two words of similar meaning, such as "tired" and "fatigued"
+- Nothing can be underlined or shown in bold. Put the word in the question instead: What is the word class of "fierce" in this sentence?`
   };
 
   const prompt = `${satsPrompts[paperType]}
 
 CRITICAL RULES:
-- Generate exactly ${questionCount} questions
+- Generate exactly ${askFor} questions
 - ALL questions MUST be multiple-choice with exactly 4 options
 - All content must be appropriate for 10-11 year old children
 - Use British English spelling throughout
@@ -999,10 +1011,10 @@ CRITICAL RULES:
 - The correctAnswer MUST exactly match one of the options
 - Every answer must be definitively correct, and no other option may also be correct
 - Never refer to a picture, chart, table or text that is not included
-- Include a brief explanation for each answer
+- Include a brief explanation for each answer. Work it out first, then write only the finished method for the child
 - Set questionType to "multiple-choice" for ALL questions
 
-Generate ${questionCount} SATs-style multiple-choice questions:`;
+Generate ${askFor} SATs-style multiple-choice questions:`;
 
   try {
     const response = await ai.models.generateContent({
@@ -1088,17 +1100,53 @@ Generate ${questionCount} SATs-style multiple-choice questions:`;
           correctAnswer: q.correctAnswer
         });
       }
-      return validation.isValid && q.options.length === 4;
+      if (!validation.isValid || q.options.length !== 4) return false;
+      const fault = findSATsFault(q);
+      if (fault) console.warn(`❌ SATs Q${idx + 1} ${fault}`);
+      return !fault;
     });
     
     console.log(`✅ ${validQuestions.length}/${normalizedQuestions.length} SATs questions passed validation`);
     
-    if (validQuestions.length < 5) {
-      console.error('❌ Not enough valid questions. Raw data:', quizQuestions);
-      throw new Error(`Not enough valid SATs questions generated (${validQuestions.length}/5 minimum)`);
+    if (validQuestions.length < MIN_SATS_QUESTIONS) {
+      throw new Error(`Not enough valid SATs questions generated (${validQuestions.length}/${MIN_SATS_QUESTIONS} minimum)`);
     }
-    
-    return validQuestions;
+
+    // Answer every question again without seeing the marked answer. If the check
+    // cannot be made, the paper is not used.
+    const check = await withRetry(async () => JSON.parse((await ai.models.generateContent({
+      model,
+      contents: buildBlindCheckPrompt(validQuestions),
+      config: {
+        responseMimeType: 'application/json',
+        responseSchema: {
+          type: Type.OBJECT,
+          properties: {
+            answers: {
+              type: Type.ARRAY,
+              items: {
+                type: Type.OBJECT,
+                properties: {
+                  number: { type: Type.NUMBER },
+                  working: { type: Type.STRING, description: 'One short line of working' },
+                  ...Object.fromEntries(['A', 'B', 'C', 'D'].map((letter) => [letter, { type: Type.STRING, enum: ['right', 'wrong', 'arguable'] }])),
+                },
+                required: ['number', 'working', 'A', 'B', 'C', 'D'],
+              },
+            },
+          },
+          required: ['answers'],
+        },
+      },
+    })).text), 2);
+    const agreedQuestions = keepAgreedQuestions(validQuestions, check);
+    console.log(`✅ ${agreedQuestions.length}/${validQuestions.length} SATs questions agreed on a second look`);
+
+    if (agreedQuestions.length < MIN_SATS_QUESTIONS) {
+      throw new Error(`Not enough checked SATs questions (${agreedQuestions.length}/${MIN_SATS_QUESTIONS} minimum)`);
+    }
+
+    return agreedQuestions.slice(0, questionCount);
   } catch (error) {
     console.error("Error generating SATs quiz:", error);
     throw error; // Propagate error - don't fall back to static for SATs
