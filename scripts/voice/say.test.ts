@@ -15,6 +15,11 @@ describe('words for the recorded voice', () => {
     [';', 'a semi-colon'],
     ['My uncle ___ a pilot.', 'My uncle blank a pilot.'],
     ['Henry VIII', 'Henry the eighth'],
+    ['Put the names in column A.', 'Put the names in column eigh.'],
+    ['In AD 43, a large army came.', 'In eigh-D 43, a large army came.'],
+    ['Take the motif G, A, G.', 'Take the motif G, eigh, G.'],
+    ['A stadium has 8 gates.', 'A stadium has 8 gates.'],
+    ['6 cm × 4 cm', '6 centimetres by 4 centimetres'],
     ['34° N', '34 degrees north'],
   ])('%s', (written, said) => { expect(say(written)).toBe(said); });
 

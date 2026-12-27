@@ -13,6 +13,7 @@ A free learning app for children aged 7 to 11 (Key Stage 2), with tools for pare
 - [Deployment guide](DEPLOYMENT_GUIDE.md)
 - [Contributing](CONTRIBUTING.md) and [changelog](CHANGELOG.md)
 - [Natural voice (Kokoro)](docs/KOKORO_TTS.md)
+- [Recorded voice](docs/RECORDED_VOICE.md): how lessons and questions are recorded
 - [Yoruba audio](docs/YORUBA_AUDIO_PIPELINE.md)
 - [Compliance runbook](docs/COMPLIANCE_RUNBOOK.md) and [artwork licences](docs/ARTWORK_LICENCES.md)
 - [iOS app](ios/README.md)

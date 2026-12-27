@@ -13,7 +13,7 @@ export const useGameSounds = ()=>({soundEnabled:false,playClick:()=>{},playCorre
 
 export const useGameSoundsEnhanced = useGameSounds;
 export const getTopicsForSubject = async()=>['Addition','Subtraction','Multiplication'];
-export const generateLesson = async()=> '# Addition\nAdding means putting groups together.\n## Worked example\nSeven and three make ten: 7 + 3 = 10.\n## Remember\nCount on to find the total.';
+export const generateLesson = async(subject:string,topic:string,_difficulty:string,age:number)=> await (await import('/data/reviewedLessons.ts' as string)).getReviewedLesson(subject,topic,age) ?? '# Teach\nNo lesson with that name.';
 export const generateQuiz = async()=> query.get('flow') === 'check-next' ? [
   {question:'What is 7 + 3?',options:['8','9','10','11'],correctAnswer:'10',explanation:'Seven and three make ten.',questionType:'multiple-choice'},
   {question:'Which number is odd?',options:['4','5','6','8'],correctAnswer:'5',explanation:'Five has one left over when you split it into pairs.',questionType:'multiple-choice'},

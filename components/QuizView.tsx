@@ -658,8 +658,8 @@ const QuizView: React.FC<QuizViewProps> = ({ subject, topic, difficulty, student
           {feedback ? isLastQuestion ? 'Finish Quiz' : 'Next question' : 'Check answer'}
         </button>
         {feedback && currentQuestion.explanation && !isLanguageSubject && (
-          <button type="button" className="sunny-quiz-explain" onClick={() => isSpeaking ? cancel() : void speak([currentQuestion.explanation!], { recorded: true })}>
-            {isSpeaking ? 'Stop reading' : 'Read this to me'}
+          <button type="button" className="sunny-quiz-explain" aria-label={isSpeaking ? 'Stop reading' : 'Listen to the explanation'} onClick={() => isSpeaking ? cancel() : void speak([currentQuestion.explanation!], { recorded: true })}>
+            {isSpeaking ? 'Stop' : 'Listen'}
           </button>
         )}
       </div>

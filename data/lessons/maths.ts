@@ -299,7 +299,7 @@ const lessons: SubjectLessons = {
         'To use a formula, swap the letter for its number. If the cost is 4h + 10 and h is 3, the cost is 4 × 3 + 10 = 22.',
         'To solve an equation, undo each step in reverse order. Do the same to both sides.',
       ],
-      example: ['Solve 3n + 4 = 19.', 'Undo the add 4: 19 − 4 = 15, so 3n = 15.', 'Undo the times 3: 15 ÷ 3 = 5, so n = 5.', 'Check: 3 × 5 + 4 = 19.'],
+      example: ['Solve 3n + 4 = 19.', 'To undo “add 4”, take away 4. 19 − 4 = 15, so 3n = 15.', 'To undo “times 3”, divide by 3. 15 ÷ 3 = 5, so n = 5.', 'Check: 3 × 5 + 4 = 19.'],
       practice: ['If a = 6, what is 2a − 5? Hint: 2a means 2 times a.', 'Find the next number: 4, 7, 10, 13. Hint: what is added each time?'],
       check: 'Two whole numbers, x and y, add up to 7. Write three pairs they could be.',
     },

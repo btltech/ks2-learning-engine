@@ -60,12 +60,19 @@ function schoolWords(text) {
 }
 
 /** One question, answer, explanation or line of a lesson, as the voice should say it. */
+/** The voice reads the letter A as the word "a", so "column A" sounds like "column uh". "Eigh" sounds like the letter. */
+const letterA = (text) => text
+  .replace(/\b[A-Z](?: [A-Z]\b(?!-))+(?!['’])/g, (run) => run.replace(/ /g, '-').replace(/\bA\b/g, 'eigh').replace(/(?<=-)I\b/g, 'eye'))
+  .replace(/(?<=[\p{L}\d] )A\b(?!['’]| [A-Z][a-z])/gu, 'eigh')
+  .replace(/\bA(?=, [A-G]\b)|(?<=\b[A-G],? (?:and |or )?)A\b(?=[,.;]|$)|^A$|^a$/g, 'eigh');
+
 export function say(text) {
   const plain = String(text ?? '').trim();
   if (SYMBOLS[plain]) return SYMBOLS[plain];
-  return toSpeakable(schoolWords(plain))
+  return letterA(toSpeakable(schoolWords(plain))
     .replace(/\bC A D\b/g, 'cad')
-    .replace(/\bP E G I\b/g, 'Peggy');
+    .replace(/\bP E G I\b/g, 'Peggy')
+    .replace(/(metres?|kilometres?) times (?=\d)/g, '$1 by '));
 }
 
 const withStop = (text) => (/[.!?:]["”’)]?$/.test(text) ? text : `${text}.`);
