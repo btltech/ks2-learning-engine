@@ -78,6 +78,7 @@ function trim(sound, keep = 0.06) {
 }
 
 const STOP = 4;
+const EARLY = TICK * 3;
 /**
  * On its own, a word or two starts and ends with a stray sound: "iron" comes out as "zion".
  * Inside a sentence it is clean, so say it there and cut it out.
@@ -88,8 +89,9 @@ async function speakShort(text) {
   const [first, final] = [stops[0], stops.at(-2)];
   if (stops.length < 3 || first === final) throw new Error('Could not find the words');
   const startOf = (index) => last.lengths.slice(0, index).reduce((sum, length) => sum + length, 0) * TICK;
-  const from = quietest(sound, startOf(first), startOf(first + 2) + TICK);
-  const to = quietest(sound, startOf(final) - TICK, startOf(final + 2));
+  // The sound runs ahead of the lengths. Without this, the first s of "stop" or "six" is cut off.
+  const from = quietest(sound, startOf(first) - EARLY - TICK * 2, startOf(first + 2) - EARLY);
+  const to = quietest(sound, startOf(final) - TICK * 2, startOf(final + 2) - TICK * 2);
   return fade(sound.slice(from, to));
 }
 
