@@ -19,11 +19,11 @@ body:has(.clear-path-teacher) { background:#F6F7FB; }
 .clear-path-teacher *, .clear-path-teacher *::before, .clear-path-teacher *::after { box-sizing:border-box; }
 .clear-path-teacher :is(div,p,span,label,button,input,select,textarea,pre,code,th,td,a,li,dt,dd,caption) { font-family:'Atkinson Hyperlegible',sans-serif; color:var(--ct-ink) !important; }
 .clear-path-teacher :is(h1,h2,h3,h4,h5,strong) { color:var(--ct-ink) !important; }
-.clear-path-teacher :is(h1,h2,h3,h4,h5) { font-family:'Lexend',sans-serif !important; font-weight:600; line-height:1.35; overflow-wrap:anywhere; }
+.clear-path-teacher :is(h1,h2,h3,h4,h5) { font-family:'Lexend',sans-serif !important; font-weight:600; line-height:1.35; overflow-wrap:break-word; }
 .clear-path-teacher h1 { font-size:clamp(1.75rem,3vw,2.25rem); font-weight:700; }
 .clear-path-teacher h2 { font-size:1.5rem; }
 .clear-path-teacher h3 { font-size:1.25rem; }
-.clear-path-teacher :is(p,span,button,a,pre,code,td,th) { overflow-wrap:anywhere; }
+.clear-path-teacher :is(p,span,button,a,pre,code,td,th) { overflow-wrap:break-word; }
 .clear-path-teacher :is(.text-xs,.text-sm) { font-size:1rem; line-height:1.6; }
 .clear-path-teacher :is([class*='text-gray-4'],[class*='text-gray-5'],[class*='text-gray-6']) { color:var(--ct-muted) !important; }
 .clear-path-teacher [class*='shadow'] { box-shadow:none !important; }
@@ -112,3 +112,4 @@ body:has(.ct-home) header[role='banner'] .sunny-user-dropdown, body:has(.ct-home
 .clear-path-teacher button[aria-pressed='true'] { border:3px solid var(--ct-action); background:var(--ct-tint) !important; color:var(--ct-ink) !important; }
 
 :root:is(.appearance-dark,.appearance-calm,.high-contrast,.sunny-high-contrast) body:has(.clear-path-teacher) { background:var(--display-page); }
+@media(max-width:359px) { .clear-path-teacher .ct-tabs > button { flex:1 1 100%; } }

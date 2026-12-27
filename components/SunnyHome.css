@@ -32,7 +32,7 @@ body:has(.sunny-child-header) { background: #FFF9EC radial-gradient(#F3E3B8 2px,
 .sunny-home-chips .kid-chip:first-child { background: #FFC93C; }
 .sunny-adventure-title { display: flex; gap: 16px; align-items: center; }
 .sunny-adventure-title > :first-child { flex-shrink: 0; }
-.sunny-adventure-title h2 { font-size: 2.25rem; margin: 0; overflow-wrap: anywhere; }
+.sunny-adventure-title h2 { font-size: 2.25rem; margin: 0; overflow-wrap: break-word; }
 .sunny-home p { line-height: 1.6; }
 .sunny-adventure-progress { display: flex; gap: 8px; align-items: center; }
 .sunny-quiz-progress > div { height: 20px; border: 3px solid #172033; border-radius: 999px; overflow: hidden; background: #fff; }
@@ -48,14 +48,14 @@ body:has(.sunny-child-header) { background: #FFF9EC radial-gradient(#F3E3B8 2px,
 .sunny-subject-tile:nth-child(4n+3) { background: #DDF6E8; }
 .sunny-subject-tile:nth-child(4n+4) { background: #FFE9D2; }
 .sunny-subject-tile > svg { color: #172033; }
-.sunny-subject-tile > span:last-child { font: 600 1.125rem/1.25 'Fredoka',sans-serif; overflow-wrap: anywhere; }
+.sunny-subject-tile > span:last-child { font: 600 1.125rem/1.25 'Fredoka',sans-serif; overflow-wrap: break-word; }
 .sunny-subject-tile > div.absolute { background: #FFF1C7; color: #172033; border: 2px solid #172033; }
 .sunny-home-lower { display: grid; grid-template-columns: minmax(0,1.6fr) minmax(0,1fr); gap: 24px; align-items: start; }
 .sunny-home-lower > * { min-width: 0; }
 .sunny-recent-list { display: grid; gap: 14px; }
 .sunny-recent-card { display: flex; align-items: center; gap: 16px; padding: 16px 18px; }
 .sunny-recent-card > :first-child { flex: 0 0 76px; }
-.sunny-recent-card > div { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.sunny-recent-card > div { flex: 1; min-width: 0; overflow-wrap: break-word; }
 .sunny-recent-card button { padding-inline: 12px; }
 .sunny-week ol { display: flex; gap: 6px; justify-content: space-between; margin-block: 16px; padding: 0; list-style: none; }
 .sunny-week li { display: grid; justify-items: center; gap: 8px; min-width: 0; font-weight: 700; }
@@ -92,7 +92,7 @@ body:has(.sunny-child-header) { background: #FFF9EC radial-gradient(#F3E3B8 2px,
 .sunny-home-action > div.absolute { display: none; }
 .sunny-home-action p { font-size: 1.125rem; }
 .sunny-home-action p + p { font-family: 'Atkinson Hyperlegible',sans-serif; }
-.sunny-home-stat { min-width: 0; padding: 12px; background: #FFF1C7; overflow-wrap: anywhere; }
+.sunny-home-stat { min-width: 0; padding: 12px; background: #FFF1C7; overflow-wrap: break-word; }
 .sunny-home-stat p { font-size: 1.125rem; }
 .sunny-existing-widget { padding: 4px; }
 .sunny-existing-widget > div { background: transparent; box-shadow: none; }
@@ -120,7 +120,7 @@ body:has(.sunny-child-header) { background: #FFF9EC radial-gradient(#F3E3B8 2px,
 .sunny-child-header .sunny-avatar-button > div { border: 0; box-shadow: none; width: 40px; height: 40px; }
 .sunny-child-nav { display: flex; gap: 4px; }
 .sunny-child-nav a { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; border: 3px solid transparent; border-radius: 999px; padding: 0 12px; font-weight: 600; text-decoration: none; }
-.sunny-child-nav a { min-width: 0; overflow-wrap: anywhere; }
+.sunny-child-nav a { min-width: 0; overflow-wrap: break-word; }
 :is(.sunny-large-text,.large-text) .sunny-child-nav a { font-size: 1.2rem; }
 .sunny-child-nav a[aria-current='page'] { background: #FFC93C; border-color: #172033; }
 .sunny-child-nav svg { width: 24px; height: 24px; }
@@ -226,3 +226,10 @@ html:has(.sunny-child-header) { scroll-padding-block: 120px; }
 }
 
 .sunny-child-header .sunny-user-dropdown > div:first-child { display: block; }
+/* Three subjects or buttons in a row only fit when whole words do. */
+@media (max-width: 359px) { .sunny-subject-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media (max-width: 600px) {
+  :is(.sunny-large-text,.large-text) .sunny-subject-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  :is(.sunny-large-text,.large-text) .sunny-subject-tile > span:last-child { font-size: 1.25rem; }
+  :is(.sunny-large-text,.large-text) .sunny-home .grid:has(> .sunny-home-action) { grid-template-columns: minmax(0,1fr); }
+}

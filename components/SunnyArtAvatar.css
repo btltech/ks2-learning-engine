@@ -1,7 +1,7 @@
 /* Art and avatar presentation. Drawing pixels, lesson completion and equipment persistence are unchanged. */
 :is(.sunny-art-gallery,.sunny-art-lesson,.sunny-drawing,.sunny-avatar-editor) { --aa-ink:#172033; --aa-paper:#fff; --aa-page:#FFF9EC; --aa-gold:#FFC93C; --aa-tint:#FFE3F1; color:var(--aa-ink); font:1.125rem/1.6 'Atkinson Hyperlegible',sans-serif; }
 :is(.sunny-art-gallery,.sunny-art-lesson,.sunny-avatar-editor) { background:var(--aa-page) radial-gradient(#F3E3B8 2px,transparent 2px) 0 0/28px 28px; }
-:is(.sunny-art-gallery,.sunny-art-lesson,.sunny-drawing,.sunny-avatar-editor) :is(p,span,div,label,button,input,a,h1,h2,h3,h4,strong) { color:inherit; font-family:inherit; overflow-wrap:anywhere; }
+:is(.sunny-art-gallery,.sunny-art-lesson,.sunny-drawing,.sunny-avatar-editor) :is(p,span,div,label,button,input,a,h1,h2,h3,h4,strong) { color:inherit; font-family:inherit; overflow-wrap:break-word; }
 :is(.sunny-art-gallery,.sunny-art-lesson,.sunny-drawing,.sunny-avatar-editor) :is(h1,h2,h3,h4,strong,button) { font-family:'Fredoka',sans-serif; }
 :is(.sunny-art-gallery,.sunny-art-lesson,.sunny-drawing,.sunny-avatar-editor) :is(.text-xs,.text-sm) { font-size:1.125rem; }
 :is(.sunny-art-gallery,.sunny-art-lesson,.sunny-drawing,.sunny-avatar-editor) :is(button,input,a) { min-height:48px; min-width:48px; font-size:1.125rem; }
@@ -96,4 +96,11 @@
   .sunny-avatar-editor .grid-cols-3 { grid-template-columns:repeat(2,minmax(0,1fr)); }
   .sunny-avatar-editor .sunny-avatar-layout { display:flex; flex-direction:column; }
   .sunny-avatar-editor .sunny-avatar-layout > div > div { padding:20px 16px; }
+}
+@media (max-width:359px) { .sunny-avatar-editor .grid-cols-3 { grid-template-columns:minmax(0,1fr); } }
+@media (max-width:480px) {
+  :is(.sunny-large-text,.large-text) .sunny-avatar-editor .grid-cols-3 { grid-template-columns:minmax(0,1fr); }
+  :is(.sunny-large-text,.large-text) .sunny-avatar-editor .grid-cols-4 { grid-template-columns:repeat(auto-fit,minmax(112px,1fr)); }
+  :is(.sunny-large-text,.large-text) .sunny-art-gallery .flex:has(> button[aria-pressed]) { flex-direction:column; }
+  :is(.sunny-large-text,.large-text) .sunny-art-lesson .whitespace-nowrap { white-space:normal; }
 }

@@ -94,7 +94,7 @@
 .sunny-child-picture > div:first-child > div:first-child { order: 2; }
 .sunny-child-picture .sunny-child-avatar { order: 1; width: 110px; height: 110px; border: 3px solid var(--signin-outline); border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--signin-pink); font-size: 3.25rem; }
 .sunny-child-picture:nth-child(even) .sunny-child-avatar { background: var(--signin-leaf); }
-.sunny-child-picture p:first-child { font: 700 1.375rem var(--sunny-display); overflow-wrap: anywhere; }
+.sunny-child-picture p:first-child { font: 700 1.375rem var(--sunny-display); overflow-wrap: break-word; }
 .sunny-child-selector .sunny-child-picture[data-selected='true'] { background: #FFF1C7; border-color: var(--signin-outline); outline: 3px solid var(--signin-outline); outline-offset: 3px; box-shadow: 0 5px 0 var(--signin-outline); }
 .sunny-child-selector .sunny-child-picture > div + div { border-color: var(--signin-outline); }
 .sunny-child-selector .sunny-add-child { border-style: dashed; min-height: 200px; width: 100%; box-shadow: none; border-radius: 28px; display: flex; align-items: center; justify-content: center; background: var(--signin-paper); font: 600 1.375rem var(--sunny-display); }

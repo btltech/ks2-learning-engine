@@ -2,7 +2,7 @@
 :is(.sunny-quiz,.sunny-results,.sunny-question-kind) { color: #172033; font: 1.125rem/1.6 'Atkinson Hyperlegible',sans-serif; }
 :is(.sunny-quiz,.sunny-results,.sunny-question-kind) :is(p,span,div,label,input,button,h1,h2,h3,h4) { color: inherit; font-family: inherit; }
 :is(.sunny-quiz,.sunny-results,.sunny-question-kind) :is(h1,h2,h3,h4,strong,button) { font-family: 'Fredoka',sans-serif; }
-:is(.sunny-quiz,.sunny-results,.sunny-question-kind) :is(h1,h2,h3,h4,p,span) { overflow-wrap: anywhere; }
+:is(.sunny-quiz,.sunny-results,.sunny-question-kind) :is(h1,h2,h3,h4,p,span) { overflow-wrap: break-word; }
 :is(.sunny-quiz,.sunny-results,.sunny-question-kind) :is(button,input) { min-width: 48px; min-height: 48px; scroll-margin-block: 140px; }
 :is(.sunny-quiz,.sunny-results,.sunny-question-kind) :is(button,input):focus-visible { outline: 4px solid #1E55C8 !important; outline-offset: 3px; }
 :is(.sunny-quiz,.sunny-results,.sunny-question-kind) button { background-image: none; border: 3px solid #172033; border-radius: 18px; box-shadow: 0 5px 0 #172033; color: #172033; background-color: #fff; transform: none; font-size: 1.125rem; font-weight: 600; }

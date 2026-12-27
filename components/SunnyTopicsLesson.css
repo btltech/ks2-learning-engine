@@ -222,7 +222,7 @@ body:has(.sunny-mira-lesson) .sunny-lesson-main { margin-right: 420px; }
 main:has(.sunny-lesson) { content-visibility: visible; contain: none; }
 
 .sunny-guided-practice [role="status"] { font-size: 1.375rem; }
-:is(.sunny-topics,.sunny-lesson) :is(h1,h2,h3,h4,strong,p,.sunny-topic-objective) { overflow-wrap: anywhere; }
+:is(.sunny-topics,.sunny-lesson) :is(h1,h2,h3,h4,strong,p,.sunny-topic-objective) { overflow-wrap: break-word; }
 :is(.high-contrast,.sunny-high-contrast) .sunny-topics .sunny-topic-path [data-state] .sunny-path-stone,
 :is(.high-contrast,.sunny-high-contrast) .sunny-learning-paths .sunny-learning-step[data-state] > div:first-child { background: var(--bg-primary,#000); color: var(--text-primary,#fff); border-color: var(--border-color,#fff); }
 :is(.high-contrast,.sunny-high-contrast) :is(.sunny-topics,.sunny-lesson,.sunny-mira-lesson) input::placeholder { color: inherit; opacity: 1; }
@@ -247,7 +247,7 @@ main:has(.sunny-lesson) { content-visibility: visible; contain: none; }
 .sunny-learning-paths [role='dialog'] > div:first-child > div:first-child > div:first-child { min-width: 0; flex: 1 1 220px; }
 .sunny-learning-paths [role='dialog'] > div:first-child button { flex-shrink: 0; }
 .sunny-path-choice > div:last-child { flex-wrap: wrap; }
-.sunny-path-choice span { overflow-wrap: anywhere; }
+.sunny-path-choice span { overflow-wrap: break-word; }
 :is(.high-contrast,.sunny-high-contrast) .sunny-learning-paths [role='dialog'] [class*='bg-'] { background: var(--bg-primary,#000); color: var(--text-primary,#fff); }
 :is(.high-contrast,.sunny-high-contrast) .sunny-path-choice .h-2 { border: 1px solid var(--border-color,#fff); }
 :is(.high-contrast,.sunny-high-contrast) .sunny-path-choice .h-2 > div { background: var(--text-primary,#fff) !important; }
