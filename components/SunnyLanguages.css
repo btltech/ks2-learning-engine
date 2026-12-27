@@ -2,7 +2,7 @@
 :is(.sunny-languages,.sunny-pronunciation,.sunny-yoruba-library,.sunny-tone-guide) { color: #172033; font: 1.125rem/1.6 'Atkinson Hyperlegible',sans-serif; }
 :is(.sunny-languages,.sunny-pronunciation,.sunny-yoruba-library,.sunny-tone-guide) :is(p,span,div,label,input,select,button,h1,h2,h3) { font-family: inherit; color: inherit; }
 :is(.sunny-languages,.sunny-pronunciation,.sunny-yoruba-library,.sunny-tone-guide) :is(h1,h2,h3,strong,button) { font-family: 'Fredoka',sans-serif; }
-:is(.sunny-languages,.sunny-pronunciation,.sunny-yoruba-library) :is(p,span,h1,h2,h3,strong) { overflow-wrap: anywhere; }
+:is(.sunny-languages,.sunny-pronunciation,.sunny-yoruba-library) :is(p,span,h1,h2,h3,strong) { overflow-wrap: break-word; }
 :is(.sunny-languages,.sunny-pronunciation,.sunny-yoruba-library) :is(button,input,select) { min-height: 48px; min-width: 48px; font-size: 1.125rem; scroll-margin-block: 120px; }
 :is(.sunny-languages,.sunny-pronunciation,.sunny-yoruba-library) :is(button,input,select):focus-visible { outline: 4px solid #1E55C8 !important; outline-offset: 3px !important; }
 :is(.sunny-languages,.sunny-pronunciation,.sunny-yoruba-library).sunny-ui button { border: 3px solid #172033; border-radius: 18px; background: #fff; background-image: none; color: inherit; box-shadow: 0 5px 0 #172033; font-weight: 600; transform: none; }
@@ -23,7 +23,7 @@ body:has(.sunny-languages,.sunny-yoruba-library) { background: #FFF9EC radial-gr
 .sunny-passport-stamps > button:nth-child(4n+4) { --stamp-colour: #8E6CFF; }
 .sunny-passport-stamps > button[aria-pressed='true'] { outline: 4px solid #172033; outline-offset: 4px; background: #FFF1C7; }
 .sunny-stamp-flag { order: 0; font-size: 1.5rem; line-height: 1.1; margin: 0; transform: none !important; }
-.sunny-stamp-greeting { order: 1; width: 100%; min-width: 0; white-space: normal; overflow-wrap: anywhere; font: 700 1.375rem/1.2 'Fredoka',sans-serif !important; }
+.sunny-stamp-greeting { order: 1; width: 100%; min-width: 0; white-space: normal; overflow-wrap: break-word; font: 700 1.375rem/1.2 'Fredoka',sans-serif !important; }
 .sunny-stamp-greeting:is([lang='ja'],[lang='ko']) { font-size: 1.125rem !important; max-width: 100%; }
 .sunny-stamp-name { order: 2; margin: 0; font-size: 1.125rem; line-height: 1.3; }
 /* Language topic pages keep their real ordered path, search and progress. */
@@ -175,3 +175,4 @@ body:has(.sunny-languages,.sunny-yoruba-library) { background: #FFF9EC radial-gr
   :is(.large-text,.sunny-large-text) .sunny-passport-stamps > button { width: 100%; height: auto; min-height: 160px; border-radius: 28px !important; }
   :is(.large-text,.sunny-large-text) .sunny-passport-stamps > button::before { border-radius: 20px; }
 }
+@media (max-width: 359px) { :is(.sunny-large-text,.large-text) .sunny-stamp-greeting { font-size: 1.25rem !important; } }

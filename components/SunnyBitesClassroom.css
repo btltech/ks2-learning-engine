@@ -1,7 +1,7 @@
 /* Prompt 9: bite cards and pupil classroom presentation. Teacher styling is not targeted. */
 :is(.sunny-bites,.sunny-bite-card,.sunny-classroom) { --bc-ink:#172033; --bc-paper:#fff; --bc-page:#FFF9EC; --bc-gold:#FFC93C; --bc-sky:#DCEBFF; --bc-leaf:#DDF6E8; color:var(--bc-ink); font:1.125rem/1.6 'Atkinson Hyperlegible',sans-serif; }
 :is(.sunny-bites,.sunny-classroom) { background:var(--bc-page) radial-gradient(#F3E3B8 2px,transparent 2px) 0 0/28px 28px; }
-:is(.sunny-bites,.sunny-bite-card,.sunny-classroom) :is(p,span,div,h1,h2,h3,h4,label,input,button,strong) { color:inherit; font-family:inherit; overflow-wrap:anywhere; }
+:is(.sunny-bites,.sunny-bite-card,.sunny-classroom) :is(p,span,div,h1,h2,h3,h4,label,input,button,strong) { color:inherit; font-family:inherit; overflow-wrap:break-word; }
 :is(.sunny-bites,.sunny-bite-card,.sunny-classroom) :is(h1,h2,h3,h4,strong,button) { font-family:'Fredoka',sans-serif; }
 :is(.sunny-bites,.sunny-bite-card,.sunny-classroom) :is(.text-xs,.text-sm) { font-size:1.125rem; }
 :is(.sunny-bites,.sunny-bite-card,.sunny-classroom) :is(button,input) { min-height:48px; min-width:48px; font-size:1.125rem; }

@@ -1,6 +1,6 @@
 /* The lesson visitors can try before they register. */
 .guest-demo { max-width: 960px; margin-inline: auto; padding: 40px 24px 72px; font: 1.25rem/1.6 'Atkinson Hyperlegible',sans-serif; color: #172033; }
-.guest-demo :is(h1,h2) { font-family: 'Fredoka',sans-serif; color: inherit; line-height: 1.25; overflow-wrap: anywhere; }
+.guest-demo :is(h1,h2) { font-family: 'Fredoka',sans-serif; color: inherit; line-height: 1.25; overflow-wrap: break-word; }
 .guest-demo h1 { margin: 4px 0 12px; font-size: clamp(1.75rem,5vw,2.5rem); font-weight: 700; }
 /* A site-wide rule sets a font on every element, so each container has to pass this one on. */
 .guest-demo :where(section,div,ul,li,p,span,strong) { font-family: inherit; color: inherit; }

@@ -88,7 +88,7 @@ const LeaderboardView: React.FC<LeaderboardViewProps> = ({ onBack }) => {
                     </h3>
                     <div className="flex items-center text-sm text-gray-500">
                       <FireIcon className="h-4 w-4 text-orange-500 mr-1" />
-                      {player.streak} day streak
+                      {player.streak}-day streak
                     </div>
                   </div>
 

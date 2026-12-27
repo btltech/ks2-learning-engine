@@ -1,6 +1,6 @@
 .account-action { min-height: 100vh; justify-content: flex-start; }
 .account-action > p { max-width: 34rem; margin: 0; }
-.account-action p { overflow-wrap: anywhere; }
+.account-action p { overflow-wrap: break-word; }
 .account-action-form { width: 100%; max-width: 24rem; display: grid; gap: 16px; text-align: left; }
 .account-action-form p { margin: 0; }
 .account-action-form label { display: grid; gap: 6px; font-weight: 700; }

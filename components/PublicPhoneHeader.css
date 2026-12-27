@@ -47,7 +47,7 @@
     display: flex; min-height: 48px; min-width: 48px; padding: 8px 4px;
     align-items: center; justify-content: center; text-align: center;
     font: 700 1.125rem/1.4 var(--sunny-body); color: var(--public-header-ink);
-    white-space: normal; overflow-wrap: anywhere;
+    white-space: normal; overflow-wrap: break-word;
   }
   .sunny-public-entry-header .landing-header-actions {
     display: grid; grid-column: 1 / -1; width: 100%;

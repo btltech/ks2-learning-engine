@@ -32,3 +32,14 @@ const classroomSession={id:'local-session',sessionCode:'ABC123',teacherId:'teach
 export const classroomService={joinSession:async()=>classroomSession,submitAnswer:async()=>{},getLeaderboard:()=>[],leaveSession:async()=>{},subscribeToSession:(_id,callback)=>{if(query.get('state')==='active')setTimeout(()=>callback({...classroomSession,status:'active',questionStartTime:Date.now()}),100);return()=>{}}};
 
 export const recordQuizAttempts = async()=>{};
+
+export const recordQuestionAttempt = ()=>{};
+export const filterPoorlyPerformingQuestions = <T,>(questions:T[])=>questions;
+export const filterSimilarQuestions = <T,>(questions:T[])=>questions;
+export const isSimilarToAny = ()=>false;
+export const getQuestionBankStats = async()=>({totalQuestions:0});
+export const getPoorlyPerformingQuestionsFromFirebase = async()=>[];
+export const generateSATsQuiz = generateQuiz;
+export const generateArtworkQuiz = generateQuiz;
+export const generateProgressReport = async()=>'Good steady progress this week.';
+export const generateLearningInsights = async()=>[];

@@ -21,12 +21,12 @@ body:has(.cp-page) { background: #F6F7FB; }
 .clear-path-parent *, .clear-path-parent *::before, .clear-path-parent *::after { box-sizing: border-box; }
 .clear-path-parent :is(div,p,span,label,button,input,select,textarea,pre,th,td,a) { font-family: 'Atkinson Hyperlegible',sans-serif; color: var(--cp-ink) !important; }
 .clear-path-parent :is(h1,h2,h3,h4,h5,strong) { color: var(--cp-ink) !important; }
-.clear-path-parent :is(h1,h2,h3,h4,h5) { font-family: 'Lexend',sans-serif !important; line-height: 1.35; font-weight: 600; overflow-wrap: anywhere; }
+.clear-path-parent :is(h1,h2,h3,h4,h5) { font-family: 'Lexend',sans-serif !important; line-height: 1.35; font-weight: 600; overflow-wrap: break-word; }
 .clear-path-parent h1 { font-size: clamp(1.75rem,3vw,2.25rem); font-weight: 700; }
 .clear-path-parent h2 { font-size: 1.5rem; }
 .clear-path-parent h3 { font-size: 1.375rem; }
 .clear-path-parent h4 { font-size: 1.125rem; }
-.clear-path-parent :is(p,span,pre,code,td,th,button,a) { overflow-wrap: anywhere; }
+.clear-path-parent :is(p,span,pre,code,td,th,button,a) { overflow-wrap: break-word; }
 .clear-path-parent :is(.text-xs,.text-sm) { font-size: 1rem; line-height: 1.6; }
 .clear-path-parent :is([class*='text-gray-5'],[class*='text-gray-6'],.cp-muted) { color: var(--cp-muted) !important; }
 .clear-path-parent [class*='shadow'] { box-shadow: none !important; }
@@ -163,3 +163,8 @@ body:has(.cp-home) header[role='banner'] .sunny-user-dropdown :is(p,span,button)
 .clear-path-parent .sunny-child-selector .sunny-child-picture[data-selected='true'] { border: 3px solid var(--cp-action); outline: none; box-shadow: none; background: var(--cp-tint) !important; }
 .clear-path-parent .sunny-child-selector > div:not(.sunny-child-list):not(.sunny-child-create):not(:first-child) { border: 2px solid var(--cp-line); }
 .clear-path-parent .cp-dialog.max-w-lg { max-width: 36rem; }
+@media(max-width:359px) {
+  :is(.sunny-large-text,.large-text) .clear-path-parent .grid-cols-2 { grid-template-columns: minmax(0,1fr); }
+  :is(.sunny-large-text,.large-text) .clear-path-parent .grid-cols-2 > * { grid-column: auto; }
+  .clear-path-parent.cp-activity { padding: 20px; }
+}

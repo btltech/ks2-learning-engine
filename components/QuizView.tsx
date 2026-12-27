@@ -568,7 +568,7 @@ const QuizView: React.FC<QuizViewProps> = ({ subject, topic, difficulty, student
             )}
           </div>
           <p className="text-sm text-gray-500 text-center">
-            💡 Type your answer and press Enter or click Check answer
+            💡 Type your answer and press Enter or choose Check answer
           </p>
         </div>
       )}
@@ -583,7 +583,7 @@ const QuizView: React.FC<QuizViewProps> = ({ subject, topic, difficulty, student
             height={400}
           />
           <p className="text-sm text-gray-500 text-center">
-            🎨 Draw your answer above and click Submit Drawing!
+            🎨 Draw your answer above, then choose Submit Drawing!
           </p>
         </div>
       )}

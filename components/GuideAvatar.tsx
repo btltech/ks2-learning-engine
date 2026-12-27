@@ -229,7 +229,7 @@ const GuideAvatar: React.FC<GuideAvatarProps> = ({ message, studentAge, studentN
               studentName
             );
           } else {
-            response = "Extra practice is a great idea! What subject and topic do you want to practice more?";
+            response = "Extra practice is a great idea! What subject and topic do you want to practise more?";
           }
           break;
           case 'hint':
@@ -306,7 +306,7 @@ const GuideAvatar: React.FC<GuideAvatarProps> = ({ message, studentAge, studentN
       } else if (quizScore >= 70) {
         encouragement = `👍 Nice work, ${studentName || 'learner'}! You scored ${quizScore}%! You're on the right track! A little more practice and you'll master this!`;
       } else if (quizScore >= 50) {
-        encouragement = `💪 Good effort, ${studentName || 'learner'}! You scored ${quizScore}%. Learning takes time, and you're making progress! Let's practice more together! 📚`;
+        encouragement = `💪 Good effort, ${studentName || 'learner'}! You scored ${quizScore}%. Learning takes time, and you're making progress! Let's practise more together! 📚`;
       } else {
         encouragement = `🤝 Don't worry, ${studentName || 'learner'}! You scored ${quizScore}%. Everyone starts somewhere! Let me help you understand this better. Want me to explain the tricky parts?`;
       }
@@ -520,7 +520,7 @@ const GuideAvatar: React.FC<GuideAvatarProps> = ({ message, studentAge, studentN
                 : 'bg-purple-500 text-white hover:bg-purple-600 motion-safe:hover:scale-110 focus-visible:ring-purple-500'
             }`}
             aria-label={isListening ? 'Stop listening' : 'Speak to MiRa'}
-            title={isListening ? 'Listening... Click to stop' : '🎤 Talk to MiRa'}
+            title={isListening ? 'Listening… Press to stop' : '🎤 Talk to MiRa'}
           >
             <MicrophoneIcon className="h-4 w-4" />
           </button>

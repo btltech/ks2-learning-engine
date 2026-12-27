@@ -243,7 +243,7 @@ const Header: React.FC<HeaderProps> = ({
                       <p className="text-xs text-gray-500 capitalize">{user.role}</p>
                     </div>
 
-                    {isChild && <div className="sunny-menu-stats"><p>⭐ {user.totalPoints} points</p><p title={`Badges: ${user.badges?.map(b => b.name).join(', ') || 'None yet'}`}>🏅 {user.badges?.length || 0} badges</p><p>🔥 {user.streak || 0} day streak</p></div>}
+                    {isChild && <div className="sunny-menu-stats"><p>⭐ {user.totalPoints} points</p><p title={`Badges: ${user.badges?.map(b => b.name).join(', ') || 'None yet'}`}>🏅 {user.badges?.length || 0} badges</p><p>🔥 {user.streak || 0}-day streak</p></div>}
                     {hasRole(user, 'student') && (
                       <>
                         {LEADERBOARD_ENABLED && (

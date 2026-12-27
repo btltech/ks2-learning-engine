@@ -124,7 +124,7 @@ export const ParentHomeView: React.FC<ParentHomeViewProps> = ({
                 <p className="text-gray-500">Age {currentChild.age}{getSchoolYear(currentChild) ? `, Year ${getSchoolYear(currentChild)}` : ''} • {currentChild.totalPoints || 0} points</p>
                 <div className="flex items-center gap-2 mt-1">
                   <span className="text-orange-500">🔥</span>
-                  <span className="text-sm font-medium">{currentChild.streak || 0} day streak</span>
+                  <span className="text-sm font-medium">{currentChild.streak || 0}-day streak</span>
                 </div>
               </div>
             </div>
@@ -246,7 +246,7 @@ export const ParentHomeView: React.FC<ParentHomeViewProps> = ({
                       {quiz.subject} - {quiz.topic}
                     </p>
                     <p className="text-xs text-gray-500">
-                      Score: {quiz.score}% • {new Date(quiz.completedAt).toLocaleDateString()}
+                      Score: {quiz.score}% • {new Date(quiz.completedAt).toLocaleDateString('en-GB')}
                     </p>
                   </div>
                 </div>
@@ -334,7 +334,7 @@ export const ParentHomeView: React.FC<ParentHomeViewProps> = ({
                       <div key={quiz.id} className="bg-gray-50 border border-gray-100 rounded-lg p-3 flex justify-between gap-3">
                         <div>
                           <p className="font-semibold text-gray-800">{quiz.subject} · {quiz.topic}</p>
-                          <p className="text-xs text-gray-500">{new Date(quiz.completedAt).toLocaleDateString()}</p>
+                          <p className="text-xs text-gray-500">{new Date(quiz.completedAt).toLocaleDateString('en-GB')}</p>
                         </div>
                         <span className="font-bold text-purple-700">{quiz.score}%</span>
                       </div>

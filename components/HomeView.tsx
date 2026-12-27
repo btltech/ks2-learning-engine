@@ -233,7 +233,7 @@ const HomeView: React.FC<HomeViewProps> = ({
                                 <h3 className="font-bold text-gray-900">{assignment.title}</h3>
                                 <p className="text-sm text-gray-600">{assignment.subject} · {assignment.topics.join(', ')} · {assignment.difficulty}</p>
                               </div>
-                              <span className="text-xs text-gray-500">Due {new Date(assignment.dueDate).toLocaleDateString()}</span>
+                              <span className="text-xs text-gray-500">Due {new Date(assignment.dueDate).toLocaleDateString('en-GB')}</span>
                             </div>
                             {submitted ? (
                               <div className="mt-3 rounded-lg bg-green-50 p-2 text-sm font-semibold text-green-700">

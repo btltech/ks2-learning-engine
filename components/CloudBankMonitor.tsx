@@ -115,13 +115,13 @@ export const CloudBankMonitor: React.FC = () => {
             <div className="flex items-center justify-between text-sm">
               <span className="text-gray-600">Oldest question:</span>
               <span className="text-gray-800 font-medium">
-                {stats.oldestQuestion.toLocaleDateString()} {stats.oldestQuestion.toLocaleTimeString()}
+                {stats.oldestQuestion.toLocaleDateString('en-GB')} {stats.oldestQuestion.toLocaleTimeString('en-GB')}
               </span>
             </div>
             <div className="flex items-center justify-between text-sm">
               <span className="text-gray-600">Newest question:</span>
               <span className="text-gray-800 font-medium">
-                {stats.newestQuestion.toLocaleDateString()} {stats.newestQuestion.toLocaleTimeString()}
+                {stats.newestQuestion.toLocaleDateString('en-GB')} {stats.newestQuestion.toLocaleTimeString('en-GB')}
               </span>
             </div>
             <div className="flex items-center justify-between text-sm">

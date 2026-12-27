@@ -1,6 +1,7 @@
 import { QuestionType, type BankQuestion } from '../types';
 import { answerContradictsCalculation } from '../utils/arithmeticCheck';
 import { QUESTION_CORRECTIONS, type QuestionOverride } from './questionCorrections';
+import { EXPLANATION_OVERRIDES } from './questionExplanations';
 
 const UNNAMED_PLACE = 'The question is about a town that is never named, so its answer cannot be known.';
 const MISSING_MATERIAL = 'The question refers to a story, recording or chart that is not shown.';
@@ -11,6 +12,7 @@ const MISSING_MATERIAL = 'The question refers to a story, recording or chart tha
  * and reversible.
  */
 const QUESTION_OVERRIDES: Record<string, QuestionOverride> = {
+  ...EXPLANATION_OVERRIDES,
   ...QUESTION_CORRECTIONS,
   'geo-plac-mirgtd6f-1': {
     patch: {

@@ -450,7 +450,7 @@ const CertificateCard: React.FC<{ certificate: Certificate }> = ({ certificate }
           Score: {Math.round(certificate.score)}%
         </div>
         <div className="text-xs text-gray-400 mt-1">
-          {new Date(certificate.earnedAt).toLocaleDateString()}
+          {new Date(certificate.earnedAt).toLocaleDateString('en-GB')}
         </div>
       </div>
     </div>

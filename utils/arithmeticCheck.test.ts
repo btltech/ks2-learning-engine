@@ -31,4 +31,12 @@ describe('answerContradictsCalculation', () => {
   ])('leaves %s with the answer %s alone', (question, answer) => {
     expect(answerContradictsCalculation(question, answer)).toBe(false);
   });
+
+  it('reads calculations written in words', () => {
+    expect(answerContradictsCalculation('Calculate 4,826 divided by 14', '344')).toBe(true);
+    expect(answerContradictsCalculation('Calculate 4,816 divided by 14', '344')).toBe(false);
+    expect(answerContradictsCalculation('Calculate 7,483 divided by 6', '1,247 r 1')).toBe(false);
+    expect(answerContradictsCalculation('What is 35 + 15 multiplied by 4?', '95')).toBe(false);
+    expect(answerContradictsCalculation('What is 9 times 7?', '64')).toBe(true);
+  });
 });

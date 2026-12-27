@@ -248,7 +248,7 @@ const AvatarCustomization: React.FC<AvatarCustomizationProps> = ({
               {/* Character Colors (only show for character tab) */}
               {activeCategory === 'character' && (
                 <div className="mb-6">
-                  <h2 className="text-white font-medium mb-3">Colors</h2>
+                  <h2 className="text-white font-medium mb-3">Colours</h2>
                   <div className="grid grid-cols-4 sm:grid-cols-6 gap-2">
                     {getColorsForCategory().map(item => {
                       const isUnlocked = unlockedItems.includes(item.id);

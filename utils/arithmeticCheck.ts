@@ -101,7 +101,9 @@ export const answerContradictsCalculation = (question: string, correctAnswer: st
     return Boolean(left && right && isEqual(left, right) !== (answer === 'true'));
   }
 
-  const body = question.trim().replace(LEAD_IN, '').replace(/\s*(?:=\s*)?(?:_+|\?)?\s*[?.]?\s*$/, '');
+  const body = question.trim().replace(LEAD_IN, '').replace(/\s*(?:=\s*)?(?:_+|\?)?\s*[?.]?\s*$/, '')
+    .replace(/(\d) (?:divided by|shared by) (?=\d)/gi, '$1 ÷ ').replace(/(\d) (?:multiplied by|times) (?=\d)/gi, '$1 × ')
+    .replace(/(\d) (?:plus|add) (?=\d)/gi, '$1 + ').replace(/(\d) (?:minus|subtract|take away) (?=\d)/gi, '$1 - ');
   const percentage = body.match(/^(\d+(?:\.\d+)?)% of £?([\d,.]+)$/);
   const calculation = percentage ? `${percentage[1]} ÷ 100 × ${percentage[2]}` : body;
   if (!hasOperation(calculation)) return false;

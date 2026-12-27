@@ -8,6 +8,7 @@ import {
 } from './contentValidator';
 import { contentMonitor } from './contentMonitor';
 import { offlineManager } from './offlineManager';
+import { buildBlindCheckPrompt, findSATsFault, keepAgreedQuestions } from './satsChecks';
 import { getCanonicalQuestionsForCurriculumUnit } from './cloudQuestionRepository';
 import { getUsedQuestions, markQuestionsAsUsed, resetUsedQuestions } from './questionTracker';
 import { 
@@ -242,6 +243,8 @@ export const generateLesson = async (subject: string, topic: string, difficulty:
   }
 };
 
+const QUIZ_CANDIDATES = 20;
+
 export const generateQuiz = async (
   subject: string, 
   topic: string, 
@@ -294,16 +297,6 @@ export const generateQuiz = async (
     console.log(`Adaptive difficulty: ${difficulty} → ${adaptedDifficulty}`);
   }
   
-  // Reviewed, device-local quiz cache. Shared client-writable content is never trusted.
-  const cacheKey = createCacheKey('quiz', subject, topic, adaptedDifficulty, studentAge.toString());
-  
-  // Check Local Cache first
-  const cachedData = getFromCache<{ questions: QuizQuestion[], timestamp: number, source: string }>(cacheKey);
-  if (cachedData && cachedData.questions && cachedData.questions.length >= 10) {
-    console.log(`Using cached ${cachedData.source || 'AI'}-generated quiz: ${subject} - ${topic}`);
-    return cachedData.questions;
-  }
-
   const usedQuestionIds = getUsedQuestions(subject, topic, studentAge, adaptedDifficulty);
   let finalQuestions: QuizQuestion[] = [];
   const existingQuestionTexts: string[] = [];
@@ -311,18 +304,23 @@ export const generateQuiz = async (
   // STEP 1: Reviewed static questions. Difficulty and age may relax, but topic never does.
   const curriculumUnit = getCurriculumUnit(subject, topic, studentAge);
   if (curriculumUnit) {
-    let bankQuestions = await getCanonicalQuestionsForCurriculumUnit(
+    // Ask for spares, so questions that look alike can be left out without
+    // needing the AI to fill the gaps. Best matches and unseen questions come first.
+    const candidates = await getCanonicalQuestionsForCurriculumUnit(
       subject,
       curriculumUnit.bankTopic,
       studentAge,
       adaptedDifficulty,
-      10,
+      QUIZ_CANDIDATES,
       usedQuestionIds,
       priorityQuestions,
       curriculumUnit.title,
     );
-    bankQuestions = filterPoorlyPerformingQuestions(bankQuestions);
-    bankQuestions = filterSimilarQuestions(bankQuestions, existingQuestionTexts);
+    let bankQuestions = filterSimilarQuestions(filterPoorlyPerformingQuestions(candidates), existingQuestionTexts).slice(0, 10);
+    if (bankQuestions.length < 10) {
+      const chosen = new Set(bankQuestions.map((question) => question.id));
+      bankQuestions = [...bankQuestions, ...candidates.filter((question) => !chosen.has(question.id))].slice(0, 10);
+    }
     finalQuestions = bankQuestions;
     existingQuestionTexts.push(...bankQuestions.map((question) => question.question));
   }
@@ -348,16 +346,11 @@ export const generateQuiz = async (
     // Shuffle them
     finalQuestions = finalQuestions.sort(() => Math.random() - 0.5).slice(0, 10);
 
-    const questionIds = finalQuestions.map(q => q.id);
-    markQuestionsAsUsed(subject, topic, studentAge, adaptedDifficulty, questionIds);
-    
-    const cacheKey = createCacheKey('quiz', subject, topic, adaptedDifficulty, studentAge.toString());
-    const cacheData = {
-      questions: finalQuestions,
-      timestamp: Date.now(),
-      source: 'reviewed-bank'
-    };
-    setInCache(cacheKey, cacheData);
+    // A repeat means every question has been seen, so start the cycle again.
+    if (finalQuestions.some((question) => question.id && usedQuestionIds.includes(question.id))) {
+      resetUsedQuestions(subject, topic, studentAge, adaptedDifficulty);
+    }
+    markQuestionsAsUsed(subject, topic, studentAge, adaptedDifficulty, finalQuestions.map((question) => question.id).filter(Boolean) as string[]);
     
     return finalQuestions;
   }
@@ -370,8 +363,16 @@ export const generateQuiz = async (
     // Or just proceed to AI. Let's proceed to AI to generate fresh content.
   }
 
+  // A saved quiz only stands in for a new AI one. Lessons with enough reviewed
+  // questions never use it, or a child would get the same ten all week.
+  const cacheKey = createCacheKey('quiz', subject, topic, adaptedDifficulty, studentAge.toString());
+  const cachedData = getFromCache<{ questions: QuizQuestion[], timestamp: number, source: string }>(cacheKey);
+  if (cachedData?.questions && cachedData.questions.length >= 10) {
+    console.log(`Using saved quiz: ${subject} - ${topic}`);
+    return cachedData.questions;
+  }
+
   // STEP 2: Fill a sparse reviewed topic with objective-constrained AI questions.
-  // Note: Cache was already checked at the start of the function
   console.log(`Generating new questions with AI for: ${subject} - ${topic} (${adaptedDifficulty})`);
   
   // Check if offline
@@ -855,6 +856,9 @@ Generate 10 varied, engaging questions:`,
 // DEDICATED SATs QUESTION GENERATOR - ALWAYS USES AI
 // Designed to strictly follow DfE KS2 SATs specifications
 // ============================================================
+const SATS_SPARE_QUESTIONS = 5;
+const MIN_SATS_QUESTIONS = 5;
+
 export type SATsPaperType = 'arithmetic' | 'reasoning' | 'reading' | 'spag';
 
 export const generateSATsQuiz = async (
@@ -868,6 +872,9 @@ export const generateSATsQuiz = async (
     console.warn('Offline: Cannot generate SATs paper');
     throw new Error('You need to be online to generate SATs practice papers');
   }
+
+  // Faulty questions are dropped, so ask for a few more than the paper needs.
+  const askFor = questionCount + SATS_SPARE_QUESTIONS;
 
   // SATs-specific prompts aligned with DfE specifications
   const satsPrompts: Record<SATsPaperType, string> = {
@@ -953,7 +960,7 @@ CONTENT DOMAINS TO COVER (DfE):
 - 2g: Identify/explain how meaning is enhanced through word choice
 - 2h: Make comparisons within the text
 
-Write ONE original passage of 150 to 250 words about a child's adventure and put it in the "passage" field. Every question must be answerable from that passage alone.`,
+Write ONE original passage of 150 to 250 words about a child's adventure and put it in the "passage" field. Every question must be answerable from that passage alone. When a question quotes the passage, copy the words exactly as they appear in it.`,
 
     spag: `You are creating questions for the KS2 SATs English GPS (Grammar, Punctuation & Spelling) Paper.
 
@@ -984,13 +991,18 @@ SPECIFIC GRAMMAR TO COVER (DfE statutory Year 6):
 - Cohesive devices
 - Colons and semi-colons
 - Hyphens for clarity
-- Bullet points`
+- Bullet points
+
+ACCURACY:
+- A colon before a list must follow a complete clause: "I need three things: a pen, a ruler and a rubber." is correct, and "I need: a pen, a ruler and a rubber." is not
+- For synonyms, antonyms and formal wording, the three wrong options must be clearly wrong. Never offer two words of similar meaning, such as "tired" and "fatigued"
+- Nothing can be underlined or shown in bold. Put the word in the question instead: What is the word class of "fierce" in this sentence?`
   };
 
   const prompt = `${satsPrompts[paperType]}
 
 CRITICAL RULES:
-- Generate exactly ${questionCount} questions
+- Generate exactly ${askFor} questions
 - ALL questions MUST be multiple-choice with exactly 4 options
 - All content must be appropriate for 10-11 year old children
 - Use British English spelling throughout
@@ -999,10 +1011,10 @@ CRITICAL RULES:
 - The correctAnswer MUST exactly match one of the options
 - Every answer must be definitively correct, and no other option may also be correct
 - Never refer to a picture, chart, table or text that is not included
-- Include a brief explanation for each answer
+- Include a brief explanation for each answer. Work it out first, then write only the finished method for the child
 - Set questionType to "multiple-choice" for ALL questions
 
-Generate ${questionCount} SATs-style multiple-choice questions:`;
+Generate ${askFor} SATs-style multiple-choice questions:`;
 
   try {
     const response = await ai.models.generateContent({
@@ -1088,17 +1100,53 @@ Generate ${questionCount} SATs-style multiple-choice questions:`;
           correctAnswer: q.correctAnswer
         });
       }
-      return validation.isValid && q.options.length === 4;
+      if (!validation.isValid || q.options.length !== 4) return false;
+      const fault = findSATsFault(q);
+      if (fault) console.warn(`❌ SATs Q${idx + 1} ${fault}`);
+      return !fault;
     });
     
     console.log(`✅ ${validQuestions.length}/${normalizedQuestions.length} SATs questions passed validation`);
     
-    if (validQuestions.length < 5) {
-      console.error('❌ Not enough valid questions. Raw data:', quizQuestions);
-      throw new Error(`Not enough valid SATs questions generated (${validQuestions.length}/5 minimum)`);
+    if (validQuestions.length < MIN_SATS_QUESTIONS) {
+      throw new Error(`Not enough valid SATs questions generated (${validQuestions.length}/${MIN_SATS_QUESTIONS} minimum)`);
     }
-    
-    return validQuestions;
+
+    // Answer every question again without seeing the marked answer. If the check
+    // cannot be made, the paper is not used.
+    const check = await withRetry(async () => JSON.parse((await ai.models.generateContent({
+      model,
+      contents: buildBlindCheckPrompt(validQuestions),
+      config: {
+        responseMimeType: 'application/json',
+        responseSchema: {
+          type: Type.OBJECT,
+          properties: {
+            answers: {
+              type: Type.ARRAY,
+              items: {
+                type: Type.OBJECT,
+                properties: {
+                  number: { type: Type.NUMBER },
+                  working: { type: Type.STRING, description: 'One short line of working' },
+                  ...Object.fromEntries(['A', 'B', 'C', 'D'].map((letter) => [letter, { type: Type.STRING, enum: ['right', 'wrong', 'arguable'] }])),
+                },
+                required: ['number', 'working', 'A', 'B', 'C', 'D'],
+              },
+            },
+          },
+          required: ['answers'],
+        },
+      },
+    })).text), 2);
+    const agreedQuestions = keepAgreedQuestions(validQuestions, check);
+    console.log(`✅ ${agreedQuestions.length}/${validQuestions.length} SATs questions agreed on a second look`);
+
+    if (agreedQuestions.length < MIN_SATS_QUESTIONS) {
+      throw new Error(`Not enough checked SATs questions (${agreedQuestions.length}/${MIN_SATS_QUESTIONS} minimum)`);
+    }
+
+    return agreedQuestions.slice(0, questionCount);
   } catch (error) {
     console.error("Error generating SATs quiz:", error);
     throw error; // Propagate error - don't fall back to static for SATs
