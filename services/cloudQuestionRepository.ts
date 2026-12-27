@@ -1,12 +1,13 @@
 import { collection, getDocs, query, where, type DocumentData } from 'firebase/firestore';
 import { getQuestionsForCurriculumUnit } from '../data/questionBank';
-import { getCloudSubjectAliases, getCloudTopicAliases } from '../data/questionTopicAliases';
+import { keepToUnit } from '../data/unitFocus';
+import { getCloudTopicAliases, isCloudQuestionForSubject } from '../data/questionTopicAliases';
 import { applyQuestionQualityControls } from '../data/questionQualityOverrides';
 import { BankQuestion, CognitiveLevel, Difficulty, QuestionType } from '../types';
 import { db } from './firebase';
 
 const QUERY_CHUNK_SIZE = 30;
-const CLOUD_TOPIC_CACHE_PREFIX = 'ks2_cloud_topic_questions_v2:';
+const CLOUD_TOPIC_CACHE_PREFIX = 'ks2_cloud_topic_questions_v3:';
 const CLOUD_TOPIC_CACHE_TTL_MS = 24 * 60 * 60 * 1000;
 const cloudTopicCache = new Map<string, Promise<BankQuestion[]>>();
 
@@ -74,7 +75,9 @@ export const normalizeCloudQuestion = (
 
   const questionType = normalizeQuestionType(data.questionType);
   const rawOptions = Array.isArray(data.options) ? data.options.map(normalizeText).filter(Boolean) : [];
-  const options = [...new Map(rawOptions.map((option) => [comparisonText(option), option])).values()];
+  // Keep the first spelling: capital letters can be the point of the question.
+  const options = rawOptions.filter((option, index) =>
+    rawOptions.findIndex((other) => comparisonText(other) === comparisonText(option)) === index);
   let correctAnswer = normalizeText(data.correctAnswer);
 
   if (questionType === QuestionType.TrueFalse) {
@@ -182,7 +185,6 @@ const fetchCloudQuestionsForTopic = async (subject: string, bankTopic: string): 
   if (persisted?.fresh) return persisted.questions;
 
   const aliases = getCloudTopicAliases(subject, bankTopic);
-  const allowedSubjects = new Set(getCloudSubjectAliases(subject));
   try {
     const snapshots = await Promise.all(
       chunk(aliases, QUERY_CHUNK_SIZE).map((topicChunk) =>
@@ -194,7 +196,7 @@ const fetchCloudQuestionsForTopic = async (subject: string, bankTopic: string): 
     for (const snapshot of snapshots) {
       snapshot.forEach((document) => {
         const data = document.data();
-        if (!allowedSubjects.has(normalizeText(data.subject))) return;
+        if (!isCloudQuestionForSubject(subject, normalizeText(data.subject), normalizeText(data.topic))) return;
         const normalized = normalizeCloudQuestion(document.id, data, subject, bankTopic);
         if (normalized) questions.push(normalized);
       });
@@ -282,6 +284,7 @@ export const selectCanonicalQuestions = (
 /**
  * Canonical question source: priority reviewed content, then the user's live
  * Firestore bank, then the bundled offline bank. No source records are mutated.
+ * With a lesson title, questions belonging to other lessons are left out.
  */
 export const getCanonicalQuestionsForCurriculumUnit = async (
   subject: string,
@@ -291,11 +294,13 @@ export const getCanonicalQuestionsForCurriculumUnit = async (
   count: number,
   excludeIds: string[] = [],
   priorityQuestions: BankQuestion[] = [],
+  unitTitle?: string,
 ): Promise<BankQuestion[]> => {
-  const [cloudQuestions, offlineQuestions] = await Promise.all([
+  const [cloudTopicQuestions, offlineQuestions] = await Promise.all([
     loadCloudQuestionsForCurriculumUnit(subject, bankTopic),
-    getQuestionsForCurriculumUnit(subject, bankTopic, age, difficulty, Math.max(count * 3, 30), excludeIds),
+    getQuestionsForCurriculumUnit(subject, bankTopic, age, difficulty, Math.max(count * 3, 30), excludeIds, unitTitle),
   ]);
+  const cloudQuestions = keepToUnit(cloudTopicQuestions, subject, unitTitle);
   const priority = selectCanonicalQuestions(priorityQuestions, age, difficulty, count, excludeIds);
   if (priority.length >= count) return priority;
 
@@ -306,8 +311,24 @@ export const getCanonicalQuestionsForCurriculumUnit = async (
     count - priority.length,
     [...excludeIds, ...priority.map((question) => question.id)],
   );
-  const priorityText = new Set(priority.map((question) => comparisonText(question.question)));
-  return [...priority, ...selected.filter((question) => !priorityText.has(comparisonText(question.question)))].slice(0, count);
+  const chosen = [...priority, ...selected];
+  if (chosen.length < count && excludeIds.length > 0) {
+    // Every question for this lesson has been used, so revisit some of them
+    // rather than borrow from a different lesson.
+    const alreadyUsed = [
+      ...priorityQuestions,
+      ...cloudQuestions,
+      ...await getQuestionsForCurriculumUnit(subject, bankTopic, age, difficulty, Number.MAX_SAFE_INTEGER, [], unitTitle),
+    ].filter((question) => excludeIds.includes(question.id));
+    chosen.push(...selectCanonicalQuestions(alreadyUsed, age, difficulty, count));
+  }
+  const seen = new Set<string>();
+  return chosen.filter((question) => {
+    const text = comparisonText(question.question);
+    if (seen.has(text)) return false;
+    seen.add(text);
+    return true;
+  }).slice(0, count);
 };
 
 export const clearCloudQuestionCacheForTests = (): void => cloudTopicCache.clear();

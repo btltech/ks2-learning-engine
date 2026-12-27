@@ -45,7 +45,7 @@ const loadTopicQuestions = async (
     ...getReviewedQuestions(subject, unit.title, age),
     ...getReviewedLanguageQuestions(subject, unit.title, age),
   ];
-  const bank = await getQuestionsForCurriculumUnit(subject, unit.bankTopic, age, difficulty, Number.MAX_SAFE_INTEGER);
+  const bank = await getQuestionsForCurriculumUnit(subject, unit.bankTopic, age, difficulty, Number.MAX_SAFE_INTEGER, [], unit.title);
   return withoutRepeats(filterPoorlyPerformingQuestions(onlyChoiceQuestions([...shuffled(reviewed), ...bank])));
 };
 

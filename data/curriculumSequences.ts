@@ -268,13 +268,13 @@ const foundationSequences: Record<string, YearSequence> = {
     ],
     [YearGroup.Year5]: [
       ['Identity and belonging', 'Value individuality and challenge unfair treatment safely.', 'Relationships'],
-      ['Health and wellbeing', 'Connect sleep, movement, food and routines with wellbeing.', 'Emotions'],
-      ['Media and influence', 'Evaluate how media can influence choices and self-image.', 'Online Safety'],
+      ['Health and wellbeing', 'Connect sleep, movement, food and routines with wellbeing.', 'Wellbeing'],
+      ['Media and influence', 'Evaluate how media can influence choices and self-image.', 'Media Literacy'],
     ],
     [YearGroup.Year6]: [
       ['Changing relationships', 'Manage changing friendships and seek support when needed.', 'Relationships'],
-      ['Community and democracy', 'Explain shared rules, participation, rights and responsibilities.', 'Friendship'],
-      ['Preparing for transition', 'Use practical strategies to manage change and uncertainty.', 'Emotions'],
+      ['Community and democracy', 'Explain shared rules, participation, rights and responsibilities.', 'Citizenship'],
+      ['Preparing for transition', 'Use practical strategies to manage change and uncertainty.', 'Change and Resilience'],
     ],
   },
   'D&T': {

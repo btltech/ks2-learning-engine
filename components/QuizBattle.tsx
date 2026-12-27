@@ -9,6 +9,7 @@ import { multiplayerBattleService, QuizBattle, BattlePlayer } from '../services/
 import { useUser } from '../context/UserContext';
 import { generateQuiz } from '../services/geminiService';
 import { Difficulty, QuizQuestion } from '../types';
+import { getLearningAge } from '../utils/schoolYear';
 
 // Battle-specific question type where correctAnswer is an index
 interface BattleQuestion {
@@ -57,7 +58,7 @@ export const QuizBattleMode: React.FC<QuizBattleProps> = ({ onClose, onComplete 
         'Maths',
         'Mixed',
         Difficulty.Medium,
-        user?.age || 9
+        getLearningAge(user)
       );
 
       if (!rawQuestions || rawQuestions.length === 0) {

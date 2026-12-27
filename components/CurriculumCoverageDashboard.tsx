@@ -5,6 +5,7 @@ import { nationalCurriculumObjectives } from '../data/nationalCurriculum';
 import { getYearGroupForAge } from '../data/curriculumSequences';
 import { YearGroup, NCObjective, UserProfile } from '../types';
 import { COVERAGE_NOTE, STRAND_STATUS_LABELS, getStrandStatus, type StrandStatus } from '../utils/curriculumProgress';
+import { getLearningAge } from '../utils/schoolYear';
 
 interface CurriculumCoverageDashboardProps {
   /** Leave out to browse the curriculum without anyone's progress. */
@@ -13,7 +14,7 @@ interface CurriculumCoverageDashboardProps {
 
 export const CurriculumCoverageDashboard: React.FC<CurriculumCoverageDashboardProps> = ({ student }) => {
   const [selectedSubject, setSelectedSubject] = useState<string>('Maths');
-  const [selectedYear, setSelectedYear] = useState<YearGroup>(student ? getYearGroupForAge(student.age) : YearGroup.Year5);
+  const [selectedYear, setSelectedYear] = useState<YearGroup>(student ? getYearGroupForAge(getLearningAge(student)) : YearGroup.Year5);
   const [expandedStrands, setExpandedStrands] = useState<Record<string, boolean>>({});
 
   // Filter objectives

@@ -6,6 +6,7 @@ const HOME_DESCRIPTION = 'DemiWura helps UK children aged 7–11 with KS2 subjec
 
 /** Pages anyone can open without signing in. */
 export const PUBLIC_PAGES: Record<string, { title: string; description: string }> = {
+  '/try': { title: 'Try a lesson', description: 'Try a short Maths, English or Science lesson and quiz for ages 7 to 11. No account needed, and answers are not saved.' },
   '/how-it-works': { title: 'How it works', description: 'How DemiWura lessons, quizzes, rewards and the MiRa helper work for children aged 7 to 11.' },
   '/getting-started': { title: 'Getting started', description: 'Create a free family account, add a child profile with a private PIN and start learning.' },
   '/parent-guide': { title: 'Parent guide', description: 'How parents and carers set up child profiles, follow progress and help at home with DemiWura.' },

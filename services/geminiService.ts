@@ -319,6 +319,7 @@ export const generateQuiz = async (
       10,
       usedQuestionIds,
       priorityQuestions,
+      curriculumUnit.title,
     );
     bankQuestions = filterPoorlyPerformingQuestions(bankQuestions);
     bankQuestions = filterSimilarQuestions(bankQuestions, existingQuestionTexts);
@@ -952,7 +953,7 @@ CONTENT DOMAINS TO COVER (DfE):
 - 2g: Identify/explain how meaning is enhanced through word choice
 - 2h: Make comparisons within the text
 
-For this practice, create questions based on a SHORT passage about a child's adventure. Include the passage in question context.`,
+Write ONE original passage of 150 to 250 words about a child's adventure and put it in the "passage" field. Every question must be answerable from that passage alone.`,
 
     spag: `You are creating questions for the KS2 SATs English GPS (Grammar, Punctuation & Spelling) Paper.
 
@@ -996,7 +997,8 @@ CRITICAL RULES:
 - Questions must be exam-ready quality
 - Include 4 clear, specific answer options for EVERY question
 - The correctAnswer MUST exactly match one of the options
-- Every answer must be definitively correct
+- Every answer must be definitively correct, and no other option may also be correct
+- Never refer to a picture, chart, table or text that is not included
 - Include a brief explanation for each answer
 - Set questionType to "multiple-choice" for ALL questions
 
@@ -1011,6 +1013,7 @@ Generate ${questionCount} SATs-style multiple-choice questions:`;
         responseSchema: {
           type: Type.OBJECT,
           properties: {
+            ...(paperType === 'reading' ? { passage: { type: Type.STRING, description: 'The text the child reads before answering' } } : {}),
             quiz: {
               type: Type.ARRAY,
               items: {
@@ -1032,17 +1035,21 @@ Generate ${questionCount} SATs-style multiple-choice questions:`;
                     description: "Mark value for this question (1-3)"
                   }
                 },
-                required: ['question', 'correctAnswer', 'questionType'],
+                required: ['question', 'options', 'correctAnswer', 'questionType'],
               },
             },
           },
-          required: ['quiz'],
+          required: paperType === 'reading' ? ['passage', 'quiz'] : ['quiz'],
         },
       },
     });
     
     const jsonResponse = JSON.parse(response.text);
     const quizQuestions = jsonResponse.quiz || [];
+    const passage = typeof jsonResponse.passage === 'string' ? jsonResponse.passage.trim() : '';
+    if (paperType === 'reading' && passage.split(/\s+/).length < 60) {
+      throw new Error('The reading text is missing');
+    }
     
     console.log(`✅ Generated ${quizQuestions.length} SATs questions via AI`);
     
@@ -1051,49 +1058,20 @@ Generate ${questionCount} SATs-style multiple-choice questions:`;
       // Force multiple-choice for all SATs questions in quiz format
       const questionType = QType.MultipleChoice;
       
-      // Start with provided options or empty array
-      const rawOptions = Array.isArray(q.options) ? q.options : [];
-      
-      // Ensure correct answer is present
-      if (!q.correctAnswer) {
-         q.correctAnswer = rawOptions.length > 0 ? rawOptions[0] : "Answer";
-      }
+      // Questions without a real answer and four real options fail validation below.
+      const rawOptions: string[] = Array.isArray(q.options) ? q.options.map(String) : [];
+      const correctAnswer = typeof q.correctAnswer === 'string' ? q.correctAnswer : '';
+      const uniqueOptions = Array.from(new Set(rawOptions));
 
-      // Add correct answer to options if missing
-      if (!rawOptions.includes(q.correctAnswer)) {
-        rawOptions.push(q.correctAnswer);
-      }
-      
-      // Deduplicate options
-      let uniqueOptions = Array.from(new Set(rawOptions));
-      
-      // Ensure we have at least 4 options
-      while (uniqueOptions.length < 4) {
-        const newOption = `Option ${String.fromCharCode(65 + uniqueOptions.length)}`;
-        if (!uniqueOptions.includes(newOption)) {
-            uniqueOptions.push(newOption);
-        } else {
-             uniqueOptions.push(`Option ${uniqueOptions.length + 1}`);
-        }
-      }
-      
-      // Limit to 4 options
-      if (uniqueOptions.length > 4) {
-        // Ensure correct answer is kept
-        const otherOptions = uniqueOptions.filter((o: any) => o !== q.correctAnswer);
-        // Take first 3 others
-        const selectedOthers = otherOptions.slice(0, 3);
-        uniqueOptions = [...selectedOthers, q.correctAnswer];
-      }
-      
       // Shuffle options to randomize correct answer position
       const finalOptions = uniqueOptions.sort(() => Math.random() - 0.5);
       
       return {
         id: `sats-ai-${paperType}-${index}-${Date.now()}`,
-        question: q.question || "Question text missing",
+        question: q.question,
         options: finalOptions,
-        correctAnswer: q.correctAnswer,
+        correctAnswer,
+        ...(paperType === 'reading' ? { passage } : {}),
         explanation: q.explanation || 'No explanation provided',
         questionType,
         cognitiveLevel: CLevel.Apply,
@@ -1110,7 +1088,7 @@ Generate ${questionCount} SATs-style multiple-choice questions:`;
           correctAnswer: q.correctAnswer
         });
       }
-      return validation.isValid;
+      return validation.isValid && q.options.length === 4;
     });
     
     console.log(`✅ ${validQuestions.length}/${normalizedQuestions.length} SATs questions passed validation`);

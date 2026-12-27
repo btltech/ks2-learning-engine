@@ -32,6 +32,12 @@ describe('public landing navigation', () => {
     expect(screen.getByLabelText('Current route').textContent).toBe('/teacher-guide');
   });
 
+  it('lets a visitor try a lesson before registering', () => {
+    renderLanding();
+    fireEvent.click(screen.getByRole('button', { name: 'Try a lesson first' }));
+    expect(screen.getByLabelText('Current route').textContent).toBe('/try');
+  });
+
   it('has valid in-page navigation and a non-interactive maths illustration', () => {
     renderLanding();
     for (const link of within(screen.getByRole('navigation', { name: 'Main' })).getAllByRole('link')) {

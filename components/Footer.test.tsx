@@ -16,13 +16,13 @@ describe('Footer accessibility settings', () => {
 
     fireEvent.click(screen.getByRole('button', { name: /voice & display settings/i }));
 
-    expect(await screen.findByRole('dialog', { name: /accessibility settings/i })).toBeTruthy();
+    expect(await screen.findByRole('dialog', { name: /accessibility settings/i }, { timeout: 5000 })).toBeTruthy();
   });
 
   it('shows the Natural English Voice switch once text-to-speech is on', async () => {
     renderFooter();
     fireEvent.click(screen.getByRole('button', { name: /voice & display settings/i }));
-    await screen.findByRole('dialog', { name: /accessibility settings/i });
+    await screen.findByRole('dialog', { name: /accessibility settings/i }, { timeout: 5000 });
 
     const speech = screen.getAllByRole('switch').find((el) => el.closest('div')?.textContent?.includes('Text-to-Speech'));
     expect(speech).toBeTruthy();

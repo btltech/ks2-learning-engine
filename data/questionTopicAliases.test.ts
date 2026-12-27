@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { getCloudSubjectAliases, getCloudTopicAliases } from './questionTopicAliases';
+import { getCloudSubjectAliases, getCloudTopicAliases, isCloudQuestionForSubject } from './questionTopicAliases';
 
 describe('cloud question topic mappings', () => {
   it('maps every existing Yoruba and Romanian topic family into published lessons', () => {
@@ -23,5 +23,11 @@ describe('cloud question topic mappings', () => {
     expect(getCloudSubjectAliases('Yoruba')).toEqual(['Yoruba']);
     expect(getCloudTopicAliases('English', 'Reading Comprehension')).toContain('Vocabulary');
   });
-});
 
+  it('keeps French, Spanish, German and Italian grammar out of English quizzes', () => {
+    expect(isCloudQuestionForSubject('English', 'Languages', 'Grammar')).toBe(false);
+    expect(isCloudQuestionForSubject('English', 'Languages', 'Vocabulary')).toBe(true);
+    expect(isCloudQuestionForSubject('English', 'English', 'Grammar')).toBe(true);
+    expect(isCloudQuestionForSubject('Maths', 'Languages', 'Vocabulary')).toBe(false);
+  });
+});

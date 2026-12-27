@@ -16,6 +16,8 @@ import { parseParentWorkspaceTab } from '../utils/dashboardRoutes';
 import { useModalAccessibility } from '../hooks/useModalAccessibility';
 import { OwlLogo } from './sunny/OwlLogo';
 import { Chip } from './sunny/Chip';
+import { getLearningAge, getSchoolYear, year3StartFor } from '../utils/schoolYear';
+import type { YearGroup } from '../types';
 
 interface ParentMonitoringDashboardProps {
   onLogout: () => void | Promise<void>;
@@ -102,7 +104,8 @@ const ParentMonitoringDashboard: React.FC<ParentMonitoringDashboardProps> = ({ o
     return (linkedChildren || []).map(child => ({
       id: child.id,
       name: child.name || 'Child',
-      age: child.age || 9
+      age: child.age || 9,
+      schoolYear: getSchoolYear(child),
     }));
   }, [linkedChildren]);
 
@@ -122,8 +125,18 @@ const ParentMonitoringDashboard: React.FC<ParentMonitoringDashboardProps> = ({ o
     await firebaseAuthService.setChildPin(childId, pin);
   };
 
-  const handleCreateChild = async (details: { name: string; age: number; pin: string }) => {
+  const handleSetSchoolYear = async (childId: string, year: YearGroup) => {
+    await firebaseAuthService.updateUserProfile(childId, { year3Start: year3StartFor(year) });
+    await refreshLinkedChildren();
+  };
+
+  const handleCreateChild = async ({ schoolYear, ...details }: { name: string; age: number; pin: string; schoolYear: YearGroup | null }) => {
     const child = await firebaseAuthService.createChild(details);
+    if (schoolYear) {
+      // The profile already exists, so a failure here must not look like a failed sign-up.
+      await firebaseAuthService.updateUserProfile(child.id, { year3Start: year3StartFor(schoolYear) })
+        .catch((error) => console.warn('School year not saved; it can be set from the child list:', error));
+    }
     await refreshLinkedChildren();
     selectChild(child.id);
     return child;
@@ -145,13 +158,13 @@ const ParentMonitoringDashboard: React.FC<ParentMonitoringDashboardProps> = ({ o
     setReportError('');
     try {
       if (kind === 'progress') {
-        const report = await generateProgressReport(selectedChild, selectedChild.age, selectedChild.name);
+        const report = await generateProgressReport(selectedChild, getLearningAge(selectedChild), selectedChild.name);
         setProgressReport(report);
       } else {
         const report = await generateLearningInsights(
           selectedChild,
           selectedChild.quizHistory || [],
-          selectedChild.age,
+          getLearningAge(selectedChild),
           selectedChild.name,
         );
         setLearningReport(report);
@@ -262,6 +275,7 @@ const ParentMonitoringDashboard: React.FC<ParentMonitoringDashboardProps> = ({ o
           onCreateChild={handleCreateChild}
           onSetChildPin={handleSetChildPin}
           onRenameChild={handleRenameChild}
+          onSetSchoolYear={handleSetSchoolYear}
           onDeleteChild={handleDeleteChild}
         />
 

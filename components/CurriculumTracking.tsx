@@ -4,6 +4,7 @@ import { getYearGroupForAge } from '../data/curriculumSequences';
 import { NCObjective, UserProfile } from '../types';
 import { COVERAGE_NOTE, STRAND_STATUS_LABELS, getStrandStatus } from '../utils/curriculumProgress';
 import { ChevronDownIcon, ChevronUpIcon } from '@heroicons/react/24/solid';
+import { getLearningAge } from '../utils/schoolYear';
 
 interface CurriculumTrackingProps {
   user: UserProfile;
@@ -13,7 +14,7 @@ const CurriculumTracking: React.FC<CurriculumTrackingProps> = ({ user }) => {
   const [expandedSubject, setExpandedSubject] = useState<string | null>(null);
   const [expandedStrand, setExpandedStrand] = useState<string | null>(null);
 
-  const userYearGroup = getYearGroupForAge(user.age);
+  const userYearGroup = getYearGroupForAge(getLearningAge(user));
 
   const objectivesBySubject = useMemo(() => {
     const grouped: Record<string, Record<string, NCObjective[]>> = {};

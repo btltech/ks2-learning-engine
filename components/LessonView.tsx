@@ -1,7 +1,7 @@
 import { languageTag } from './sunny/languagePresentation';
 import { Owl } from './sunny/Owl';
 import './SunnyTopicsLesson.css';
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { Suspense, lazy, useState, useEffect, useCallback } from 'react';
 import { type BankQuestion, type Difficulty } from '../types';
 import { generateLesson } from '../services/geminiService';
 import { offlineManager } from '../services/offlineManager';
@@ -19,6 +19,18 @@ import { getReviewedQuestions } from '../data/reviewedQuestions';
 import { getReviewedLanguageQuestions, getReviewedLanguageVocabulary } from '../data/reviewedLanguageContent';
 import { getYorubaAudioEntries, type YorubaAudioEntry } from '../services/yorubaAudio';
 import { getYorubaLessonEntries } from '../services/yorubaLessonContent';
+
+// Loaded with the lesson, so the list of activities is not part of the first download.
+const LessonActivity = lazy(async () => {
+  const [{ PracticalActivity }, { getPracticalTask }] = await Promise.all([
+    import('./PracticalActivity'), import('../data/practicalTasks'),
+  ]);
+  const Activity: React.FC<{ subject: string; topic: string; safetyNote?: string; onListen?: (text: string) => void }> = (props) => {
+    const task = getPracticalTask(props.subject, props.topic);
+    return task ? <PracticalActivity key={`${props.subject}|${props.topic}`} task={task} {...props} /> : null;
+  };
+  return { default: Activity };
+});
 
 // A simple markdown to HTML converter
 const Markdown: React.FC<{ content: string }> = ({ content }) => {
@@ -205,6 +217,7 @@ const LessonView: React.FC<LessonViewProps> = ({ subject, topic, difficulty, stu
       2,
       [],
       reviewed,
+      curriculumUnit.title,
     );
     void questionsPromise
       .then((questions) => {
@@ -380,6 +393,17 @@ const LessonView: React.FC<LessonViewProps> = ({ subject, topic, difficulty, stu
             })}
           </div>
         </section>
+      )}
+
+      {!loading && !error && curriculumUnit && (
+        <Suspense fallback={null}>
+          <LessonActivity
+            subject={subject}
+            topic={curriculumUnit.title}
+            safetyNote={curriculumUnit.practicalNote}
+            onListen={isLanguageSubject ? undefined : (text) => { playClick(); void speak(text); }}
+          />
+        </Suspense>
       )}
 
       {/* Vocabulary Practice Section - Only for language subjects with phonetics support */}

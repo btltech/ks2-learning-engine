@@ -10,6 +10,7 @@ import React, { useState, useEffect } from 'react';
 import { dailyChallengeService, DailyChallenge, Achievement } from '../services/dailyChallengeService';
 import { useUser } from '../context/UserContext';
 import { useModalAccessibility } from '../hooks/useModalAccessibility';
+import { getLearningAge } from '../utils/schoolYear';
 
 interface DailyChallengeCardProps {
   onStartChallenge: (challenge: DailyChallenge) => void;
@@ -27,11 +28,11 @@ export const DailyChallengeCard: React.FC<DailyChallengeCardProps> = ({ onStartC
     let todayChallenge = dailyChallengeService.getTodaysChallenge();
     if (!todayChallenge) {
       // Generate new challenge if none exists
-      const age = currentChild?.age || 9; // Default KS2 age
+      const age = getLearningAge(currentChild);
       todayChallenge = dailyChallengeService.generateTodaysChallenge(age);
     }
     setChallenge(todayChallenge);
-  }, [currentChild?.id, currentChild?.age]);
+  }, [currentChild?.id, currentChild?.age, currentChild?.year3Start]);
 
   const handleStartChallenge = () => {
     if (challenge) {

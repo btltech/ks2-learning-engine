@@ -1,6 +1,7 @@
 // Content validation utilities for AI-generated content
 
 import { QuestionType, CognitiveLevel } from '../types';
+import { answerContradictsCalculation } from '../utils/arithmeticCheck';
 
 interface ValidationResult {
   isValid: boolean;
@@ -168,6 +169,10 @@ export const validateQuizQuestion = (question: any): ValidationResult => {
         issues.push('Correct answer must be one of the options');
       }
       break;
+  }
+
+  if (answerContradictsCalculation(question.question, question.correctAnswer)) {
+    issues.push('Correct answer does not match the calculation');
   }
 
   // Check for duplicate options (for types that use options)

@@ -66,10 +66,10 @@ const LandingPage: React.FC = () => {
           <div className="landing-intro">
             <Chip><span aria-hidden="true">☆</span> For children aged 7 to 11 · Key Stage 2</Chip>
             <h1 id="hero-heading">Learning every child can <span className="landing-sticker landing-sticker-read">read</span>, <span className="landing-sticker landing-sticker-hear">hear</span> and <span className="landing-sticker landing-sticker-enjoy">enjoy</span></h1>
-            <p>Short lessons, friendly quizzes and a guide called MiRa, built around the national curriculum. Voice, read-aloud and visual settings help children learn in the way that suits them. Completely free.</p>
+            <p>Short lessons, friendly quizzes and a guide called MiRa, built around the national curriculum. Voice, read-aloud and visual settings help children learn in the way that suits them. Completely free, and you can try a lesson without an account.</p>
             <div className="landing-actions">
               <KidButton size="lg" onClick={startLearning}><ArrowRightIcon aria-hidden="true" /> Start learning</KidButton>
-              <KidButton size="lg" variant="white" href="#how-it-works-heading">See how it works</KidButton>
+              <KidButton size="lg" variant="white" onClick={() => navigate('/try')}>Try a lesson first</KidButton>
             </div>
           </div>
           <figure className="landing-example" aria-labelledby="example-question">

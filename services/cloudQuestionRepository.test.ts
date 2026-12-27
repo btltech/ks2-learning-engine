@@ -15,6 +15,7 @@ vi.mock('../data/questionBank', () => ({ getQuestionsForCurriculumUnit: vi.fn().
 
 import {
   clearCloudQuestionCacheForTests,
+  getCanonicalQuestionsForCurriculumUnit,
   loadCloudQuestionsForCurriculumUnit,
   normalizeCloudQuestion,
   selectCanonicalQuestions,
@@ -54,6 +55,14 @@ describe('cloudQuestionRepository', () => {
         correctAnswer: 'To be fair to everyone',
       });
     }
+  });
+
+  it('keeps the first spelling when options differ only by capital letters', () => {
+    const question = normalizeCloudQuestion('capitals', {
+      subject: 'English', topic: 'Punctuation', age: 7, difficulty: 'Easy', question: 'Which is a day of the week?',
+      options: ['Monday', 'monday', 'Lunch', 'Winter'], correctAnswer: 'Monday',
+    }, 'English', 'Punctuation');
+    expect(question?.options).toEqual(['Monday', 'Lunch', 'Winter']);
   });
 
   it('accepts fill-in questions with no options and unscored drawing tasks', () => {
@@ -113,6 +122,22 @@ describe('cloudQuestionRepository', () => {
     ], 7, Difficulty.Medium, 10);
 
     expect(selected.map((question) => question.id)).toEqual(['one', 'two']);
+  });
+
+  it('keeps to the lesson, and repeats its questions rather than borrowing from another lesson', async () => {
+    const make = (id: string, question: string): BankQuestion => ({
+      id, subject: 'History', topic: 'British History', ageGroup: [8], difficulty: Difficulty.Medium,
+      question, options: ['Yes', 'No'], correctAnswer: 'Yes', questionType: QuestionType.MultipleChoice,
+    });
+    const roman = [1, 2, 3].map((n) => make(`roman-${n}`, `Did the Romans build road number ${n}?`));
+    const viking = make('viking-1', 'Did Vikings sail longships?');
+    const docs = [...roman, viking].map((q) => ({ id: q.id, data: () => q }));
+    mockGetDocs.mockResolvedValue({ docs, forEach: (visit: (doc: typeof docs[number]) => void) => docs.forEach(visit) });
+    const ask = (used: string[]) => getCanonicalQuestionsForCurriculumUnit('History', 'British History', 8, Difficulty.Medium, 3, used, [], 'Roman Britain');
+    expect((await ask([])).map(({ id }) => id).sort()).toEqual(['roman-1', 'roman-2', 'roman-3']);
+    const later = await ask(['roman-1', 'roman-2']);
+    expect(later[0].id).toBe('roman-3');
+    expect(later.map(({ id }) => id).sort()).toEqual(['roman-1', 'roman-2', 'roman-3']);
   });
 
   it('queries exact legacy topic aliases and filters out other subjects', async () => {

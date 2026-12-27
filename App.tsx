@@ -8,6 +8,7 @@ import { SkipToMainContent } from './components/SkipToMainContent';
 import EmailVerificationBanner from './components/EmailVerificationBanner';
 import { useUser } from './context/UserContext';
 import { useUISettings, useFeatureVisibility } from './context/UISettingsContext';
+import { getLearningAge } from './utils/schoolYear';
 import { hasRole } from './utils/roles';
 import { LEADERBOARD_ENABLED } from './utils/features';
 import { ACCOUNT_ACTION_PATH, PUBLIC_PAGES, isKnownPath, normalisePath, usePageMeta } from './utils/pageMeta';
@@ -40,6 +41,7 @@ initAccessibility();
 // Lazy loaded components - move more to lazy loading for smaller initial bundle
 const LoginView = lazy(() => import('./components/LoginView'));
 const LandingPage = lazy(() => import('./components/LandingPage'));
+const GuestDemo = lazy(() => import('./components/GuestDemo'));
 const HomeView = lazy(() => import('./components/HomeView'));
 const GuidedHomeView = lazy(() => import('./components/GuidedHomeView'));
 const LanguageSelector = lazy(() => import('./components/LanguageSelector'));
@@ -163,8 +165,8 @@ const AppContent: React.FC = () => {
     }
   }, [user?.id]);
   
-  // Use age from user profile, default to 9 if not set
-  const studentAge = user?.age || 9;
+  // Follows the school year a parent chose, or the child's age if there is none
+  const studentAge = getLearningAge(user);
   
   // Quiz State (still local as it's transient)
   const [quizResults, setQuizResults] = useState<QuizResult[]>([]);
@@ -483,6 +485,8 @@ const AppContent: React.FC = () => {
         return <ParentGuide />;
       case '/teacher-guide':
         return <TeacherGuide />;
+      case '/try':
+        return <GuestDemo />;
       case '/how-it-works':
         return <HowItWorks />;
       case '/help':
