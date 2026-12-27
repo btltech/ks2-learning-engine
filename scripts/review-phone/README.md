@@ -12,6 +12,7 @@ Use Chrome device emulation at 390×900, 768×900 and 1280×900. This alternate 
 `screen` accepts `landing`, `login`, `children`, `home`, `guided`, `topics`, `lesson`, `quiz`, `results`, `languages`, `pronounce`, `library`, `progress`, `games`, `gallery`, `artLesson`, `canvas`, `avatar`, `bites`, `classroom` or `settings`.
 
 - Add `accessible=1` for combined larger text, high contrast and reduced animations.
+- On lesson, add `subject=Science`, `topic=Sound` and `age=8` to choose any lesson.
 - On quiz, add `kind=matching`, `kind=drag-and-drop`, `kind=ordering` or `kind=fill-in-blank`.
 - On classroom, add `state=active`, choose Join Session, enter `ABC123`, and Join. The in-memory subscription starts a question. Without this parameter it remains waiting.
 - On login, select Child to inspect the pupil form. Do not enter real credentials or submit authentication forms.

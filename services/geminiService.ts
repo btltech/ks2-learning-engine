@@ -200,7 +200,7 @@ export const getTopicsForSubject = async (subject: string, studentAge: number): 
 export const generateLesson = async (subject: string, topic: string, difficulty: Difficulty, studentAge: number): Promise<string> => {
   const lessonContext = { subject, topic, difficulty, studentAge };
   const cacheKey = createCacheKey('lesson', LESSON_PROMPT_VERSION, subject, topic, difficulty, studentAge.toString());
-  const reviewedLesson = getReviewedLesson(subject, topic, studentAge)
+  const reviewedLesson = await getReviewedLesson(subject, topic, studentAge)
     || getReviewedLanguageLesson(subject, topic, studentAge);
   if (reviewedLesson) {
     return subject === 'Yoruba' ? enrichYorubaLesson(reviewedLesson, topic) : reviewedLesson;

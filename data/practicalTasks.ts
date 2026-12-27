@@ -204,6 +204,10 @@ const TASKS: Record<string, Record<string, PracticalTask>> = {
 };
 const LANGUAGE_SUBJECTS = ['French', 'Spanish', 'German', 'Welsh', 'Yoruba', 'Romanian', 'Mandarin', 'Japanese', 'Korean'];
 
+/** What the "Read it to me" button says, in order. */
+export const practicalWords = (task: PracticalTask, safetyNote?: string): string[] =>
+  [task.task, task.need && `You need ${task.need}.`, ...task.steps, safetyNote].filter((text): text is string => Boolean(text));
+
 export const PRACTICAL_SUBJECTS = [...Object.keys(TASKS), ...LANGUAGE_SUBJECTS];
 
 export const getPracticalTask = (subject: string, title: string): PracticalTask | undefined =>

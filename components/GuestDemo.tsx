@@ -56,9 +56,9 @@ const GuestDemo: React.FC = () => {
     if (index + 1 < lesson.questions.length) setIndex(index + 1);
     else setStage('done');
   };
-  const listen = (text: string) => { if (isSpeaking) cancel(); else void speak(text); };
-  const listenButton = (text: string) => (
-    <KidButton size="sm" variant="white" onClick={() => listen(text)}>{isSpeaking ? 'Stop reading' : 'Read it to me'}</KidButton>
+  const listen = (texts: string[]) => { if (isSpeaking) cancel(); else void speak(texts, { recorded: true }); };
+  const listenButton = (texts: string[]) => (
+    <KidButton size="sm" variant="white" onClick={() => listen(texts)}>{isSpeaking ? 'Stop reading' : 'Read it to me'}</KidButton>
   );
 
   return (
@@ -93,7 +93,7 @@ const GuestDemo: React.FC = () => {
           <div className="demo-example"><h2>An example</h2><p>{lesson.example}</p></div>
           <div className="demo-actions">
             <KidButton size="lg" onClick={() => go('quiz')}>Try the questions</KidButton>
-            {listenButton([lesson.title, ...lesson.teach, lesson.example].join('. '))}
+            {listenButton([lesson.title, ...lesson.teach, lesson.example])}
             <KidButton size="sm" variant="white" onClick={() => go('choose')}>Choose another lesson</KidButton>
           </div>
         </section>
@@ -103,7 +103,7 @@ const GuestDemo: React.FC = () => {
         <section className="demo-card" aria-labelledby="demo-title">
           <p className="demo-label">Question {index + 1} of {lesson.questions.length}</p>
           <h1 id="demo-title" ref={headingRef} tabIndex={-1}>{question.question}</h1>
-          {listenButton(`${question.question} ${options.join('. ')}`)}
+          {listenButton(chosen ? [question.explanation] : [question.question, ...options])}
           <ul className="demo-options">
             {options.map((option, position) => {
               const state = !chosen ? undefined : option === question.correct ? 'correct' : option === chosen ? 'retry' : 'other';

@@ -206,3 +206,15 @@ describe('ContentValidator', () => {
     });
   });
 });
+
+describe('word filter', () => {
+  const flagged = (words: string) => validateContentForChildren(`${words} — here is a sentence that is long enough to be checked properly.`).issues.length > 0;
+
+  it.each(['murder', 'murdered', 'a murderer', 'stabbed', 'stabbing', 'tortured', 'torturing', 'strangling', 'sex', 'sexy', 'sexually', 'nudity', 'pornography', 'Nazis', 'meth', 'methamphetamine', 'overdosed', 'dismembered', 'SUICIDE', 'slaughterhouse', 'sh*t', 'bigotry'])('still blocks "%s"', (words) => {
+    expect(flagged(words)).toBe(true);
+  });
+
+  it.each(['a written method', 'something new', 'Essex and Wessex', 'a stable structure', 'established', 'the heroine of the story', 'Prometheus', 'category'])('allows "%s"', (words) => {
+    expect(flagged(words)).toBe(false);
+  });
+});

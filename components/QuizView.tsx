@@ -45,6 +45,13 @@ const QuizView: React.FC<QuizViewProps> = ({ subject, topic, difficulty, student
   const detectedLanguage = isLanguageSubject ? subject : 'English';
   const { speak, cancel, isSpeaking } = useTTSEnhanced(detectedLanguage);
 
+  /** The question, then each answer the child can choose from. */
+  const readQuestion = useCallback((question: QuizQuestion) => {
+    const answersToChoose = !isLanguageSubject && question.questionType !== QuestionType.TrueFalse
+      && (!question.questionType || question.questionType === QuestionType.MultipleChoice || question.questionType === QuestionType.Ordering);
+    void speak([question.question, ...(answersToChoose ? question.options : [])], { recorded: true });
+  }, [isLanguageSubject, speak]);
+
   const [questions, setQuestions] = useState<QuizQuestion[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -89,7 +96,7 @@ const QuizView: React.FC<QuizViewProps> = ({ subject, topic, difficulty, student
     if (!currentQuestion) return;
 
     if (command === 'repeat') {
-      speak(currentQuestion.question);
+      readQuestion(currentQuestion);
       return;
     }
     if (command === 'next' || command === 'submit') {
@@ -104,7 +111,7 @@ const QuizView: React.FC<QuizViewProps> = ({ subject, topic, difficulty, student
       setSelectedOption(currentQuestion.options[optionIndex]);
       playClick();
     } else if (command === 'hint') hintHandlerRef.current();
-  }, [questions, currentQuestionIndex, playClick, speak]);
+  }, [questions, currentQuestionIndex, playClick, readQuestion]);
 
   const {
     isListening,
@@ -396,7 +403,7 @@ const QuizView: React.FC<QuizViewProps> = ({ subject, topic, difficulty, student
         </div>
         <div className="sunny-quiz-tools flex gap-2 ml-2 sm:ml-4">
           <button
-            onClick={() => isSpeaking ? cancel() : speak(currentQuestion.question)}
+            onClick={() => isSpeaking ? cancel() : readQuestion(currentQuestion)}
             className="p-2 text-blue-500 hover:bg-blue-50 rounded-full transition-colors"
             aria-label={isSpeaking ? "Stop reading" : "Read question"}
           >
@@ -650,6 +657,11 @@ const QuizView: React.FC<QuizViewProps> = ({ subject, topic, difficulty, student
         >
           {feedback ? isLastQuestion ? 'Finish Quiz' : 'Next question' : 'Check answer'}
         </button>
+        {feedback && currentQuestion.explanation && !isLanguageSubject && (
+          <button type="button" className="sunny-quiz-explain" aria-label={isSpeaking ? 'Stop reading' : 'Listen to the explanation'} onClick={() => isSpeaking ? cancel() : void speak([currentQuestion.explanation!], { recorded: true })}>
+            {isSpeaking ? 'Stop' : 'Listen'}
+          </button>
+        )}
       </div>
     </section>
   );

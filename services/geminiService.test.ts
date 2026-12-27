@@ -37,6 +37,12 @@ vi.mock('./questionPerformance', () => ({
   getAdaptedDifficulty: vi.fn((difficulty) => difficulty),
 }));
 
+vi.mock('../data/reviewedLessons', async (original) => {
+  const actual = await original<typeof import('../data/reviewedLessons')>();
+  return { ...actual, getReviewedLesson: vi.fn(actual.getReviewedLesson) };
+});
+
+import { getReviewedLesson } from '../data/reviewedLessons';
 import { generateLesson, generateQuiz, generateSATsQuiz, getTopicsForSubject } from './geminiService';
 
 describe('geminiService curriculum boundaries', () => {
@@ -73,7 +79,15 @@ describe('geminiService curriculum boundaries', () => {
     expect(mockGenerateContent).not.toHaveBeenCalled();
   });
 
-  it('generates a curriculum-grounded lesson with the complete six-section contract', async () => {
+  it('uses the checked wording for a lesson and does not ask the AI', async () => {
+    const lesson = await generateLesson('Maths', 'Place value to 1,000', Difficulty.Medium, 7);
+    expect(lesson).toContain('Which is bigger, 638 or 683?');
+    expect(await generateLesson('Maths', 'Place value to 1,000', Difficulty.Easy, 7)).toBe(lesson);
+    expect(mockGenerateContent).not.toHaveBeenCalled();
+  });
+
+  it('generates a curriculum-grounded lesson when a unit has no checked wording', async () => {
+    vi.mocked(getReviewedLesson).mockResolvedValueOnce(null);
     mockGenerateContent.mockResolvedValue({
       text: `# Learning Objective
 I can explain place value in numbers to 1,000.
