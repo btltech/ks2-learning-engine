@@ -10,6 +10,12 @@ export const scienceMoreQuestions: UnitQuestionSet = {
     ['Why is it useful for seeds to land far from the parent plant?', 'They do not have to share its light and water', 'They grow into a different plant', 'They need colder soil', 'They do not need any water', 'Plants that grow close together compete for light, water and space.'],
     ['You want to test whether plants need water. What should you change?', 'Only the amount of water', 'The water and the light', 'The type of plant', 'Everything', 'In a fair test, change one thing and keep everything else the same.'],
     ['What happens after a flower has been pollinated?', 'It can make seeds', 'It turns into a root', 'It grows a new stem', 'It opens its petals for the first time', 'Pollination leads to seeds forming, often inside a fruit.'],
+    ['What do green leaves need so that they can make food for the plant?', 'Sunlight, water and air', 'Soil, stones and shade', 'Sugar, milk and warmth', 'Worms, bees and seeds', 'Leaves use light, water and carbon dioxide from the air to make food.'],
+    ['A gardener pulls up a seedling and most of its roots snap off. Why might it wilt?', 'It cannot take in enough water', 'It has too much sunlight', 'Its petals have closed up', 'It cannot make any seeds', 'Roots take in water, so with fewer roots the plant dries out.'],
+    ['What do bees often carry from one flower to another?', 'Pollen', 'Petals', 'Roots', 'Soil', 'Pollen sticks to a bee’s body and rubs off on the next flower.'],
+    ['Burrs have tiny hooks on them. How do their seeds travel?', 'By sticking to animals’ fur', 'By floating on the sea', 'By exploding into the air', 'By being carried on the wind', 'The hooks catch on fur, and the seeds drop off somewhere new.'],
+    ['Ten seedlings are squeezed into one tiny pot. Why do they grow badly?', 'They compete for water, light and space', 'They keep each other too cool', 'They cannot be pollinated by insects', 'They grow too many flowers', 'Every plant needs enough room, water and light of its own.'],
+    ['You put a white flower in blue water and its petals turn blue. What does this show?', 'Water travels up the stem', 'Flowers can breathe under water', 'Petals take in water from the air', 'White flowers do not need light', 'The coloured water is carried up the stem and into the petals.'],
   ],
   'Animals including humans': [
     ['What are the bones in your chest that protect your heart and lungs called?', 'Ribs', 'Hips', 'Kneecaps', 'Toes', 'The ribs make a cage around your heart and lungs.'],
@@ -46,6 +52,8 @@ export const scienceMoreQuestions: UnitQuestionSet = {
     ['Is the Moon a light source?', 'No, it reflects light from the Sun', 'Yes, it is on fire', 'Yes, it is a small star', 'No, it cannot be seen', 'The Moon makes no light of its own.'],
     ['Your shadow is in front of you. Where is the Sun?', 'Behind you', 'In front of you', 'Under you', 'Inside your shadow', 'A shadow falls on the side away from the light.'],
     ['A sundial tells the time. What moves around it during the day?', 'The shadow', 'The numbers', 'The dial', 'The metal pointer', 'The shadow moves because the Sun seems to move across the sky.'],
+    ['Why do we often see shadows more clearly on a sunny day than on a cloudy one?', 'The sunlight is brighter and more direct', 'The air is much warmer', 'Objects are bigger in sunshine', 'Clouds make their own shadows', 'Clouds spread the light out, so shadows look faint or disappear.'],
+    ['What happens to a mirror’s reflection if you turn off every light in a dark room?', 'You cannot see it', 'It gets brighter', 'It turns upside down', 'It becomes a shadow', 'A mirror only reflects light. With no light, there is nothing to reflect.'],
   ],
   'Forces and magnets': [
     ['Which action uses a pull?', 'Opening a drawer', 'Kicking a ball', 'Pressing a button', 'Pushing a swing', 'You pull a drawer towards you to open it.'],
@@ -136,6 +144,8 @@ export const scienceMoreQuestions: UnitQuestionSet = {
     ['Which naturalist is known for studying animals and making television programmes about them?', 'David Attenborough', 'Isaac Newton', 'Alexander Graham Bell', 'Mary Anning', 'David Attenborough has made nature programmes for many years.'],
     ['Which chimpanzee expert watched the animals in the wild in Tanzania?', 'Jane Goodall', 'Marie Curie', 'Florence Nightingale', 'Ada Lovelace', 'Jane Goodall found that chimpanzees make and use tools.'],
     ['A bird has two eggs. Both parents are brown but one chick is lighter. Why might this be?', 'Each chick gets a different mix from its parents', 'The eggs were painted', 'The chick is a different animal', 'The nest was too warm', 'In sexual reproduction, the young are similar to their parents but not identical.'],
+    ['Which part of a flower turns into the fruit after fertilisation?', 'The ovary', 'The petal', 'The stem', 'The anther', 'The ovary swells into a fruit, with the seeds inside it.'],
+    ['Which two animals both go through a pupa stage?', 'A butterfly and a ladybird', 'A frog and a newt', 'A hen and a duck', 'A grasshopper and a cat', 'Butterflies and ladybirds are insects that change completely inside a pupa.'],
   ],
   'Human development': [
     ['What do we call a baby in its first month of life?', 'A newborn', 'A toddler', 'A teenager', 'An adult', 'Newborn babies need help with everything.'],

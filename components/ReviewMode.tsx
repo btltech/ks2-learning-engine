@@ -226,7 +226,7 @@ export const ReviewMode: React.FC<ReviewModeProps> = ({ onComplete, onClose }) =
             <span className="mr-2">🔄</span>
             Review #{currentItem.repetitions + 1} • 
             Last seen: {currentItem.lastReview 
-              ? new Date(currentItem.lastReview).toLocaleDateString() 
+              ? new Date(currentItem.lastReview).toLocaleDateString('en-GB') 
               : 'Never'}
           </div>
 

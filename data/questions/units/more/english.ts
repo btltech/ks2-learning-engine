@@ -135,6 +135,9 @@ export const englishMoreQuestions: UnitQuestionSet = {
     ['Which determiner fits best? “I would like ___ orange.”', 'an', 'a', 'these', 'many', 'Orange starts with a vowel sound, so use “an”.'],
     ['Which phrase would suit a spooky story?', 'a creaking door at the end of the hall', 'a cheerful yellow door', 'the front door', 'a clean new door', 'Creaking and the end of the hall make the door sound mysterious.'],
     ['Which phrase is too long to be clear?', 'the big, large, huge, enormous, giant dog', 'the enormous dog by the gate', 'the dog with a red collar', 'the giant dog', 'The adjectives all mean the same thing, so one is enough.'],
+    ['Which phrase tells you exactly which house is meant?', 'the house with the blue door', 'the nice house', 'the house over', 'a big old house', '“With the blue door” comes after the noun and picks out one house.'],
+    ['Which adjective would make “a ___ river” sound dangerous?', 'raging', 'gentle', 'shallow', 'sparkling', 'A raging river is fast, wild and hard to cross.'],
+    ['Which sentence avoids repeating the same noun?', 'Ali lost his bag, so he looked for it.', 'Ali lost Ali’s bag, so Ali looked.', 'The bag was lost and the bag was red.', 'Ali looked for the bag and found the bag.', '“His”, “he” and “it” are used in place of “Ali” and “bag”.'],
   ],
   'Paragraphs and cohesion': [
     ['What is a paragraph?', 'A group of sentences about one idea', 'A single long word', 'A list of spellings', 'The title of a story', 'All the sentences in a paragraph belong together.'],

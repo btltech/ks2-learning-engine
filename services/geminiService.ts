@@ -243,6 +243,8 @@ export const generateLesson = async (subject: string, topic: string, difficulty:
   }
 };
 
+const QUIZ_CANDIDATES = 20;
+
 export const generateQuiz = async (
   subject: string, 
   topic: string, 
@@ -295,16 +297,6 @@ export const generateQuiz = async (
     console.log(`Adaptive difficulty: ${difficulty} → ${adaptedDifficulty}`);
   }
   
-  // Reviewed, device-local quiz cache. Shared client-writable content is never trusted.
-  const cacheKey = createCacheKey('quiz', subject, topic, adaptedDifficulty, studentAge.toString());
-  
-  // Check Local Cache first
-  const cachedData = getFromCache<{ questions: QuizQuestion[], timestamp: number, source: string }>(cacheKey);
-  if (cachedData && cachedData.questions && cachedData.questions.length >= 10) {
-    console.log(`Using cached ${cachedData.source || 'AI'}-generated quiz: ${subject} - ${topic}`);
-    return cachedData.questions;
-  }
-
   const usedQuestionIds = getUsedQuestions(subject, topic, studentAge, adaptedDifficulty);
   let finalQuestions: QuizQuestion[] = [];
   const existingQuestionTexts: string[] = [];
@@ -312,18 +304,23 @@ export const generateQuiz = async (
   // STEP 1: Reviewed static questions. Difficulty and age may relax, but topic never does.
   const curriculumUnit = getCurriculumUnit(subject, topic, studentAge);
   if (curriculumUnit) {
-    let bankQuestions = await getCanonicalQuestionsForCurriculumUnit(
+    // Ask for spares, so questions that look alike can be left out without
+    // needing the AI to fill the gaps. Best matches and unseen questions come first.
+    const candidates = await getCanonicalQuestionsForCurriculumUnit(
       subject,
       curriculumUnit.bankTopic,
       studentAge,
       adaptedDifficulty,
-      10,
+      QUIZ_CANDIDATES,
       usedQuestionIds,
       priorityQuestions,
       curriculumUnit.title,
     );
-    bankQuestions = filterPoorlyPerformingQuestions(bankQuestions);
-    bankQuestions = filterSimilarQuestions(bankQuestions, existingQuestionTexts);
+    let bankQuestions = filterSimilarQuestions(filterPoorlyPerformingQuestions(candidates), existingQuestionTexts).slice(0, 10);
+    if (bankQuestions.length < 10) {
+      const chosen = new Set(bankQuestions.map((question) => question.id));
+      bankQuestions = [...bankQuestions, ...candidates.filter((question) => !chosen.has(question.id))].slice(0, 10);
+    }
     finalQuestions = bankQuestions;
     existingQuestionTexts.push(...bankQuestions.map((question) => question.question));
   }
@@ -349,16 +346,11 @@ export const generateQuiz = async (
     // Shuffle them
     finalQuestions = finalQuestions.sort(() => Math.random() - 0.5).slice(0, 10);
 
-    const questionIds = finalQuestions.map(q => q.id);
-    markQuestionsAsUsed(subject, topic, studentAge, adaptedDifficulty, questionIds);
-    
-    const cacheKey = createCacheKey('quiz', subject, topic, adaptedDifficulty, studentAge.toString());
-    const cacheData = {
-      questions: finalQuestions,
-      timestamp: Date.now(),
-      source: 'reviewed-bank'
-    };
-    setInCache(cacheKey, cacheData);
+    // A repeat means every question has been seen, so start the cycle again.
+    if (finalQuestions.some((question) => question.id && usedQuestionIds.includes(question.id))) {
+      resetUsedQuestions(subject, topic, studentAge, adaptedDifficulty);
+    }
+    markQuestionsAsUsed(subject, topic, studentAge, adaptedDifficulty, finalQuestions.map((question) => question.id).filter(Boolean) as string[]);
     
     return finalQuestions;
   }
@@ -371,8 +363,16 @@ export const generateQuiz = async (
     // Or just proceed to AI. Let's proceed to AI to generate fresh content.
   }
 
+  // A saved quiz only stands in for a new AI one. Lessons with enough reviewed
+  // questions never use it, or a child would get the same ten all week.
+  const cacheKey = createCacheKey('quiz', subject, topic, adaptedDifficulty, studentAge.toString());
+  const cachedData = getFromCache<{ questions: QuizQuestion[], timestamp: number, source: string }>(cacheKey);
+  if (cachedData?.questions && cachedData.questions.length >= 10) {
+    console.log(`Using saved quiz: ${subject} - ${topic}`);
+    return cachedData.questions;
+  }
+
   // STEP 2: Fill a sparse reviewed topic with objective-constrained AI questions.
-  // Note: Cache was already checked at the start of the function
   console.log(`Generating new questions with AI for: ${subject} - ${topic} (${adaptedDifficulty})`);
   
   // Check if offline

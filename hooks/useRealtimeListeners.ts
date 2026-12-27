@@ -272,7 +272,7 @@ export const useRealtimeStudentActivity = (studentId: string | null) => {
             const gained = currentPoints - previousPointsRef.current;
             if (gained > 0) {
               setPointsGained(gained);
-              setLastUpdate(new Date().toLocaleTimeString());
+              setLastUpdate(new Date().toLocaleTimeString('en-GB'));
             }
           }
 

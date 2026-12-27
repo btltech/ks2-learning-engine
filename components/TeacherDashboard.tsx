@@ -648,7 +648,7 @@ const StudentDetailView: React.FC<{
             <p className="text-gray-500">Age {student.age} • {student.quizzesCompleted} quizzes completed</p>
             <div className="flex gap-4 mt-2">
               <span className="text-yellow-500 font-bold">{student.points.toLocaleString()} points</span>
-              <span className="text-orange-500">🔥 {student.streak} day streak</span>
+              <span className="text-orange-500">🔥 {student.streak}-day streak</span>
             </div>
           </div>
         </div>
@@ -804,7 +804,7 @@ const AssignmentsView: React.FC<{
                       <h3 className="font-bold text-gray-900">{assignment.title}</h3>
                       <p className="text-sm text-gray-600">{assignment.subject} · {assignment.topics.join(', ')} · {assignment.difficulty}</p>
                     </div>
-                    <span className="text-xs text-gray-500">Due {new Date(assignment.dueDate).toLocaleDateString()}</span>
+                    <span className="text-xs text-gray-500">Due {new Date(assignment.dueDate).toLocaleDateString('en-GB')}</span>
                   </div>
                   <div className="mt-3 grid grid-cols-3 gap-2 text-center text-sm">
                     <div className="rounded bg-gray-50 p-2"><strong>{stats.submitted}</strong><br />Submitted</div>

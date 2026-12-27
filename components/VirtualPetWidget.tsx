@@ -82,7 +82,7 @@ export default function VirtualPetWidget() {
 
         {/* Tap to interact hint */}
         <p className="text-xs text-gray-400 text-center mt-3">
-          Click to interact with {pet.name}
+          Tap to play with {pet.name}
         </p>
       </div>
 

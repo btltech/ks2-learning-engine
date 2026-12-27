@@ -73,12 +73,12 @@ export const DrawingLessonView: React.FC<DrawingLessonViewProps> = ({
         <div className="bg-white rounded-2xl shadow-xl overflow-hidden">
           {/* Lesson Header */}
           <div className="bg-gradient-to-r from-purple-500 to-pink-500 p-6 text-white">
-            <div className="flex items-center gap-2 mb-2">
+            <div className="flex flex-wrap items-center gap-2 mb-2">
               <span className="text-3xl">🎨</span>
-              <span className={`px-3 py-1 rounded-full text-sm font-bold ${getDifficultyColor(lesson.difficulty)}`}>
+              <span className={`px-3 py-1 rounded-full text-sm font-bold whitespace-nowrap ${getDifficultyColor(lesson.difficulty)}`}>
                 {lesson.difficulty}
               </span>
-              <span className="px-3 py-1 rounded-full bg-white/20 text-sm">
+              <span className="px-3 py-1 rounded-full bg-white/20 text-sm whitespace-nowrap">
                 ⏱️ {lesson.duration}
               </span>
             </div>

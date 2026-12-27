@@ -188,7 +188,7 @@ body:has(.sunny-child-header) { background: #FFF9EC radial-gradient(#F3E3B8 2px,
   .sunny-child-header .sunny-header-points, .sunny-top-pills { display: none; }
   .sunny-settings-button, .sunny-child-header .sunny-avatar-button { width: 48px; height: 48px; }
   .sunny-bottom-tabs { display: flex; position: fixed; bottom: 0; left: 0; right: 0; background: #fff; border-top: 3px solid #172033; padding: 8px max(10px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left)); gap: 2px; z-index: 40; }
-  .sunny-bottom-tabs a { flex: 1; flex-direction: column; gap: 2px; min-height: 60px; padding: 4px 2px; border-radius: 18px; font-size: 1rem; line-height: 1.2; text-align: center; }
+  .sunny-bottom-tabs a { flex: 1 1 auto; overflow-wrap: normal; flex-direction: column; gap: 2px; min-height: 60px; padding: 4px 2px; border-radius: 18px; font-size: 1rem; line-height: 1.2; text-align: center; }
   body:has(.sunny-child-header) { padding-bottom: calc(var(--sunny-bottom-tabs-height, 96px) + 24px); }
   html:has(.sunny-child-header):has(.sunny-lesson,.sunny-quiz,.sunny-pronunciation[data-size='lg']) { scroll-padding-bottom: calc(var(--sunny-bottom-tabs-height, 96px) + 120px); }
   :is(.high-contrast,.sunny-high-contrast) .sunny-bottom-tabs, :is(.high-contrast,.sunny-high-contrast) .sunny-home-greeting { background: var(--bg-primary,#000); border-color: var(--text-primary,#fff); }

@@ -35,6 +35,19 @@ describe('lesson focus', () => {
     expect(short).toEqual([]);
   });
 
+  it('explains every answer and never uses bare letters as options', async () => {
+    const unexplained = new Set<string>();
+    const letters = new Set<string>();
+    for (const { subject, title, bankTopic, age } of allUnits) {
+      for (const question of await getQuestionsForCurriculumUnit(subject, bankTopic, age, Difficulty.Medium, 999, [], title)) {
+        if (!question.explanation?.trim()) unexplained.add(question.id);
+        if (/\bA\) /.test(question.question)) letters.add(question.id);
+      }
+    }
+    expect([...unexplained]).toEqual([]);
+    expect([...letters]).toEqual([]);
+  });
+
   it('keeps every lesson question valid, unique and with four different answers', async () => {
     const written = (await Promise.all(SUBJECTS.map(async (subject) => {
       const units = allUnits.filter((unit) => unit.subject === subject);

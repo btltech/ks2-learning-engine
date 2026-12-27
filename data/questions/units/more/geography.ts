@@ -18,6 +18,9 @@ export const geographyMoreQuestions: UnitQuestionSet = {
     ['Which hills run down the middle of northern England?', 'The Pennines', 'The Alps', 'The Cotswolds', 'The Chilterns', 'They are sometimes called the backbone of England.'],
     ['Which part of England is Norwich in?', 'East Anglia', 'The south-west', 'The north-west', 'The West Midlands', 'Norwich is the main city in Norfolk.'],
     ['Which island lies just off the south coast of England?', 'The Isle of Wight', 'Anglesey', 'Skye', 'Orkney', 'It is near Portsmouth and Southampton.'],
+    ['Which country of the UK has no land border with any of the others?', 'Northern Ireland', 'Scotland', 'Wales', 'England', 'Northern Ireland is across the sea. Its only land border is with the Republic of Ireland.'],
+    ['Which city in the West Midlands is one of the largest in the UK?', 'Birmingham', 'Plymouth', 'Inverness', 'Swansea', 'Birmingham is in the middle of England and has more than a million people.'],
+    ['Which ocean lies to the west of the UK?', 'The Atlantic Ocean', 'The Pacific Ocean', 'The Indian Ocean', 'The Arctic Ocean', 'If you sailed west across the Atlantic Ocean, you would reach North America.'],
   ],
   'Maps and fieldwork basics': [
     ['Which direction is on your right if you face north?', 'East', 'West', 'South', 'North', 'The compass points go north, east, south and west, clockwise.'],
@@ -115,6 +118,9 @@ export const geographyMoreQuestions: UnitQuestionSet = {
     ['A place is at 51° north and 0°. Where could it be?', 'Near London', 'At the Equator', 'In Australia', 'At the North Pole', '0° longitude is the Prime Meridian, which passes through London.'],
     ['Which pair of numbers gives a place in the Southern Hemisphere?', '34° S, 151° E', '34° N, 118° W', '51° N, 0°', '60° N, 25° E', 'S stands for south of the Equator. This place is Sydney in Australia.'],
     ['Why does France use a different time from the UK, although some of it is due south?', 'Countries choose which time zone to use', 'France is on another planet', 'The Sun rises twice there', 'France has no Prime Meridian', 'Time zones often follow borders so that a country can share one time.'],
+    ['Which way does the Earth turn?', 'From west to east', 'From east to west', 'From north to south', 'From south to north', 'The Earth turns towards the east, so places in the east see the sunrise first.'],
+    ['Friends in London and Sydney want to talk by video. Why must they choose the time carefully?', 'When it is day in one city, it is often night in the other', 'Sydney does not use hours and minutes', 'Video calls only work at midday', 'Both cities are on the same line of longitude', 'Sydney is about 10 hours ahead of London, so one friend could be asleep.'],
+    ['Which lines on a globe all meet at the North and South Poles?', 'Lines of longitude', 'Lines of latitude', 'The two tropics', 'The Equator and the Arctic Circle', 'Lines of longitude run from Pole to Pole. Lines of latitude never meet.'],
   ],
   'Mountains, volcanoes and earthquakes': [
     ['What is the top of a mountain called?', 'The summit', 'The base', 'The crater', 'The valley', 'The bottom of a mountain is called its foot or base.'],

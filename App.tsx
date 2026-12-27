@@ -519,14 +519,13 @@ const AppContent: React.FC = () => {
   }
 
   // If user is not logged in but accessing a public route, show public layout
-  if (!user && isPublicRoute) {    return (
-      <ToastProvider>
-        <Suspense fallback={<LoadingSpinner />}>
-          <PublicLayout>
-            {renderPublicPage()}
-          </PublicLayout>
-        </Suspense>
-      </ToastProvider>
+  if (!user && isPublicRoute) {
+    return (
+      <Suspense fallback={<LoadingSpinner />}>
+        <PublicLayout>
+          {renderPublicPage()}
+        </PublicLayout>
+      </Suspense>
     );
   }
 
@@ -538,19 +537,17 @@ const AppContent: React.FC = () => {
     // the success message is visible, regardless of the path.
     const hasVerifiedParam = new URLSearchParams(location.search).get('verified') === 'true';
     return (
-      <ToastProvider>
-        <Suspense fallback={<LoadingSpinner />}>
-          <PublicLayout>
-            {(isRootRoute && !isLoginRoute && !hasVerifiedParam) ? (
-              <LandingPage />
-            ) : !isKnownPath(currentPath) ? (
-              <NotFoundPage />
-            ) : (
-              <LoginView onLogin={handleLoginWrapper} />
-            )}
-          </PublicLayout>
-        </Suspense>
-      </ToastProvider>
+      <Suspense fallback={<LoadingSpinner />}>
+        <PublicLayout>
+          {(isRootRoute && !isLoginRoute && !hasVerifiedParam) ? (
+            <LandingPage />
+          ) : !isKnownPath(currentPath) ? (
+            <NotFoundPage />
+          ) : (
+            <LoginView onLogin={handleLoginWrapper} />
+          )}
+        </PublicLayout>
+      </Suspense>
     );
   }
 

@@ -520,7 +520,7 @@ const GuideAvatar: React.FC<GuideAvatarProps> = ({ message, studentAge, studentN
                 : 'bg-purple-500 text-white hover:bg-purple-600 motion-safe:hover:scale-110 focus-visible:ring-purple-500'
             }`}
             aria-label={isListening ? 'Stop listening' : 'Speak to MiRa'}
-            title={isListening ? 'Listening... Click to stop' : '🎤 Talk to MiRa'}
+            title={isListening ? 'Listening… Press to stop' : '🎤 Talk to MiRa'}
           >
             <MicrophoneIcon className="h-4 w-4" />
           </button>

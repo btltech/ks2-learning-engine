@@ -88,8 +88,11 @@ interface ToastProviderProps {
 export const ToastProvider: React.FC<ToastProviderProps> = ({ children }) => {
   const [toasts, setToasts] = useState<Array<{ id: string; type: ToastType; message: string; duration?: number }>>([]);
 
+  const nextToastId = React.useRef(0);
+
   const showToast = (type: ToastType, message: string, duration?: number) => {
-    const id = Date.now().toString();
+    nextToastId.current += 1;
+    const id = String(nextToastId.current);
     setToasts(prev => [...prev, { id, type, message, duration }]);
   };
 

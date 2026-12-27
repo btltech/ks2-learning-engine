@@ -102,7 +102,7 @@ const ProgressNotifications: React.FC<ProgressNotificationsProps> = ({
                 <p className="font-bold text-gray-800">{notif.title}</p>
                 <p className="text-sm text-gray-700 mt-1">{notif.message}</p>
                 <p className="text-xs text-gray-500 mt-2">
-                  {notif.timestamp.toLocaleTimeString()}
+                  {notif.timestamp.toLocaleTimeString('en-GB')}
                 </p>
               </div>
 

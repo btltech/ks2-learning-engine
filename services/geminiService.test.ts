@@ -124,7 +124,7 @@ Write 805 as hundreds, tens and ones.`,
     });
 
     const questions = await generateQuiz('Maths', 'Algebra', Difficulty.Easy, 10);
-    expect(mockGetUnitQuestions).toHaveBeenCalledWith('Maths', 'Algebra', 10, Difficulty.Easy, 10, [], [], 'Algebra');
+    expect(mockGetUnitQuestions).toHaveBeenCalledWith('Maths', 'Algebra', 10, Difficulty.Easy, 20, [], [], 'Algebra');
     expect(questions).toHaveLength(6);
     expect(questions[0].id).toBe('bank-1');
   });

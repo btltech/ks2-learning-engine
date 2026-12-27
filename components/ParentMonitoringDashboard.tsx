@@ -66,7 +66,7 @@ const ParentMonitoringDashboard: React.FC<ParentMonitoringDashboardProps> = ({ o
       subjects[subject] = {
         progress: avgProgress,
         lastActive: selectedChild.lastLoginDate
-          ? new Date(selectedChild.lastLoginDate).toLocaleDateString()
+          ? new Date(selectedChild.lastLoginDate).toLocaleDateString('en-GB')
           : 'No activity yet',
         topicsMastered: mastered
       };

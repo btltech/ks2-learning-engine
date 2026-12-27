@@ -128,7 +128,7 @@ export function HomeOverview({
             )}
             {!!learner?.streak && (
               <span className="sunny-home-streak">
-                🔥 {learner.streak} day streak!
+                🔥 {learner.streak}-day streak!
               </span>
             )}
           </div>

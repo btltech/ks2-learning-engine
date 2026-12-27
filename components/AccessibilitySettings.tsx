@@ -97,7 +97,7 @@ export const AccessibilitySettingsModal: React.FC<AccessibilitySettingsModalProp
                   syncDisplay('highContrast', appearance === 'contrast');
                   accessibilityService.updateSettings({ highContrast: appearance === 'contrast', ...(appearance !== 'contrast' ? { appearance } : {}) });
                 }}>{({ standard: 'Standard', calm: 'Calm tint', dark: 'Dark', contrast: 'High Contrast Mode' })[appearance]}</button>)}</div>
-                <p>Dark and calm colours apply to the main learning screens.</p>
+                <p className="mt-3">Dark and calm colours apply to the main learning screens.</p>
               </fieldset>
               <ToggleSetting
                 label="Dyslexia-Friendly Font"
@@ -221,10 +221,10 @@ export const AccessibilitySettingsModal: React.FC<AccessibilitySettingsModalProp
               
               <div className="bg-gray-50 rounded-xl p-4">
                 <label htmlFor="display-target-size" className="block text-sm font-medium text-gray-900 mb-2">
-                  Click Target Size
+                  Button size
                 </label>
                 <p className="text-sm text-gray-500 mb-3">
-                  Increase the size of buttons and clickable areas
+                  Increase the size of buttons and other things you press
                 </p>
                 <select
                   id="display-target-size"

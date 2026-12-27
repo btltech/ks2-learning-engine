@@ -281,7 +281,7 @@ const LessonView: React.FC<LessonViewProps> = ({ subject, topic, difficulty, stu
                 onDoubleClick={handleStop}
                 disabled={isTTSLoading && !isSpeaking}
                 className={`p-3 rounded-full ${isSpeaking ? (isPaused ? 'bg-yellow-100 text-yellow-600' : 'bg-blue-100 text-blue-600') : 'bg-blue-100 text-blue-600'} hover:bg-opacity-80 transition-colors disabled:opacity-50`}
-                title={isSpeaking ? (isPaused ? 'Resume reading' : 'Pause reading (Double click to stop)') : 'Read lesson aloud'}
+                title={isSpeaking ? (isPaused ? 'Resume reading' : 'Pause reading (double-click to stop)') : 'Read lesson aloud'}
                 aria-label={isSpeaking ? (isPaused ? 'Resume reading' : 'Pause reading') : 'Read lesson aloud'}
               >
                 {isSpeaking ? (

@@ -83,7 +83,7 @@ export const ArtGalleryView: React.FC<ArtGalleryViewProps> = ({
         {activeTab === 'gallery' && (
           <div>
             <p className="text-gray-600 mb-4 text-center">
-              Click on a famous artwork to learn about it and take a quiz!
+              Choose a famous artwork to learn about it and take a quiz!
             </p>
             <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
               {famousArtworks.map(artwork => (

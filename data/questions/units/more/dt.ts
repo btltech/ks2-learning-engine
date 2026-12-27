@@ -48,6 +48,9 @@ export const dtMoreQuestions: UnitQuestionSet = {
     ['Which list has one food from each of three different groups?', 'Bread, fish and carrots', 'Apples, pears and grapes', 'Beef, pork and chicken', 'Rice, pasta and bread', 'These give you carbohydrate, protein and vitamins.'],
     ['Which dish has the most different vegetables?', 'A vegetable stir-fry', 'Plain toast', 'A boiled egg', 'Cheese and biscuits', 'Eating a range of vegetables gives you a range of nutrients.'],
     ['What does a recipe tell you?', 'What you need and what to do', 'Who will eat the food', 'How much the meal will cost', 'How to grow the food', 'Read all of it before you begin.'],
+    ['Why is it a good idea to eat fruit and vegetables of different colours?', 'They give you different vitamins', 'They all taste the same', 'They never need washing', 'They contain a lot of fat', 'Different fruits and vegetables contain different vitamins and minerals.'],
+    ['What is the “claw” grip used for?', 'Keeping your fingertips safe as you cut', 'Stirring a hot sauce in a pan', 'Opening the oven door', 'Carrying a heavy bowl', 'You tuck your fingertips in and use your knuckles to guide the knife.'],
+    ['Which drink is best when you are thirsty?', 'Water', 'Cola', 'A milkshake', 'Sweet squash', 'Water keeps you hydrated and has no sugar in it.'],
   ],
   'Mechanisms': [
     ['Which of these has a hinge?', 'A door', 'A plate', 'A book on a shelf', 'A pencil', 'A hinge lets the door swing open and shut.'],

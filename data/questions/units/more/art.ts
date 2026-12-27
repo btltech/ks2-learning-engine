@@ -95,6 +95,9 @@ export const artMoreQuestions: UnitQuestionSet = {
     ['What did the Impressionists try to capture?', 'The light at one moment', 'Every tiny detail', 'Only dreams', 'Straight lines and squares', 'They often painted outdoors with quick, visible brush strokes.'],
     ['Bridget Riley’s black-and-white paintings seem to move. What is this style called?', 'Op Art', 'Cubism', 'Pop Art', 'Realism', 'Op is short for optical, because the art tricks your eyes.'],
     ['How is a designer’s job often different from a painter’s?', 'A designer usually solves a problem for a user', 'A painter always works in a team of designers', 'A painter must use a computer', 'A designer cannot use colour', 'A chair must be comfortable as well as beautiful.'],
+    ['Which artist made the mobile, a sculpture that hangs and moves, famous?', 'Alexander Calder', 'Claude Monet', 'L. S. Lowry', 'Leonardo da Vinci', 'Calder hung shapes from wires so that they turned gently in the air.'],
+    ['Which British sculptor made smooth, curved forms, some with holes through them?', 'Barbara Hepworth', 'John Constable', 'William Morris', 'Bridget Riley', 'Hepworth carved wood and stone, and lived and worked in St Ives in Cornwall.'],
+    ['Yayoi Kusama is known for covering paintings, objects and rooms with what?', 'Dots', 'Feathers', 'Maps', 'Numbers', 'Kusama is a Japanese artist who has used polka dots for most of her life.'],
   ],
   'Perspective and composition': [
     ['What is the background of a picture?', 'The part that looks furthest away', 'The part closest to you', 'The part with the most detail', 'The signature', 'The middle ground is between the background and the foreground.'],

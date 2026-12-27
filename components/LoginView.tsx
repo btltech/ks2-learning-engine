@@ -379,7 +379,7 @@ const LoginView: React.FC<LoginViewProps> = ({ onLogin }) => {
                   <p className="text-green-900 font-bold break-all mt-1">{pendingVerificationEmail}</p>
                 </div>
                 <p className="text-gray-600 text-sm leading-relaxed">
-                  Click the link in the email to activate your account, then sign in here.
+                  Open the link in the email to activate your account, then sign in here.
                   <br />
                   <span className="text-amber-700 font-medium">Can't find it? Check your spam / junk folder.</span>
                 </p>
@@ -660,12 +660,12 @@ const LoginView: React.FC<LoginViewProps> = ({ onLogin }) => {
 
         <p className="text-center text-xs text-gray-500 mt-4">
           {mode === 'forgot'
-            ? "Remember your password? Click 'Back to Sign In'"
+            ? "Remember your password? Choose 'Back to Sign In'"
             : mode === 'verify'
-              ? "Already verified? Click 'I've Verified — Sign In' above"
+              ? "Already verified? Choose 'I've Verified — Sign In' above"
               : mode === 'login'
-                ? "Don't have an account? Click 'Create Account' above"
-                : "Already have an account? Click 'Sign In' above"
+                ? "Don't have an account? Choose 'Create Account' above"
+                : "Already have an account? Choose 'Sign In' above"
           }
         </p>
       </div>

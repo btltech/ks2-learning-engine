@@ -168,4 +168,8 @@ export const musicMoreQuestions: UnitQuestionSet = {
     ['Audience members said they could not hear the words. What should the group try next time?', 'Clearer singing and quieter backing', 'Faster songs', 'Louder drums and a faster speed', 'Darker lights', 'Match each change to the evidence.'],
     ['Which record would help next year’s class the most?', 'A list of what worked, what did not and why', 'A list of the people who bought tickets', 'A bag of old tickets', 'One photo of the curtain', 'Clear notes let others build on what you learned.'],
   ],
+  'Notation basics': [
+    ['What does a flat sign (♭) tell you to do to a note?', 'Play it a semitone lower', 'Play it a semitone higher', 'Play it twice as loudly', 'Hold it for one more beat', 'A flat lowers a note by a semitone. A sharp raises it by a semitone.'],
+    ['What do the vertical lines on a stave do?', 'Divide the music into bars', 'Show when to play loudly', 'Tell you which instrument to use', 'Make the notes higher', 'Bar lines split the music into bars, which makes the beat easier to follow.'],
+  ],
 };

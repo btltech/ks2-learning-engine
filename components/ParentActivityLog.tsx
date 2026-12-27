@@ -183,7 +183,7 @@ const ParentActivityLog: React.FC<ParentActivityLogProps> = ({ childId, childNam
         <div className="mt-6 p-3 bg-green-50 border border-green-200 rounded-lg flex items-center gap-2">
           <div className="h-2 w-2 bg-green-500 rounded-full animate-pulse" />
           <p className="text-sm text-green-700">
-            Last sync: {new Date(lastUpdate).toLocaleTimeString()}
+            Last sync: {new Date(lastUpdate).toLocaleTimeString('en-GB')}
           </p>
         </div>
       )}

@@ -14,7 +14,7 @@ const TermsOfService: React.FC = () => (
         in sections 3 and 4 and can read our <a href="/privacy-for-children" className="font-semibold underline">Privacy for Children</a> page.
       </div>
 
-      <h3 className="text-xl font-bold text-gray-900 mt-6 mb-3">1. Who may use DemiWura</h3>
+      <h2 className="text-xl font-bold text-gray-900 mt-6 mb-3">1. Who may use DemiWura</h2>
       <ul className="list-disc pl-6 text-gray-700 space-y-2 mb-4">
         <li><strong>Children:</strong> DemiWura is designed for ages 7–11 and must be used with appropriate parent, guardian or school supervision.</li>
         <li><strong>Parents and guardians:</strong> an adult creates the family account and manages each child profile, parent code and PIN.</li>
@@ -22,7 +22,7 @@ const TermsOfService: React.FC = () => (
         <li><strong>Schools:</strong> a school using DemiWura remains responsible for its own safeguarding, lawful-use, consent and data-protection duties.</li>
       </ul>
 
-      <h3 className="text-xl font-bold text-gray-900 mt-6 mb-3">2. Accounts and codes</h3>
+      <h2 className="text-xl font-bold text-gray-900 mt-6 mb-3">2. Accounts and codes</h2>
       <ul className="list-disc pl-6 text-gray-700 space-y-2 mb-4">
         <li>Adults must provide accurate registration information and keep their email and password secure.</li>
         <li>A parent must create a separate profile and PIN for each child. Do not publish or widely share parent, PIN, class or battle codes.</li>
@@ -31,7 +31,7 @@ const TermsOfService: React.FC = () => (
         <li>Teacher and administrator permissions must not be shared and may only be granted through the authorised role process.</li>
       </ul>
 
-      <h3 className="text-xl font-bold text-gray-900 mt-6 mb-3">3. Rules for everyone</h3>
+      <h2 className="text-xl font-bold text-gray-900 mt-6 mb-3">3. Rules for everyone</h2>
       <p className="text-gray-700 mb-2">Do not:</p>
       <ul className="list-disc pl-6 text-gray-700 space-y-2 mb-4">
         <li>Try to access another person's profile, class, code, data or platform administration tools</li>
@@ -46,7 +46,7 @@ const TermsOfService: React.FC = () => (
         participants during class activities or quiz battles.
       </p>
 
-      <h3 className="text-xl font-bold text-gray-900 mt-6 mb-3">4. AI and educational content</h3>
+      <h2 className="text-xl font-bold text-gray-900 mt-6 mb-3">4. AI and educational content</h2>
       <p className="text-gray-700 mb-3">
         MiRa and some lessons, questions, hints and reports may be generated or assisted by artificial intelligence.
         Automated safeguards and content checks reduce risk but cannot guarantee that every response is correct,
@@ -58,7 +58,7 @@ const TermsOfService: React.FC = () => (
         result, curriculum outcome or level of progress.
       </p>
 
-      <h3 className="text-xl font-bold text-gray-900 mt-6 mb-3">5. Parent, teacher and school responsibilities</h3>
+      <h2 className="text-xl font-bold text-gray-900 mt-6 mb-3">5. Parent, teacher and school responsibilities</h2>
       <ul className="list-disc pl-6 text-gray-700 space-y-2 mb-4">
         <li>Provide age-appropriate supervision and balanced screen time.</li>
         <li>Use dashboard information as one source of support, not as the sole assessment of a child.</li>
@@ -67,7 +67,7 @@ const TermsOfService: React.FC = () => (
         <li>Remove learners from classes and reset shared codes when access is no longer appropriate.</li>
       </ul>
 
-      <h3 className="text-xl font-bold text-gray-900 mt-6 mb-3">6. Content and intellectual property</h3>
+      <h2 className="text-xl font-bold text-gray-900 mt-6 mb-3">6. Content and intellectual property</h2>
       <p className="text-gray-700 mb-4">
         DemiWura's software, original lessons, original questions, branding and original artwork are owned by or licensed
         to BTLTECH LTD. Some materials may be licensed from third parties or may be in the public domain; ownership remains
@@ -76,14 +76,14 @@ const TermsOfService: React.FC = () => (
         or of third-party and public-domain material.
       </p>
 
-      <h3 className="text-xl font-bold text-gray-900 mt-6 mb-3">7. Availability and changes</h3>
+      <h2 className="text-xl font-bold text-gray-900 mt-6 mb-3">7. Availability and changes</h2>
       <p className="text-gray-700 mb-4">
         DemiWura is currently free. Features may be unavailable because of maintenance, internet failure, provider limits
         or necessary safety work. We may change or discontinue features and will give reasonable notice of a material
         change where practicable. Any future paid feature will be presented separately before a charge is made.
       </p>
 
-      <h3 className="text-xl font-bold text-gray-900 mt-6 mb-3">8. Suspension, closure and deletion</h3>
+      <h2 className="text-xl font-bold text-gray-900 mt-6 mb-3">8. Suspension, closure and deletion</h2>
       <p className="text-gray-700 mb-4">
         We may restrict or suspend access to protect a child, another user or the service, or where these terms are
         seriously or repeatedly broken. Parents can delete individual child profiles from Parent Monitoring. Adult account
@@ -92,7 +92,7 @@ const TermsOfService: React.FC = () => (
         {' '}or the Contact page. Personal data is then handled under the Privacy Policy and applicable legal retention duties.
       </p>
 
-      <h3 className="text-xl font-bold text-gray-900 mt-6 mb-3">9. Liability and consumer rights</h3>
+      <h2 className="text-xl font-bold text-gray-900 mt-6 mb-3">9. Liability and consumer rights</h2>
       <p className="text-gray-700 mb-4">
         To the extent permitted by law, BTLTECH LTD is not responsible for indirect or consequential loss resulting from
         the free service. Nothing in these terms excludes liability that cannot legally be excluded, including liability
@@ -100,14 +100,14 @@ const TermsOfService: React.FC = () => (
         removes mandatory rights available under UK consumer law.
       </p>
 
-      <h3 className="text-xl font-bold text-gray-900 mt-6 mb-3">10. Law and changes to these terms</h3>
+      <h2 className="text-xl font-bold text-gray-900 mt-6 mb-3">10. Law and changes to these terms</h2>
       <p className="text-gray-700 mb-4">
         These terms are governed by the law of England and Wales, with the non-exclusive jurisdiction of its courts. We
         will update the date above and provide a prominent notice before material changes take effect. Where consent is
         legally required, we will ask for it rather than treating continued use alone as consent.
       </p>
 
-      <h3 className="text-xl font-bold text-gray-900 mt-6 mb-3">Contact</h3>
+      <h2 className="text-xl font-bold text-gray-900 mt-6 mb-3">Contact</h2>
       <p className="text-gray-700">
         Questions about these terms can be sent to{' '}
         <a href="mailto:legal@demiwuraks2.co.uk" className="text-blue-600 hover:underline">legal@demiwuraks2.co.uk</a>

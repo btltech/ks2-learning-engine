@@ -83,7 +83,7 @@ export const MatchingQuestion: React.FC<MatchingQuestionProps> = ({ pairs, onCom
   return (
     <div className="sunny-question-kind sunny-matching sunny-ui space-y-6">
       <p className="text-center text-gray-600 font-medium">
-        Click an item on the left, then click its match on the right
+        Choose an item, then choose its match
       </p>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">

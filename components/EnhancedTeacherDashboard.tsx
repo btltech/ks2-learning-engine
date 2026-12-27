@@ -93,7 +93,7 @@ export default function EnhancedTeacherDashboard({ teacherId, onClose }: Props) 
             >
               {classes.map((cls) => (
                 <option key={cls.classId} value={cls.classId} className="text-gray-900">
-                  {cls.className} - Grade {cls.grade}
+                  {cls.className} · {/^\d+$/.test(String(cls.grade)) ? `Year ${cls.grade}` : cls.grade}
                 </option>
               ))}
             </select>
@@ -288,7 +288,7 @@ export default function EnhancedTeacherDashboard({ teacherId, onClose }: Props) 
                         
                         <div className="grid grid-cols-2 gap-2 text-sm mb-3">
                           <div>Subject: <span className="font-semibold">{hw.subject}</span></div>
-                          <div>Due: <span className="font-semibold">{new Date(hw.dueDate).toLocaleDateString()}</span></div>
+                          <div>Due: <span className="font-semibold">{new Date(hw.dueDate).toLocaleDateString('en-GB')}</span></div>
                           <div>Submitted: <span className="font-semibold">{stats.submitted}/{stats.totalAssigned}</span></div>
                           <div>Avg Score: <span className="font-semibold">{stats.averageScore}%</span></div>
                         </div>

@@ -141,7 +141,7 @@ describe('sign-in behaviour through the redesigned controls', () => {
     expect(auth.register).toHaveBeenCalledWith('parent@example.invalid', 'unit-test-password', 'Example parent', 'parent', undefined);
     expect(auth.logout).toHaveBeenCalledOnce();
     expect(onLogin).not.toHaveBeenCalled();
-    expect(screen.getByText('Click the link in the email to activate your account, then sign in here.')).toBeTruthy();
+    expect(screen.getByText('Open the link in the email to activate your account, then sign in here.')).toBeTruthy();
   });
 
   it('says so when the verification email could not be sent', async () => {
