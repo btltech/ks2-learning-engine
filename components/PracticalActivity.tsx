@@ -1,5 +1,5 @@
 import React, { useId, useRef, useState } from 'react';
-import type { PracticalTask } from '../data/practicalTasks';
+import { practicalWords, type PracticalTask } from '../data/practicalTasks';
 import { loadPracticalWork, savePracticalWork, type PracticalRecord } from '../services/practicalWork';
 import './PracticalActivity.css';
 
@@ -9,7 +9,7 @@ interface PracticalActivityProps {
   task: PracticalTask;
   safetyNote?: string;
   /** Left out when the lesson's voice is not an English one. */
-  onListen?: (text: string) => void;
+  onListen?: (texts: string[]) => void;
 }
 
 /** An optional activity after the lesson. The child does it, then judges it against a checklist. */
@@ -44,7 +44,7 @@ export const PracticalActivity: React.FC<PracticalActivityProps> = ({ subject, t
       <ol>{task.steps.map((step) => <li key={step}>{step}</li>)}</ol>
       {safetyNote && <p className="practical-note"><strong>Stay safe:</strong> {safetyNote}</p>}
       {onListen && (
-        <button type="button" onClick={() => onListen([task.task, task.need && `You need ${task.need}.`, ...task.steps, safetyNote].filter(Boolean).join(' '))}>
+        <button type="button" onClick={() => onListen(practicalWords(task, safetyNote))}>
           Read it to me
         </button>
       )}

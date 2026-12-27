@@ -25,7 +25,7 @@ const LessonActivity = lazy(async () => {
   const [{ PracticalActivity }, { getPracticalTask }] = await Promise.all([
     import('./PracticalActivity'), import('../data/practicalTasks'),
   ]);
-  const Activity: React.FC<{ subject: string; topic: string; safetyNote?: string; onListen?: (text: string) => void }> = (props) => {
+  const Activity: React.FC<{ subject: string; topic: string; safetyNote?: string; onListen?: (texts: string[]) => void }> = (props) => {
     const task = getPracticalTask(props.subject, props.topic);
     return task ? <PracticalActivity key={`${props.subject}|${props.topic}`} task={task} {...props} /> : null;
   };
@@ -146,13 +146,7 @@ const LessonView: React.FC<LessonViewProps> = ({ subject, topic, difficulty, stu
         pause();
       }
     } else {
-      // Simple markdown stripping for better speech
-      const textToRead = lesson
-        .replace(/#{1,6} /g, '') // Remove headers
-        .replace(/\*\*/g, '') // Remove bold
-        .replace(/\*/g, '') // Remove bullets
-        .replace(/\n/g, '. '); // Replace newlines with pauses
-      speak(textToRead);
+      speak(lesson, { recorded: true });
     }
   };
 
@@ -401,7 +395,7 @@ const LessonView: React.FC<LessonViewProps> = ({ subject, topic, difficulty, stu
             subject={subject}
             topic={curriculumUnit.title}
             safetyNote={curriculumUnit.practicalNote}
-            onListen={isLanguageSubject ? undefined : (text) => { playClick(); void speak(text); }}
+            onListen={isLanguageSubject ? undefined : (texts) => { playClick(); void speak(texts, { recorded: true }); }}
           />
         </Suspense>
       )}
@@ -545,7 +539,7 @@ const LessonView: React.FC<LessonViewProps> = ({ subject, topic, difficulty, stu
             onClick={() => {
               // Try to resume audio: we can trigger the last audio by calling speak again with the topic
               setNeedsGesture(false);
-              speak(lesson || topic);
+              speak(lesson || topic, { recorded: true });
             }}
             className="px-6 py-3 bg-blue-600 text-white rounded-full shadow-md hover:bg-blue-700"
           >

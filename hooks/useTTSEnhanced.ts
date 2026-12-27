@@ -62,15 +62,17 @@ export const useTTSEnhanced = (language?: string, _options?: Record<string, unkn
 
   useEffect(() => () => cancel(), [cancel, language]);
 
-  const speak = useCallback(async (text: string, options?: { 
+  const speak = useCallback(async (text: string | string[], options?: { 
     celebratory?: boolean; 
-    asMiRa?: boolean 
+    asMiRa?: boolean;
+    /** Fixed lesson and quiz words: use the natural-voice recordings when they exist. */
+    recorded?: boolean;
   }) => {
     const generation = ++generationRef.current;
     stopSpeaking();
     stopYorubaAudio();
     const { label } = resolveLocale(language);
-    const cleanText = text.replace(/[*#_`]/g, '');
+    const cleanText = (Array.isArray(text) ? text.join('. ') : text).replace(/[*#_`]/g, '');
 
     setIsLoading(true);
     setProgress(30);
@@ -105,7 +107,7 @@ export const useTTSEnhanced = (language?: string, _options?: Record<string, unkn
       } else if (options?.celebratory) {
         await speakCelebration(cleanText, label);
       } else {
-        await speakNaturally(cleanText, label);
+        await speakNaturally(options?.recorded ? text : cleanText, label, { recorded: options?.recorded });
       }
       
       if (generation !== generationRef.current) return;

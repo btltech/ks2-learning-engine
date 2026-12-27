@@ -9,6 +9,7 @@ import { CheckCircleIcon, XCircleIcon, SpeakerWaveIcon } from '@heroicons/react/
 import type { QuizResult, Explanation } from '../types';
 import { useGameSounds } from '../hooks/useGameSounds';
 import { speakNaturally, speakCelebration, stopSpeaking } from '../services/naturalTTS';
+import { CORRECT_ANSWER_WORDS } from '../utils/recordingKey';
 import { resolveMultipleChoiceAnswer } from '../services/quizScoring';
 import { useModalAccessibility } from '../hooks/useModalAccessibility';
 
@@ -185,7 +186,7 @@ const FeedbackModal: React.FC<FeedbackModalProps> = ({ quizResults, studentAge, 
                       {explanation && (
                          <div className="mt-2 p-3 bg-blue-50 rounded-md text-blue-800 font-semibold flex items-start gap-2">
                             <button
-                              onClick={() => speakNaturally(`The correct answer is ${displayedCorrectAnswer}. ${explanation}`)}
+                              onClick={() => speakNaturally([CORRECT_ANSWER_WORDS, displayedCorrectAnswer, explanation], 'English', { recorded: true })}
                               className="shrink-0 p-1 hover:bg-blue-100 rounded-full transition-colors"
                               title="Listen to explanation"
                               aria-label={`Listen to the explanation for question ${index + 1}`}

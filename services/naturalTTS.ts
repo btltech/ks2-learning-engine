@@ -31,6 +31,7 @@ import {
   speakWithKokoro,
   stopKokoro,
 } from './kokoroTTS';
+import { pauseRecordings, plainWords, playRecordings, resumeRecordings, stopRecordings } from './recordedSpeech';
 
 // Language to BCP47 mapping
 const LANGUAGE_MAP: Record<string, string> = {
@@ -265,16 +266,23 @@ const splitIntoSentences = (text: string): string[] => {
 
 /**
  * Main speak function with natural expression
- * Always uses the free Web Speech API. Lesson and quiz read-aloud must never
- * create a paid provider request.
+ * Lesson and quiz read-aloud must never create a paid provider request.
+ * With `recorded`, words that have a natural-voice recording use it, and the
+ * free voices below say anything that does not.
  */
 export const speakNaturally = async (
-  text: string, 
-  language: string = 'English'
+  text: string | string[],
+  language: string = 'English',
+  { recorded = false }: { recorded?: boolean } = {},
 ): Promise<void> => {
   stopSpeaking();
   const generation = speechGeneration;
-  const cleanText = prepareText(text);
+  let texts = (Array.isArray(text) ? text : [text]).filter((part) => part.trim());
+  if (recorded && language === 'English') {
+    texts = texts.slice(await playRecordings(texts));
+    if (generation !== speechGeneration || texts.length === 0) return;
+  }
+  const cleanText = prepareText(texts.map(plainWords).map((part) => (/[.!?:,]$/.test(part) || texts.length === 1 ? part : `${part}.`)).join(' '));
   const sentences = splitIntoSentences(cleanText);
 
   const handled = await speakWithKokoro(sentences, language, 'lesson');
@@ -458,6 +466,7 @@ export const stopSpeaking = (): void => {
   settleUtterance?.();
   stopEncouragementAudio();
   stopKokoro();
+  stopRecordings();
   stopLanguageAudio();
   
   // Stop Web Speech API
@@ -473,6 +482,7 @@ export const stopSpeaking = (): void => {
 export const pauseSpeaking = (): void => {
   pauseEncouragementAudio();
   pauseKokoro();
+  pauseRecordings();
   pauseLanguageAudio();
   if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
     window.speechSynthesis.pause();
@@ -485,6 +495,7 @@ export const pauseSpeaking = (): void => {
 export const resumeSpeaking = (): void => {
   resumeEncouragementAudio();
   resumeKokoro();
+  resumeRecordings();
   resumeLanguageAudio();
   if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
     window.speechSynthesis.resume();
