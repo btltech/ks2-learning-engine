@@ -18,8 +18,8 @@ export const algebraQuestions: BankQuestion[] = [
   { id: 'm-alg-10', subject: 'Maths', topic: 'Algebra', ageGroup: [10, 11], difficulty: Difficulty.Hard, question: 'Which pair of numbers satisfies x + y = 5?', options: ['2 and 3', '2 and 4', '1 and 5', '3 and 3'], correctAnswer: '2 and 3' },
   
   // Additional Practice
-  { id: 'm-alg-11', subject: 'Maths', topic: 'Algebra', ageGroup: [10, 11], difficulty: Difficulty.Hard, question: 'If p = 10 and q = 2, what is p - q?', options: ['8', '12', '5', '20'], correctAnswer: '8' },
-  { id: 'm-alg-12', subject: 'Maths', topic: 'Algebra', ageGroup: [10, 11], difficulty: Difficulty.Hard, question: 'Solve for x: 10 - x = 2', options: ['8', '12', '5', '2'], correctAnswer: '8' },
+  { id: 'm-alg-11', subject: 'Maths', topic: 'Algebra', ageGroup: [10, 11], difficulty: Difficulty.Hard, question: 'If p = 10 and q = 2, what is p − q?', options: ['8', '12', '5', '20'], correctAnswer: '8' },
+  { id: 'm-alg-12', subject: 'Maths', topic: 'Algebra', ageGroup: [10, 11], difficulty: Difficulty.Hard, question: 'Solve for x: 10 − x = 2', options: ['8', '12', '5', '2'], correctAnswer: '8' },
   { id: 'm-alg-13', subject: 'Maths', topic: 'Algebra', ageGroup: [10, 11], difficulty: Difficulty.Hard, question: 'What is the missing number? 50, 40, 30, ?, 10', options: ['20', '25', '15', '35'], correctAnswer: '20' },
   { id: 'm-alg-14', subject: 'Maths', topic: 'Algebra', ageGroup: [10, 11], difficulty: Difficulty.Hard, question: 'If 4y = 20, what is y?', options: ['5', '4', '16', '24'], correctAnswer: '5' },
   { id: 'm-alg-15', subject: 'Maths', topic: 'Algebra', ageGroup: [10, 11], difficulty: Difficulty.Hard, question: 'If a = 3, what is 2a + 5?', options: ['11', '8', '10', '13'], correctAnswer: '11' },

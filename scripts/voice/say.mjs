@@ -40,6 +40,14 @@ function schoolWords(text) {
     .replace(/(\d)\s?°\s?([NSEW])\b/g, (_, digit, way) => `${digit} degrees ${COMPASS[way]}`)
     .replace(/(\d)°(?=[ -](?:angle|turn|corner|rotation|bend|clockwise|anticlockwise))/g, '$1 degree')
     .replace(/(\d+)\s?[Ll]\b(?!['’])/g, (_, digits) => `${digits} ${digits === '1' ? 'litre' : 'litres'}`)
+    // a letter in a sum, as in a - b = 3
+    .replace(/(?<![\p{L}\d])(\d*[a-z]|\d[\d,.]*) [-–] (?=(?:\d*[a-z]|\d[\d,.]*)(?![\p{L}\d]))/gu, (found, first, at, whole) => (/[=×÷+?]/.test(whole) ? `${first} − ` : found))
+    // a sum on its own, or one to work out, as in 12-7
+    .replace(/^[\d\s,.()+−×÷–-]+$/, (all) => all.replace(/(\d\)?)\s?[-–]\s?(?=\(?\d)/g, '$1 − '))
+    .replace(/\b(what is|work out|calculate|find) (\d[\d,.]*)\s?[-–]\s?(?=\d[\d,.]*(?:[.?]|$))/gi, '$1 $2 − ')
+    // a missing part of a fraction
+    .replace(/(?:\?|□|_{2,})\s?\/\s?(\d{1,4})(?!\d)/g, (_, bottom) => { const name = PARTS[Number(bottom)]; return name ? `how many ${name[1] ?? `${name[0]}s`}` : `what number over ${number(bottom)}`; })
+    .replace(/(?<![\d/.,])(\d{1,4})\s?\/\s?(?:\?|□|_{2,})/g, (_, top) => `${number(top)} over what number`)
     // a missing number in a sum
     .replace(/=\s*(?:\?|□|_{2,})(?=\s|$|[.,;])\??/g, '= what?')
     .replace(/(^|[\s(])(?:\?|□)(?=\s*[+\-−–×÷*/=])/g, '$1what number')
@@ -63,17 +71,31 @@ function schoolWords(text) {
   return said;
 }
 
+const spelled = (word) => word.toUpperCase().split('').join(', ');
+/** "(passed, past)" and "recieve or receive" sound the same, so each word is spelled out. */
+const spellingChoices = (text) => text
+  .replace(/(?<=“[^”]*)\(([a-z’]{3,}), ([a-z’]{3,})\)/g, (_, first, second) => `${first}, spelled ${spelled(first)}, or ${second}, spelled ${spelled(second)},`)
+  .replace(/(spelling: )([a-z]{3,}) or ([a-z]{3,})\b/g, (_, start, first, second) => `${start}${spelled(first)}, or ${spelled(second)}`)
+  // letters written out in a lesson, as in i, b, l, e
+  .replace(/(?<![\p{L}’])(?:[a-z], ){2,}[a-z](?![\p{L}’])/gu, (letters) => letters.toUpperCase());
+
+/** Letters that are being taught as Roman numerals are read one at a time, not as a number. */
+const romanLetters = (text) => (/\bRoman numeral/i.test(text) || /\b[IVXLCDM]{2,} (?:is|stands? for) \d/.test(text) || /^[IVXLCDM]{2,}$/.test(text)
+  || /\b(?=[IVXLCDM]*[MCLD])(?=[IVXLCDM]{4,}\b)[IVXLCDM]+\b/.test(text)
+  ? text.replace(/\b[IVXLCDM]{2,}\b/g, (letters) => letters.split('').join(' ')) : text);
+
 /** One question, answer, explanation or line of a lesson, as the voice should say it. */
 /** The voice reads the letter A as the word "a", so "column A" sounds like "column uh". "Eigh" sounds like the letter. */
 const letterA = (text) => text
   .replace(/\b[A-Z](?: [A-Z]\b(?!-))+(?!['’])/g, (run) => run.replace(/ /g, '-').replace(/\bA\b/g, 'eigh').replace(/(?<=-)I\b/g, 'eye'))
   .replace(/(?<=[\p{L}\d] )A\b(?!['’]| [A-Z][a-z])/gu, 'eigh')
+  .replace(/\b[A-Z](?:, (?:[A-Z]|apostrophe|hyphen)\b(?!['’]))+/g, (run) => run.replace(/\bA\b/g, 'eigh'))
   .replace(/\bA(?=, [A-G]\b)|(?<=\b[A-G],? (?:and |or )?)A\b(?=[,.;]|$)|^A$|^a$/g, 'eigh');
 
 export function say(text) {
   const plain = String(text ?? '').trim();
   if (SYMBOLS[plain]) return SYMBOLS[plain];
-  return letterA(toSpeakable(schoolWords(plain))
+  return letterA(toSpeakable(romanLetters(spellingChoices(schoolWords(plain))))
     .replace(/\bC A D\b/g, 'cad')
     .replace(/\bP E G I\b/g, 'Peggy')
     .replace(/(metres?|kilometres?) times (?=\d)/g, '$1 by '));

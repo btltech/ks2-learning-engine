@@ -3,10 +3,10 @@ import type { SubjectLessons } from './types';
 const lessons: SubjectLessons = {
   3: {
     Plants: {
-      words: ['roots — hold the plant in the ground and take in water and minerals', 'stem — holds the plant up and carries water', 'pollination — when pollen moves from one flower to another', 'seed dispersal — how seeds are spread to new places'],
+      words: ['roots — hold the plant in the ground and take in water and minerals', 'stem — holds the plant up and carries water', 'pollination — when pollen moves from the male part of a flower to the female part of a flower of the same kind', 'seed dispersal — how seeds are spread to new places'],
       teach: [
         'Each part of a plant has a job. Roots take in water. The stem carries it up to the leaves. Leaves use sunlight, water and air to make food for the plant.',
-        'Flowers help the plant make seeds. Insects and wind carry pollen between flowers. After that, seeds form and are spread by wind, animals or water.',
+        'Flowers help the plant make seeds. Insects and wind carry pollen between flowers of the same kind. This is pollination. After it, the flower can make seeds, which are spread by wind, animals or water.',
         'Plants need water, light, air, minerals and room to grow. They also need to be warm enough.',
       ],
       example: ['Why does a plant droop when nobody waters it?', 'Water comes in through the roots and moves up the stem.', 'With no water, the stem and leaves are no longer firm.', 'The plant droops because its parts do not have enough water in them.'],
@@ -88,6 +88,7 @@ const lessons: SubjectLessons = {
         'Most things around us are solids, liquids or gases. Ice is a solid, water is a liquid and water vapour is a gas. All three are the same material.',
         'Heating can melt a solid or turn a liquid into a gas. Cooling can turn a gas into a liquid, or freeze a liquid.',
         'Water freezes at 0 °C and boils at 100 °C. Puddles dry up even when they are not boiling, because water evaporates from the surface. It does this faster when it is warm.',
+        'The water cycle needs both changes. The Sun warms the sea, and water evaporates. The vapour rises, cools and condenses into clouds. It falls as rain or snow, and rivers carry it back to the sea.',
       ],
       example: ['Why does the outside of a cold drinks can get wet?', 'There is water vapour in the air. It is a gas and we cannot see it.', 'The cold can cools the air that touches it.', 'The vapour condenses into drops of water on the can.'],
       practice: ['Sand can be poured. Is it a liquid? Hint: look closely at a single grain.', 'Will washing dry faster on a warm day or a cold day? Hint: think about evaporation.'],
@@ -111,20 +112,22 @@ const lessons: SubjectLessons = {
         'A simple circuit needs a cell, wires and something to power, such as a bulb. It must be a complete loop. If there is a gap, the bulb will not light.',
         'A switch makes a gap when it is open. It closes the gap when it is on.',
         'Metals are good conductors. Plastic, wood and rubber are insulators. That is why wires are metal inside and plastic outside.',
-        'Never use mains sockets for experiments. Use only small batteries, and keep water away from electricity.',
+        'Work with an adult. Use only small, low-voltage batteries, such as AA. Never use mains sockets, and keep water away from electricity.',
+        'Never join the two ends of a battery with only a wire. The wire and the battery can get very hot. Take the battery out before you change a circuit.',
       ],
-      example: ['A bulb does not light. The circuit has a cell, two wires and a bulb. What should you check?', 'Follow the loop with your finger from one end of the cell to the other.', 'Look for a gap, such as a loose wire.', 'If the loop is complete, the cell may be flat or the bulb may be broken. Swap one part at a time.'],
+      example: ['A bulb does not light. The circuit has a cell, two wires and a bulb. What should you check?', 'Follow the loop with your finger from one end of the cell to the other.', 'Look for a gap, such as a loose wire.', 'If the loop is complete, the cell may be flat or the bulb may be broken. Take the cell out first, then swap one part at a time.'],
       practice: ['Which will complete a circuit: a metal spoon, a plastic straw or a wooden stick? Hint: which one is a conductor?', 'What happens to a bulb when the switch is opened? Hint: is the loop still complete?'],
       check: 'Describe a circuit with a cell, a switch and a buzzer. Explain why the buzzer stops when the switch is opened.',
     },
   },
   5: {
     'Life cycles and reproduction': {
-      words: ['life cycle — the stages a living thing goes through', 'metamorphosis — a big change in body shape as an animal grows up', 'fertilisation — when a male cell and a female cell join', 'asexual reproduction — making new life from one parent'],
+      words: ['life cycle — the stages a living thing goes through', 'metamorphosis — a big change in body shape as an animal grows up', 'pollination — when pollen moves from the male part to the female part of a flower', 'fertilisation — when a male cell and a female cell join', 'asexual reproduction — making new life from one parent'],
       teach: [
         'All living things grow, reproduce and die. The stages are different for different groups.',
         'Most mammals give birth to live young. Birds lay eggs. Frogs and butterflies change shape completely as they grow. That is metamorphosis.',
-        'In sexual reproduction, a cell from a male and a cell from a female join. In flowering plants, this happens after pollen lands on the stigma.',
+        'In sexual reproduction, a cell from a male and a cell from a female join. This is fertilisation.',
+        'In flowering plants, pollination comes first. Pollen moves from the anther, the male part, to the stigma, the female part, of a flower of the same kind. Then a tiny tube grows down to the ovule. The male cell joins the egg cell there, and a seed begins to form.',
         'Some plants can also reproduce with one parent. A strawberry plant sends out runners that grow into new plants.',
       ],
       example: ['Compare the life cycles of a butterfly and a hen.', 'Both begin as an egg.', 'The butterfly goes from egg to caterpillar to pupa to adult. Its body changes completely.', 'The hen goes from egg to chick to adult. The chick already looks like a small bird.'],
@@ -132,11 +135,12 @@ const lessons: SubjectLessons = {
       check: 'Name one way in which the life cycles of a mammal and a bird are alike and one way in which they are different.',
     },
     'Human development': {
-      words: ['infant — a baby or very young child', 'adolescent — a young person who is growing into an adult', 'puberty — the time when a child’s body changes into an adult’s body', 'life expectancy — about how long people usually live'],
+      words: ['infant — a baby or very young child', 'adolescent — a young person who is growing into an adult', 'puberty — the time when a child’s body changes into an adult’s body', 'period — a few days each month when a little blood leaves the body through the vagina', 'life expectancy — about how long people usually live'],
       teach: [
         'Humans change all through life. We begin as babies, then become children, adolescents, adults and older adults.',
         'Babies grow very fast. They need others to feed them and keep them safe. Children learn to walk, talk, run and solve problems.',
-        'During puberty, bodies change and feelings can be strong. It starts at different ages for different people, and that is normal. A trusted adult can answer questions.',
+        'During puberty, everyone grows taller, sweats more and grows hair under the arms and around the private parts. Many people get spots. Girls’ breasts develop, and their periods start. Boys’ voices get deeper.',
+        'Feelings can be strong too. Puberty often starts between 8 and 14. Every age in that range is normal. A trusted adult or a school nurse can answer questions.',
         'As people grow old, hair may turn grey, skin may wrinkle and joints may become stiff. Many older people stay active and keep on learning.',
       ],
       example: ['Here are some heights: 50 cm at birth, 75 cm at age 1 and 86 cm at age 2. When is growth fastest?', 'In the first year: 75 − 50 = 25 cm.', 'In the second year: 86 − 75 = 11 cm.', 'Growth is fastest in the first year.'],
@@ -233,6 +237,7 @@ const lessons: SubjectLessons = {
       teach: [
         'We draw circuits with symbols, so that anyone can read them. A bulb is a circle with a cross in it. A switch is a line with a gap.',
         'More cells give a higher voltage. Bulbs get brighter and buzzers get louder.',
+        'Work with an adult and use only low-voltage batteries, never the mains. Take the battery out before you change a circuit, and never join its two ends with only a wire.',
         'Adding more bulbs to a series circuit makes every bulb dimmer.',
         'If one bulb in a series circuit breaks, they all go out, because the loop is no longer complete. Too high a voltage can break a component.',
       ],

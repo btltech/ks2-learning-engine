@@ -20,6 +20,8 @@ import { getReviewedLanguageQuestions, getReviewedLanguageVocabulary } from '../
 import { getYorubaAudioEntries, type YorubaAudioEntry } from '../services/yorubaAudio';
 import { getYorubaLessonEntries } from '../services/yorubaLessonContent';
 
+const MusicNotation = lazy(() => import('./MusicNotation'));
+
 // Loaded with the lesson, so the list of activities is not part of the first download.
 const LessonActivity = lazy(async () => {
   const [{ PracticalActivity }, { getPracticalTask }] = await Promise.all([
@@ -321,6 +323,7 @@ const LessonView: React.FC<LessonViewProps> = ({ subject, topic, difficulty, stu
           <>
             <div className="sunny-lesson-copy prose max-w-none text-lg text-gray-700 leading-relaxed">
               <Markdown content={lesson} />
+              {subject === 'Music' && <Suspense fallback={null}><MusicNotation topic={topic} /></Suspense>}
             </div>
             {subject === 'Yoruba' && (
               <p className="mt-5 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-semibold text-emerald-900">

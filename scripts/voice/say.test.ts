@@ -25,6 +25,16 @@ describe('words for the recorded voice', () => {
     ['8 + 6 × (5 – 3)', '8 plus 6 times (5 minus 3)'],
     ['5–3=2', '5 minus 3 equals 2'],
     ['8-2=6', '8 minus 2 equals 6'],
+    ['12-7', '12 minus 7'],
+    ['What is 12–7?', 'What is 12 minus 7?'],
+    ['How many pairs fit a - b = 3?', 'How many pairs fit a minus b equals 3?'],
+    ['Fill in the missing number: 1/3 = ?/12.', 'Fill in the missing number: one third equals how many twelfths.'],
+    ['3/? = 1/4', 'three over what number equals one quarter'],
+    ['“They left (there, their) bags.”', '“They left there, spelled T, H, E, R, E, or their, spelled T, H, E, I, R, bags.”'],
+    ['Choose the right spelling: recieve or receive.', 'Choose the right spelling: R, E, C, I, E, V, E, or R, E, C, E, I, V, E.'],
+    ['hear: H, E, A, R', 'hear: H, E, eigh, R'],
+    ['MCMXCIX', 'M-C-M-X-C-eye-X'],
+    ['IX is 9.', 'I-X is 9.'],
     ['The war lasted from 1939–1945.', 'The war lasted from 1939 to 1945.'],
   ])('%s', (written, said) => { expect(say(written)).toBe(said); });
 

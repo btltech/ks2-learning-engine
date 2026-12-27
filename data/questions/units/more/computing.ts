@@ -90,7 +90,7 @@ export const computingMoreQuestions: UnitQuestionSet = {
     ['In “if raining then take umbrella”, what is the condition?', 'raining', 'take', 'umbrella', 'then', 'The condition is the thing that can be true or false.'],
     ['lives = 3. Then: change lives by −1. What is lives now?', '2', '4', '3', '−1', 'Changing by −1 takes one away.'],
     ['What does “else” mean in a program?', 'What to do if the condition is false', 'What to do when the program has ended', 'Stop the program', 'Repeat the last step', 'The program follows either the “if” part or the “else” part.'],
-    ['name = “Sam”. What does say “Hello” + name show?', 'Hello Sam, with or without a space', 'Hello name', 'Sam only', 'Hello Hello', 'The program swaps the variable’s name for the value it holds.'],
+    ['The variable called name holds “Sam”. A program says “Hello”, then a space, then name. What does it show?', 'Hello Sam', 'Hello name', 'Hello', 'Sam Hello', 'The program swaps the variable’s name for the value it holds.'],
     ['if age > 10 then say “Yes” else say “No”. The age is 10. What does it say?', 'No', 'Yes', 'Nothing', '10', '10 is not greater than 10, so the “else” part runs.'],
     ['What happens to the old value when you set a variable to a new one?', 'It is replaced', 'It is added on', 'It is saved next to it', 'It moves to another program', 'A variable holds one value at a time.'],
     ['Which condition checks whether a player has run out of lives?', 'lives = 0', 'lives > 3', 'score = 0', 'lives + 1', 'The game is over when no lives are left.'],

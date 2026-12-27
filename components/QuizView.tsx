@@ -11,6 +11,7 @@ import { offlineManager } from '../services/offlineManager';
 import LoadingSpinner from './LoadingSpinner';
 import { Skeleton } from './Skeleton';
 import { useTTSEnhanced } from '../hooks/useTTSEnhanced';
+import { spokenAnswer } from '../utils/spokenAnswers';
 import { useGameSounds } from '../hooks/useGameSounds';
 import { useVoiceInput } from '../hooks/useVoiceInput';
 import type { VoiceCommand } from '../utils/voiceCommands';
@@ -50,8 +51,8 @@ const QuizView: React.FC<QuizViewProps> = ({ subject, topic, difficulty, student
   const readQuestion = useCallback((question: QuizQuestion) => {
     const answersToChoose = !isLanguageSubject && question.questionType !== QuestionType.TrueFalse
       && (!question.questionType || question.questionType === QuestionType.MultipleChoice || question.questionType === QuestionType.Ordering);
-    void speak([question.question, ...(answersToChoose ? question.options : [])], { recorded: true });
-  }, [isLanguageSubject, speak]);
+    void speak([question.question, ...(answersToChoose ? question.options.map((option) => spokenAnswer(subject, question, String(option))) : [])], { recorded: true });
+  }, [isLanguageSubject, speak, subject]);
 
   const [questions, setQuestions] = useState<QuizQuestion[]>([]);
   const [loading, setLoading] = useState(true);

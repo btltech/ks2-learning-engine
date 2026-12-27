@@ -19,6 +19,8 @@ export const psheMoreQuestions: UnitQuestionSet = {
     ['You and a friend have fallen out. What might help first?', 'Take time to calm down, then talk', 'Ask everyone to take sides', 'Write something unkind', 'Never speak again', 'It is easier to listen when both of you are calm.'],
     ['Someone in your group makes fun of a child’s lunch. What could you do?', 'Say that it is not kind', 'Join in', 'Laugh quietly', 'Film it', 'Speaking up kindly, or getting an adult, helps the other child.'],
     ['Which friend is putting pressure on you?', '“Do it or I won’t be your friend.”', '“Would you like to try?”', '“It’s fine if you don’t want to.”', '“Shall we ask your mum?”', 'A good friend does not use friendship as a threat.'],
+    ['A group calls the same child unkind names every day. What is this?', 'Bullying', 'A joke', 'A game', 'Good manners', 'Bullying is unkind behaviour that keeps happening and is meant to hurt. Tell a trusted adult.'],
+    ['You are being bullied. What should you do?', 'Tell a trusted adult', 'Keep it secret', 'Bully someone else', 'Blame yourself', 'Bullying is never your fault, and adults can help to stop it.'],
   ],
   'Understanding emotions': [
     ['Which feeling might you have on your birthday?', 'Excited', 'Furious', 'Lonely', 'Jealous', 'Many people feel excited, but it is fine to feel other things too.'],
@@ -69,6 +71,8 @@ export const psheMoreQuestions: UnitQuestionSet = {
     ['Your friend’s grandparent has died. What is a kind thing to do?', 'Say “I’m sorry” and be there for them', 'Tell them to cheer up', 'Avoid them', 'Ask for the details in front of everyone', 'People grieve in different ways, so let your friend lead.'],
     ['Your friend has two mums and someone says that is not a real family. What could you say?', '“It is a real family, because they love each other.”', '“You are right.”', '“Let’s laugh.”', '“I will tell you more secrets.”', 'A family is about care, not about who is in it.'],
     ['What should you do if the first adult you tell does not help?', 'Tell another trusted adult', 'Give up', 'Decide that it does not matter', 'Wait until you are grown up', 'Keep telling until somebody listens and takes action.'],
+    ['Who decides if you want a hug?', 'You do', 'The person who asks', 'The oldest person there', 'Nobody', 'Your body belongs to you, so you can always say no to a hug.'],
+    ['An adult asks you to keep a secret that makes you feel worried. What should you do?', 'Tell a trusted adult', 'Keep the secret', 'Wait until you are older', 'Ask for a present', 'A safe adult will never be cross with you for telling. It is not your fault.'],
   ],
   'Conflict and repair': [
     ['What is a conflict?', 'A disagreement or argument', 'A type of game', 'A kind of party', 'A promise between two friends', 'Conflicts happen in most friendships and can often be solved.'],
@@ -139,6 +143,12 @@ export const psheMoreQuestions: UnitQuestionSet = {
     ['Which thought shows a growth mindset?', '“I can’t do it yet.”', '“I will never do it.”', '“I am just bad at it.”', '“Only clever people can.”', 'The word “yet” reminds you that practice helps you to improve.'],
     ['What should you do if a friend tells you that they want to hurt themselves?', 'Tell a trusted adult straight away', 'Keep it secret', 'Say that they are joking', 'Wait a week', 'Keeping your friend safe matters more than keeping a secret.'],
     ['Which plan is the most likely to improve your sleep?', 'The same bedtime each night and no screens in bed', 'A later bedtime each day', 'A fizzy drink before bed', 'A film in bed until you nod off', 'Your body likes a regular pattern.'],
+    ['A friend offers you a vape. What is the safest choice?', 'Say no and walk away', 'Try it once', 'Keep it for later', 'Give it to someone younger', 'Vapes can contain nicotine, which is hard to stop using. It is against the law to sell them to children.'],
+    ['Who should give you medicine?', 'A parent, a carer or another adult you trust', 'A friend at school', 'A younger brother or sister', 'Someone you met online', 'The wrong medicine, or too much of it, can make you very ill.'],
+    ['You ring 999. What should you tell them first?', 'Where you are and what has happened', 'What you had for lunch', 'Your favourite colour', 'Your password', 'Help can only reach you if the emergency team know where to go.'],
+    ['Your friend has a cut that is bleeding a lot. What helps while you get an adult?', 'Press firmly on the cut with a clean cloth', 'Blow on it', 'Rub soil on it', 'Leave it alone', 'Pressing firmly helps to slow the bleeding.'],
+    ['A fire starts at home. What should you do?', 'Get out, stay out and call 999', 'Hide under a bed', 'Go back for your toys', 'Open all the windows', 'Smoke can harm you very quickly, so never go back inside.'],
+    ['Why should you never pick up a firework from the ground?', 'It could still go off', 'It is always wet', 'It is too heavy', 'It belongs to the birds', 'A firework that looks finished can still burn you badly. Tell an adult.'],
   ],
   'Media and influence': [
     ['What is an advert trying to do?', 'Persuade you to buy or do something', 'Give you both sides of a story', 'Tell you the time', 'Give you a present', 'Adverts can be on television, posters, websites and in games.'],
@@ -219,5 +229,9 @@ export const psheMoreQuestions: UnitQuestionSet = {
     ['Which is a realistic hope for the first week?', 'I will learn my way around and talk to some new people', 'I will be in the top group for every single subject', 'I will never get lost', 'I will have no worries', 'Give yourself time to settle in.'],
     ['How can past changes help you now?', 'You can remember what helped you before', 'They show that nothing should change', 'They mean that you will fail', 'They make you older', 'You have coped with changes before, such as starting a new class.'],
     ['When should you ask for extra support with moving school?', 'Whenever worries affect your sleep, eating or enjoyment', 'Only after one full year', 'Never, as it is babyish', 'Only when you have tried to hide it for a long time', 'Asking early often makes things easier to sort out.'],
+    ['Where is the safest place to cross a busy road?', 'At a pedestrian crossing', 'Between parked cars', 'On a bend', 'At the top of a hill', 'Drivers expect people at a crossing, and you can see each other clearly.'],
+    ['Why should you put your phone away before you cross a road?', 'So you can look and listen for traffic', 'To save the battery', 'Because phones are heavy', 'So it stays dry', 'A phone can take your attention away from the road.'],
+    ['Your ball rolls onto a railway line. What should you do?', 'Stay off the line and tell an adult', 'Run and grab it', 'Climb over the fence', 'Wait for a gap between trains', 'Trains are fast and can be very quiet. Never go onto the line.'],
+    ['A friend falls into deep water. What should you do first?', 'Shout for help and call 999', 'Jump in after them', 'Go home', 'Film it', 'Cold water can make even strong swimmers struggle. Stay on land and get help.'],
   ],
 };

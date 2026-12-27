@@ -52,7 +52,7 @@ export const englishUnitQuestions: UnitQuestionSet = {
     ['“The market was bustling with shoppers and shouting sellers.” What does “bustling” mean?', 'busy and noisy', 'quiet and empty', 'dark and cold', 'small and neat', 'Shoppers and shouting sellers show that it was busy and noisy.'],
   ],
   'Authorial choices': [
-    ['“The wind whispered through the trees.” Which technique has the writer used?', 'Personification', 'Alliteration', 'Rhyme', 'A list', 'The wind is given a human action: whispering.'],
+    ['“The wind whispered through the trees.” Which technique has the writer used?', 'Personification', 'Simile', 'Rhyme', 'A list', 'The wind is given a human action: whispering.'],
     ['“Slowly. Silently. The door opened.” Why has the writer used such short sentences?', 'To build suspense', 'To save space', 'To give a list of facts', 'To make the reader laugh', 'They slow the reader down and make each moment feel tense.'],
     ['Why might a writer end a chapter with “Then she heard footsteps behind her”?', 'To make you want to read on', 'To finish the story', 'To explain a word', 'To describe the weather', 'This is called a cliffhanger.'],
     ['Why does a leaflet use sub-headings and bullet points?', 'So that readers can find facts quickly', 'To make the story scary', 'To hide the main idea', 'To make it rhyme', 'The layout is chosen to suit the purpose.'],
@@ -208,11 +208,11 @@ export const scienceUnitQuestions: UnitQuestionSet = {
   ],
   'Life cycles and reproduction': [
     ['What is the correct order for a butterfly?', 'egg, caterpillar, pupa, adult', 'egg, pupa, caterpillar, adult', 'caterpillar, egg, adult, pupa', 'pupa, egg, caterpillar, adult', 'This complete change of shape is called metamorphosis.'],
-    ['What is pollination?', 'Pollen moving to the female part of a flower', 'A seed starting to grow', 'Leaves falling in autumn', 'Roots taking in water', 'Insects, birds or the wind can move the pollen.'],
+    ['What is pollination?', 'Pollen moving from the male part to the female part of a flower', 'A seed starting to grow', 'Leaves falling in autumn', 'Roots taking in water', 'Insects, birds or the wind can carry it from the anther to the stigma of a flower of the same kind.'],
     ['How can a strawberry plant make new plants without seeds?', 'It grows runners', 'It lays eggs', 'It makes pollen from its leaves', 'It sheds its roots', 'The runners grow roots and become new plants. This is asexual reproduction.'],
     ['Which animals give birth to live young that drink milk?', 'Most mammals', 'Most birds', 'Most insects', 'Most fish', 'The platypus and echidnas are unusual mammals because they lay eggs.'],
     ['How is a frog’s life cycle different from a bird’s?', 'A frog changes shape as it grows up', 'A frog does not start as an egg', 'A bird begins as a tadpole', 'A bird never lays eggs', 'Tadpoles live in water and breathe with gills before becoming frogs.'],
-    ['What does fertilisation mean?', 'A male cell joins with a female cell', 'A plant is given more water', 'A seed is carried by the wind', 'An egg hatches', 'It is the start of a new living thing in sexual reproduction.'],
+    ['What does fertilisation mean?', 'A male cell joins with a female cell', 'A plant is given more water', 'A seed is carried by the wind', 'An egg hatches', 'In a flowering plant, this happens after pollination, inside the ovule. The ovule then becomes a seed.'],
   ],
   'Electricity and circuits': [
     ['You add another cell to a circuit. What happens to the bulb?', 'It gets brighter', 'It gets dimmer', 'It turns blue', 'Nothing changes', 'More cells give a higher voltage, which pushes more current through the bulb.'],

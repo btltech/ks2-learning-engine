@@ -8,9 +8,10 @@ import type { BankQuestion } from '../types';
  */
 const UNIT_FOCUS: Record<string, RegExp> = {
   // Maths
-  'Maths|Factors, multiples and primes': /\b(factors?|multiples?|primes?|squared?|cubed?|composite)\b|[²³]/i,
+  'Maths|Factors, multiples and primes': /\b(factors?|multiples?|primes?|squared?|cubed?|cube number|composite)\b|[²³]/i,
   'Maths|Angles and transformations': /\b(angles?|degrees|acute|obtuse|reflex|right angle|reflect\w*|translat\w*|rotat\w*|protractor|straight line)\b|°/i,
   'Maths|Shape and angles': /\b(angles?|sides?|faces?|edges?|vert\w+|corners?|triang\w+|squares?|rectang\w+|pentagon|hexagon|octagon|cube|cuboid|sphere|cylinder|cone|pyramid|prism|parallel|perpendicular|polygon|shapes?|quadrilateral)\b/i,
+  'Maths|Angles and classifying shapes': /\b(angles?|acute|obtuse|triang\w+|isosceles|scalene|equilateral|quadrilaterals?|parallel\w*|rhombus|trapezium|kite)\b/i,
   'Maths|Perimeter, area and measures': /\b(perimeter|area|convert|kilomet\w+|cm|centimet\w+|met(re|er)s?|km|mm|grams?|kg|kilogram\w*|lit(re|er)s?|ml|millilit\w+|hours?|minutes?|24-hour|clock|£|pounds?|pence)\b/i,
   'Maths|Measurement and volume': /\b(volume|capacity|area|cubic|convert|cm³|lit(re|er)s?|millilit\w+|ml|kilomet\w+|km|perimeter|inch\w*|miles?|pounds?|kg|kilogram\w*|cuboid|square cent\w+)\b/i,
 

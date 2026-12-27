@@ -27,14 +27,15 @@ const lessons: SubjectLessons = {
       check: 'You have ten straws and some tape. How would you build a tower that does not fall over? Give two reasons for your design.',
     },
     'Food and nutrition': {
-      words: ['balanced diet — eating the right mix of foods', 'hygiene — keeping clean, to stay healthy', 'ingredient — one of the foods in a recipe', 'allergy — when a food or something else makes a person ill'],
+      words: ['balanced diet — eating the right mix of foods', 'hygiene — keeping clean, to stay healthy', 'ingredient — one of the foods in a recipe', 'allergy — when the body’s defences react to something that is safe for most people, such as nuts or milk'],
       teach: [
         'Different foods do different jobs. A balanced diet has plenty of fruit and vegetables, some starchy foods such as bread or potatoes, some protein, and some dairy or other foods with calcium.',
         'Before you cook, wash your hands, tie back long hair and clean the table. Wash fruit and vegetables too.',
-        'Always ask about allergies before you share food.',
+        'Before you share food, ask about allergies and check the labels with an adult. On packets, foods that often cause allergies stand out in the list. They include milk, eggs, nuts, fish and wheat.',
+        'Use clean tools, so that one food does not touch another. A reaction can be serious. If someone swells up or struggles to breathe, get an adult and call 999.',
         'Use knives only with an adult. Keep your fingers curled in, like a claw, to protect them.',
       ],
-      example: ['Make a healthy sandwich.', 'Starchy food: wholemeal bread.', 'Protein: egg, cheese or hummus. Vegetables: grated carrot and lettuce.', 'Check: nobody eating it is allergic to the ingredients. Then wash your hands and begin.'],
+      example: ['Make a healthy sandwich.', 'Starchy food: wholemeal bread.', 'Protein: egg, cheese or hummus. Vegetables: grated carrot and lettuce.', 'Check: read the labels and ask about allergies. Then wash your hands and begin.'],
       practice: ['A lunch has crisps, a biscuit and a sausage roll. What would you swap to balance it? Hint: which food group is missing?', 'Why should you use a clean knife after cutting raw meat? Hint: what might spread?'],
       check: 'Design a fruit salad with three fruits. Write the steps in order, with two hygiene rules.',
     },
@@ -103,12 +104,12 @@ const lessons: SubjectLessons = {
       check: 'Design a moving toy with a cam or gears. Describe the input, the mechanism and the output.',
     },
     'Food seasonality': {
-      words: ['seasonal — ready to eat at a certain time of year', 'savoury — not sweet', 'food miles — how far food travels to reach you', 'cross-contamination — when germs spread from one food to another'],
+      words: ['seasonal — ready to eat at a certain time of year', 'savoury — not sweet', 'food miles — how far food travels to reach you', 'cross-contamination — when germs, or traces of a food that causes allergies, get from one food to another'],
       teach: [
         'In the UK, strawberries are ripe in summer, and parsnips are ready in autumn and winter. Food that is in season can be fresher and cheaper.',
         'Some food is grown in warm countries or in heated greenhouses, so that shops can sell it all year.',
         'When you cook, work safely with an adult. Wash your hands, keep raw meat away from other food and check that hot food is hot all the way through.',
-        'Always check for allergies. Taste as you go, with a clean spoon each time.',
+        'Ask about allergies, read every label with an adult and use clean boards and tools. Taste as you go, with a clean spoon each time.',
       ],
       example: ['Plan a savoury dish for October in the UK.', 'In season: pumpkin, leeks, carrots and potatoes.', 'Dish: pumpkin and carrot soup, with bread.', 'Steps: wash and chop with an adult, cook gently in stock until soft, blend with care and serve hot.'],
       practice: ['Which would you expect to find growing outdoors in the UK in January: tomatoes or kale? Hint: which one can stand the cold?', 'You chop raw chicken and then want to chop lettuce. What must you do first? Hint: think of the board, the knife and your hands.'],

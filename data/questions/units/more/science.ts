@@ -9,7 +9,7 @@ export const scienceMoreQuestions: UnitQuestionSet = {
     ['How do seeds with wings, such as sycamore seeds, usually travel?', 'On the wind', 'Inside animals', 'By rolling', 'Through the soil', 'The wings make the seeds spin, so the wind can carry them away.'],
     ['Why is it useful for seeds to land far from the parent plant?', 'They do not have to share its light and water', 'They grow into a different plant', 'They need colder soil', 'They do not need any water', 'Plants that grow close together compete for light, water and space.'],
     ['You want to test whether plants need water. What should you change?', 'Only the amount of water', 'The water and the light', 'The type of plant', 'Everything', 'In a fair test, change one thing and keep everything else the same.'],
-    ['What happens after a flower has been pollinated?', 'It can make seeds', 'It turns into a root', 'It grows a new stem', 'It opens its petals for the first time', 'Pollination leads to seeds forming, often inside a fruit.'],
+    ['What happens after a flower has been pollinated?', 'It can make seeds', 'It turns into a root', 'It grows a new stem', 'It opens its petals for the first time', 'Pollination comes first. Then fertilisation happens, and seeds begin to form.'],
     ['What do green leaves need so that they can make food for the plant?', 'Sunlight, water and air', 'Soil, stones and shade', 'Sugar, milk and warmth', 'Worms, bees and seeds', 'Leaves use light, water and carbon dioxide from the air to make food.'],
     ['A gardener pulls up a seedling and most of its roots snap off. Why might it wilt?', 'It cannot take in enough water', 'It has too much sunlight', 'Its petals have closed up', 'It cannot make any seeds', 'Roots take in water, so with fewer roots the plant dries out.'],
     ['What do bees often carry from one flower to another?', 'Pollen', 'Petals', 'Roots', 'Soil', 'Pollen sticks to a bee’s body and rubs off on the next flower.'],
@@ -103,6 +103,7 @@ export const scienceMoreQuestions: UnitQuestionSet = {
     ['Water drops form on the outside of a cold glass. Where do they come from?', 'Water vapour in the air', 'Water leaking through the glass', 'The ice melting outside', 'The table', 'Water vapour cools on the glass and condenses into liquid.'],
     ['Which part of the water cycle makes clouds?', 'Condensation', 'Melting', 'Freezing of the sea', 'Digestion', 'Water vapour cools high in the air and turns into tiny drops.'],
     ['Two wet cloths are the same. One is spread out and one is in a ball. Which dries first?', 'The spread-out one', 'The one in a ball', 'Both at the same time', 'Neither', 'More of its surface touches the air, so the water evaporates faster.'],
+    ['In the water cycle, what happens when water vapour cools?', 'It condenses', 'It evaporates', 'It melts', 'It boils', 'Tiny drops of water form and make clouds.'],
   ],
   'Sound': [
     ['What must happen for a sound to be made?', 'Something must vibrate', 'Something must shine', 'Something must melt', 'Something must grow', 'Vibrations travel through the air to your ears.'],
@@ -123,6 +124,8 @@ export const scienceMoreQuestions: UnitQuestionSet = {
     ['Which is the safest thing to do near electricity?', 'Keep water away from sockets', 'Push a pencil into a socket', 'Use a wire with bare metal showing', 'Fly a kite near power lines', 'Water can carry electricity and give you a serious shock.'],
     ['You put different objects into a gap in a circuit. The bulb lights with a coin but not with a rubber. What have you found out?', 'The coin conducts electricity', 'The rubber is a battery', 'The coin is magnetic', 'The bulb is broken', 'Electricity can flow through the coin but not through the rubber.'],
     ['What happens if a circuit has a bulb and wires but no cell?', 'The bulb will not light', 'The bulb will be very bright', 'The bulb will flash', 'The wires will melt', 'The cell gives the push that makes the electricity flow.'],
+    ['Why must you never join the two ends of a battery with only a wire?', 'It can get very hot', 'It makes the battery heavier', 'It turns the wire into plastic', 'It makes a very quiet sound', 'Always have a component, such as a bulb, in the circuit.'],
+    ['What should you do before you change a circuit?', 'Take the battery out', 'Wet your hands', 'Add a mains plug', 'Join the ends of the battery', 'Work with an adult, and use only small batteries.'],
   ],
   'Life cycles and reproduction': [
     ['What are the young of a frog called?', 'Tadpoles', 'Kittens', 'Larks', 'Cubs', 'Tadpoles hatch from frogspawn and live in water.'],
@@ -146,6 +149,8 @@ export const scienceMoreQuestions: UnitQuestionSet = {
     ['A bird has two eggs. Both parents are brown but one chick is lighter. Why might this be?', 'Each chick gets a different mix from its parents', 'The eggs were painted', 'The chick is a different animal', 'The nest was too warm', 'In sexual reproduction, the young are similar to their parents but not identical.'],
     ['Which part of a flower turns into the fruit after fertilisation?', 'The ovary', 'The petal', 'The stem', 'The anther', 'The ovary swells into a fruit, with the seeds inside it.'],
     ['Which two animals both go through a pupa stage?', 'A butterfly and a ladybird', 'A frog and a newt', 'A hen and a duck', 'A grasshopper and a cat', 'Butterflies and ladybirds are insects that change completely inside a pupa.'],
+    ['Which happens first when a flowering plant makes seeds?', 'Pollination', 'Fertilisation', 'Seed dispersal', 'Germination', 'Pollen must reach the stigma before a male cell can join an egg cell.'],
+    ['Where does fertilisation happen in a flowering plant?', 'Inside the ovule', 'On a petal', 'In the roots', 'On a leaf', 'The ovule then becomes a seed.'],
   ],
   'Human development': [
     ['What do we call a baby in its first month of life?', 'A newborn', 'A toddler', 'A teenager', 'An adult', 'Newborn babies need help with everything.'],
@@ -167,6 +172,9 @@ export const scienceMoreQuestions: UnitQuestionSet = {
     ['Which skill do most children learn first?', 'Smiling', 'Writing', 'Riding a bicycle', 'Reading', 'Many babies begin to smile at people at around six weeks old.'],
     ['At what stage is a person’s body fully grown?', 'Adulthood', 'Babyhood', 'Early childhood', 'Infancy', 'Most people stop getting taller in their late teens.'],
     ['What is life expectancy?', 'How long people live on average', 'How tall people become', 'How many children people have', 'How fast people grow', 'It is different from country to country.'],
+    ['Which change happens to girls during puberty?', 'Their periods start', 'Their voices get much deeper', 'Their bones get softer', 'They stop sweating', 'Periods are a normal and healthy part of growing up.'],
+    ['Which change happens to most boys during puberty?', 'Their voices get deeper', 'Their periods start', 'They get shorter', 'Their milk teeth grow back', 'The voice may wobble for a while as it changes.'],
+    ['Why is it important to wash every day during puberty?', 'People sweat more', 'Water makes people taller', 'It stops hair from growing', 'It makes puberty faster', 'Washing and clean clothes help you to feel fresh.'],
   ],
   'Properties and changes of materials': [
     ['Which material would keep a drink hot the longest?', 'A thick foam cup', 'A thin metal cup', 'A paper cup', 'A thin glass', 'Foam is a good thermal insulator, so heat passes through it slowly.'],

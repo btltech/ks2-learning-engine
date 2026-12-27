@@ -51,6 +51,7 @@ export const dtMoreQuestions: UnitQuestionSet = {
     ['Why is it a good idea to eat fruit and vegetables of different colours?', 'They give you different vitamins', 'They all taste the same', 'They never need washing', 'They contain a lot of fat', 'Different fruits and vegetables contain different vitamins and minerals.'],
     ['What is the “claw” grip used for?', 'Keeping your fingertips safe as you cut', 'Stirring a hot sauce in a pan', 'Opening the oven door', 'Carrying a heavy bowl', 'You tuck your fingertips in and use your knuckles to guide the knife.'],
     ['Which drink is best when you are thirsty?', 'Water', 'Cola', 'A milkshake', 'Sweet squash', 'Water keeps you hydrated and has no sugar in it.'],
+    ['How can you find out whether a packet of biscuits contains nuts?', 'Read the ingredients label', 'Look at the picture', 'Smell the packet', 'Taste one', 'Foods that often cause allergies must stand out in the list.'],
   ],
   'Mechanisms': [
     ['Which of these has a hinge?', 'A door', 'A plate', 'A book on a shelf', 'A pencil', 'A hinge lets the door swing open and shut.'],

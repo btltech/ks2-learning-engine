@@ -15,14 +15,15 @@ describe('fixed lessons', () => {
       const text = await getReviewedLesson(unit.subject, unit.title, unit.age);
       if (!text) missing.push(`${unit.subject} Y${unit.yearGroup} ${unit.title}`);
       else {
-        // The curriculum's own term "sexual reproduction" is right for Year 5 plants and animals.
-        const issues = validateGeneratedLessonContent(text).issues.filter((issue) => unit.title !== 'Life cycles and reproduction' || !issue.endsWith('"sexual"'));
+        // The filter is for AI writing. These curriculum words are right in checked Year 5 science.
+        const allowed: Record<string, string> = { 'Life cycles and reproduction': '"sexual"', 'Human development': '"breasts"' };
+        const issues = validateGeneratedLessonContent(text).issues.filter((issue) => !allowed[unit.title] || !issue.endsWith(allowed[unit.title]));
         expect(issues, unit.title).toEqual([]);
         expect(text).toContain(unit.objective);
         seen.add(text);
       }
     }
-    expect(units).toHaveLength(176);
+    expect(units).toHaveLength(177);
     expect(missing).toEqual([]);
     expect(seen.size).toBe(units.length);
   });
