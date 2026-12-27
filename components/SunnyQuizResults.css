@@ -188,3 +188,7 @@ body:has(.sunny-quiz,.sunny-results) { background: #FFF9EC radial-gradient(#F3E3
 .sunny-quiz-submit .sunny-quiz-explain { width: auto; border: 3px solid #172033; border-radius: 18px; background: #fff; color: #172033; font-family: 'Fredoka',sans-serif; font-weight: 600; }
 :is(.high-contrast,.sunny-high-contrast) .sunny-quiz-submit .sunny-quiz-explain { background: var(--bg-primary,#000); color: var(--text-primary,#fff); border-color: currentColor; }
 @media (max-width: 639px) { .sunny-quiz-submit button:first-child { flex: 1 1 60%; width: auto; } .sunny-quiz-submit .sunny-quiz-explain { padding-inline: 16px; } }
+
+.sunny-results .sunny-explanation-listen { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 8px 14px; }
+.sunny-results-greeting .sunny-explanation-listen { margin-top: 12px; }
+@media (max-width: 479px) { .sunny-worth-review li > div:has(> .sunny-explanation-listen) { flex-direction: column; } }

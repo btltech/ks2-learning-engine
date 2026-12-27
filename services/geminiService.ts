@@ -21,7 +21,7 @@ import { getReviewedLesson } from '../data/reviewedLessons';
 import { getReviewedQuestions } from '../data/reviewedQuestions';
 import { getReviewedLanguageLesson, getReviewedLanguageQuestions } from '../data/reviewedLanguageContent';
 import { getYorubaAudioEntries } from './yorubaAudio';
-import { getYorubaLessonEntries } from './yorubaLessonContent';
+import { getYorubaLessonEntries, shareMeaning } from './yorubaLessonContent';
 import {
   LESSON_MODEL,
   LESSON_PROMPT_VERSION,
@@ -144,7 +144,7 @@ const enrichYorubaLesson = async (_lesson: string, topic: string): Promise<strin
   ].join('\n');
 };
 
-const buildYorubaPackQuestions = (
+export const buildYorubaPackQuestions = (
   topic: string,
   age: number,
   difficulty: Difficulty,
@@ -155,9 +155,11 @@ const buildYorubaPackQuestions = (
     const distractors = ordered
       .slice(index + 1)
       .concat(ordered.slice(0, index))
+      .filter((candidate) => candidate.text !== entry.text && !shareMeaning(candidate.english, entry.english))
       .map((candidate) => candidate.text)
-      .filter((candidate) => candidate !== entry.text)
       .slice(0, 3);
+    // Move the right answer around, or it would always be the first one.
+    const position = index % (distractors.length + 1);
     return {
       id: `r2-yoruba-${entry.hash}`,
       subject: 'Yoruba',
@@ -165,7 +167,7 @@ const buildYorubaPackQuestions = (
       ageGroup: [age],
       difficulty,
       question: `Which Yoruba phrase means “${entry.english || 'this meaning'}”?`,
-      options: [entry.text, ...distractors],
+      options: [...distractors.slice(0, position), entry.text, ...distractors.slice(position)],
       correctAnswer: entry.text,
       explanation: `${entry.text} means “${entry.english || 'this phrase'}”.`,
       questionType: QType.MultipleChoice,

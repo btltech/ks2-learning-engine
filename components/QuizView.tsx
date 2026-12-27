@@ -12,7 +12,8 @@ import LoadingSpinner from './LoadingSpinner';
 import { Skeleton } from './Skeleton';
 import { useTTSEnhanced } from '../hooks/useTTSEnhanced';
 import { useGameSounds } from '../hooks/useGameSounds';
-import { useVoiceInput, parseAnswerOption } from '../hooks/useVoiceInput';
+import { useVoiceInput } from '../hooks/useVoiceInput';
+import type { VoiceCommand } from '../utils/voiceCommands';
 import { SpeakerWaveIcon, StopIcon, LightBulbIcon, MicrophoneIcon } from '@heroicons/react/24/solid';
 import { DrawingCanvas } from './DrawingCanvas';
 import { MatchingQuestion } from './MatchingQuestion';
@@ -82,7 +83,6 @@ const QuizView: React.FC<QuizViewProps> = ({ subject, topic, difficulty, student
   const nextHandlerRef = useRef<() => void>(() => undefined);
   const hintHandlerRef = useRef<() => void>(() => undefined);
   const questionTimesRef = useRef<number[]>([]);
-  const lastProcessedTranscript = useRef<string>('');
   const fillInBlankInputRef = useRef<HTMLInputElement>(null);
   const questionHeadingRef = useRef<HTMLHeadingElement>(null);
 
@@ -91,7 +91,7 @@ const QuizView: React.FC<QuizViewProps> = ({ subject, topic, difficulty, student
   }, [loading, currentQuestionIndex]);
 
   // Voice input for hands-free quiz answering
-  const handleVoiceCommand = useCallback((command: string) => {
+  const handleVoiceCommand = useCallback((command: VoiceCommand) => {
     const currentQuestion = questions[currentQuestionIndex];
     if (!currentQuestion) return;
 
@@ -115,41 +115,34 @@ const QuizView: React.FC<QuizViewProps> = ({ subject, topic, difficulty, student
 
   const {
     isListening,
-    transcript,
     interimTranscript,
     isSupported: voiceSupported,
     startListening,
-    stopListening
+    stopListening,
+    discardListening
   } = useVoiceInput({
     language: 'en-GB',
     onCommand: handleVoiceCommand
   });
 
-  // Process voice transcript for direct answer selection
+  // The microphone would hear the voice reading the question and take its words as an answer.
   useEffect(() => {
-    // Prevent processing the same transcript twice
-    if (transcript && transcript !== lastProcessedTranscript.current) {
-      lastProcessedTranscript.current = transcript;
-      if (phaseRef.current !== 'answering' || !questions[currentQuestionIndex]) return;
-      const answerOption = parseAnswerOption(transcript);
-      if (answerOption) {
-        const optionIndex = answerOption.charCodeAt(0) - 65; // A=0, B=1, etc.
-        const currentQuestion = questions[currentQuestionIndex];
-        if (currentQuestion.options[optionIndex]) {
-          setSelectedOption(currentQuestion.options[optionIndex]);
-          playClick();
-        }
-      }
-    }
-  }, [transcript, questions, currentQuestionIndex, playClick]);
+    if (isSpeaking) discardListening?.();
+  }, [isSpeaking, discardListening]);
+
+  const toggleVoiceInput = () => {
+    if (isListening) { stopListening(); return; }
+    cancel();
+    startListening();
+  };
 
   useEffect(() => {
     if (feedback) {
       cancel();
-      stopListening?.();
+      discardListening?.();
       feedbackRef.current?.focus();
     }
-  }, [feedback, cancel, stopListening]);
+  }, [feedback, cancel, discardListening]);
 
   // Only an opted-in, unanswered question can run a timer. Capture its identity
   // so a stale tick can never submit the following question.
@@ -411,14 +404,14 @@ const QuizView: React.FC<QuizViewProps> = ({ subject, topic, difficulty, student
           </button>
           {voiceSupported && (
             <button
-              disabled={Boolean(feedback)} onClick={() => isListening ? stopListening() : startListening()}
+              disabled={Boolean(feedback)} onClick={toggleVoiceInput}
               className={`p-2 rounded-full transition-colors ${
                 isListening
                   ? 'bg-red-100 text-red-600 animate-pulse'
                   : 'text-purple-500 hover:bg-purple-50'
               }`}
               aria-label={isListening ? "Stop voice input" : "Answer by voice"}
-              title="Say 'A', 'B', 'C', or 'D' to select an answer"
+              title="Say 'answer A', 'answer B', 'answer C' or 'answer D'"
             >
               <MicrophoneIcon className="h-6 w-6" />
             </button>
@@ -441,7 +434,7 @@ const QuizView: React.FC<QuizViewProps> = ({ subject, topic, difficulty, student
           <div className="flex items-center">
             <div className="w-3 h-3 bg-red-500 rounded-full animate-pulse mr-3" />
             <p className="text-sm text-purple-700 font-medium">
-              Listening... Say "A", "B", "C", or "D" to select an answer
+              Listening... Say "answer A", "answer B", "answer C" or "answer D"
             </p>
           </div>
           {interimTranscript && (
