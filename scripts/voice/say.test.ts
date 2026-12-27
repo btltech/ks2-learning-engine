@@ -21,6 +21,11 @@ describe('words for the recorded voice', () => {
     ['A stadium has 8 gates.', 'A stadium has 8 gates.'],
     ['6 cm × 4 cm', '6 centimetres by 4 centimetres'],
     ['34° N', '34 degrees north'],
+    ['Is 1,274 – 3,562 = -2,288?', 'Is 1,274 minus 3,562 equals minus 2,288?'],
+    ['8 + 6 × (5 – 3)', '8 plus 6 times (5 minus 3)'],
+    ['5–3=2', '5 minus 3 equals 2'],
+    ['8-2=6', '8 minus 2 equals 6'],
+    ['The war lasted from 1939–1945.', 'The war lasted from 1939 to 1945.'],
   ])('%s', (written, said) => { expect(say(written)).toBe(said); });
 
   it('splits a lesson into headings, points and sentences', () => {

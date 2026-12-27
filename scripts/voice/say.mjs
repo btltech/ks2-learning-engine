@@ -25,10 +25,14 @@ function sayFraction(whole, top, bottom) {
 /** School wording that the general converter does not know. */
 function schoolWords(text) {
   const ratio = /\b(ratio|scale)\b/i.test(text);
-  let said = text
+  // in a sum, a dash between numbers is a take-away, not a range such as 1939–1945
+  const sum = /[=×÷+]/.test(text) ? text
+    .replace(/(\d\)?) [-–] (?=\(?\d)/g, '$1 − ')
+    .replace(/(\d)[-–](?=\d[\d,.]*\s?=)/g, '$1 − ') : text;
+  let said = sum
     .replace(/\u2011/g, '-')
     .replace(/[\u00a0\u202f\u2009]/g, ' ')
-    .replace(/[½¼¾⅓⅔⅕⅖⅗⅘⅙⅚⅛⅜⅝⅞⅑⅒]/g, (sign, at) => `${/\d/.test(text[at - 1] ?? '') ? ' ' : ''}${SIGNS[sign]}`)
+    .replace(/[½¼¾⅓⅔⅕⅖⅗⅘⅙⅚⅛⅜⅝⅞⅑⅒]/g, (sign, at) => `${/\d/.test(sum[at - 1] ?? '') ? ' ' : ''}${SIGNS[sign]}`)
     // numbers written with a space, as in 8 000
     .replace(/(?<![\d,.])(\d{1,3})((?: \d{3})+)(?![\d,.]\d|\d)/g, (_, first, rest) => first + rest.replace(/ /g, ','))
     .replace(/(?:(?<![\d/.,])(\d+) )?(?<![\d/.,])(\d{1,4})\/(\d{1,4})(?![\d/]|\.\d)/g, (_, whole, top, bottom) => sayFraction(whole, top, bottom))

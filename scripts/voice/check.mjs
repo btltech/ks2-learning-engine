@@ -16,7 +16,8 @@ for (const { key, text } of texts) {
   const file = path.join(folder, key);
   if (!existsSync(file) || statSync(file).size < 500) { missing.push({ key, text }); continue; }
   if (!seconds.has(key)) continue;
-  const letters = toPieces(text).flatMap(({ sentences }) => sentences).join(' ').length;
+  const letters = toPieces(text).flatMap(({ sentences }) => sentences).join(' ')
+    .replace(/\d/g, 'number').replace(/[A-Z](?![a-z])/g, 'let').length; // a digit or a single letter takes as long to say as a short word
   const pace = seconds.get(key) / (letters + 6);
   if (pace < 0.03 || pace > 0.16) odd.push({ key, length: seconds.get(key), text: text.slice(0, 80) });
 }
