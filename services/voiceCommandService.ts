@@ -200,7 +200,8 @@ class VoiceCommandService {
     // Extract subject
     let subject: string | undefined;
     for (const [keyword, subjectName] of Object.entries(SUBJECT_KEYWORDS)) {
-      if (lowerText.includes(keyword)) {
+      // whole words, or "start" would mean Art
+      if (new RegExp(`\\b${keyword}\\b`).test(lowerText)) {
         subject = subjectName;
         break;
       }

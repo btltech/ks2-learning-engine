@@ -1,6 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import type { YorubaAudioEntry } from './yorubaAudio';
-import { getYorubaLessonEntries } from './yorubaLessonContent';
+import { Difficulty } from '../types';
+import { getReviewedLanguageQuestions, getReviewedLanguageVocabulary } from '../data/reviewedLanguageContent';
+import { getCurriculumUnits } from '../data/curriculumSequences';
+import { buildYorubaPackQuestions } from './geminiService';
+import { getYorubaLessonEntries, shareMeaning } from './yorubaLessonContent';
 
 const entry = (hash: string, topics: string[]): YorubaAudioEntry => ({
   text: hash,
@@ -25,5 +29,42 @@ describe('Yoruba curriculum audio selection', () => {
   it('does not fill a lesson with unrelated recordings', () => {
     const entries = [entry('animal', ['Animals and nature'])];
     expect(getYorubaLessonEntries(entries, 'Places and directions', 20)).toEqual([]);
+  });
+});
+
+describe('Yoruba quiz answers', () => {
+  it.each([
+    ['to eat', 'to eat'], ['family (immediate)', 'family (extended)'], ['Fourteen.', 'fourteen'], ['want / like', 'like'],
+    ['listen / hear', 'to hear'], ['I like…', 'I like'], ['How are you?', 'how are things?'], ['read', 'to read'], ['honor', 'respect / honour'],
+  ])('treats "%s" and "%s" as the same meaning', (first, second) => { expect(shareMeaning(first, second)).toBe(true); });
+
+  it.each([
+    ['student', 'a female student'], ['like', 'I do not like'], ['syllable example (mid tone)', 'syllable example (high tone)'],
+    ['clothes', 'red clothes'], ['Good morning.', 'Good evening.'], ['', ''],
+  ])('keeps "%s" and "%s" apart', (first, second) => { expect(shareMeaning(first, second)).toBe(false); });
+
+  it('never offers two right answers, and moves the right answer around', () => {
+    const topic = 'Food and preferences';
+    const words = [['jẹ', 'to eat'], ['jẹun', 'to eat'], ['bí', 'like'], ['bíi', 'like'], ['ẹja', 'fish'], ['iṣu', 'yam'], ['ìrẹsì', 'rice'], ['ẹran', 'meat']]
+      .map(([text, english]) => ({ ...entry(text, [topic]), english }));
+    const questions = buildYorubaPackQuestions(topic, 9, Difficulty.Medium, words);
+    const meaning = new Map(words.map(({ text, english }) => [text, english]));
+    for (const question of questions) {
+      const wanted = meaning.get(question.correctAnswer);
+      expect(question.options).toHaveLength(4);
+      expect(question.options.filter((option) => meaning.get(option) === wanted)).toEqual([question.correctAnswer]);
+    }
+    expect(new Set(questions.map((question) => question.options.indexOf(question.correctAnswer))).size).toBe(4);
+  });
+
+  it('checks the built-in language lessons the same way', () => {
+    for (const language of ['Yoruba', 'Romanian']) for (const age of [7, 8, 9, 10]) for (const unit of getCurriculumUnits(language, age)) {
+      const meaning = new Map(getReviewedLanguageVocabulary(language, unit.title).map(({ word, english }) => [word, english]));
+      for (const question of getReviewedLanguageQuestions(language, unit.title, age)) {
+        const right = question.options.filter((option) => shareMeaning(meaning.get(option), meaning.get(question.correctAnswer)));
+        expect(right, question.question).toEqual([question.correctAnswer]);
+        expect(question.options.length).toBeGreaterThanOrEqual(3);
+      }
+    }
   });
 });

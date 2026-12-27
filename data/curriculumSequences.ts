@@ -29,27 +29,28 @@ const coreSequences: Record<string, YearSequence> = {
       ['Statistics', 'Interpret and present data using tables, pictograms and bar charts.', 'Statistics'],
     ],
     [YearGroup.Year4]: [
-      ['Place value to 10,000', 'Read, order and round numbers beyond 1,000.', 'Number - number and place value'],
+      ['Place value to 10,000', 'Read, order and round numbers beyond 1,000, and read Roman numerals to 100.', 'Number - number and place value'],
       ['Column addition and subtraction', 'Use formal written methods and check answers with inverse operations.', 'Number - addition and subtraction'],
       ['Times tables and division', 'Recall multiplication facts to 12 × 12 and use them in problems.', 'Number - multiplication and division'],
       ['Fractions and decimals', 'Recognise equivalent fractions and decimal equivalents.', 'Number - fractions (including decimals)'],
       ['Perimeter, area and measures', 'Convert measures and calculate perimeter and area of rectilinear shapes.', 'Measurement'],
       ['Coordinates and symmetry', 'Plot positions and identify lines of symmetry.', 'Geometry - position and direction'],
       ['Charts and time graphs', 'Interpret discrete and continuous data.', 'Statistics'],
+      ['Angles and classifying shapes', 'Compare angles, and sort triangles and quadrilaterals by their properties.', 'Geometry - properties of shapes'],
     ],
     [YearGroup.Year5]: [
-      ['Place value to 1,000,000', 'Read, order and round numbers to one million.', 'Number - number and place value'],
+      ['Place value to 1,000,000', 'Read, order and round numbers to one million, and read Roman numerals to 1,000.', 'Number - number and place value'],
       ['Written calculation', 'Solve multi-step addition, subtraction, multiplication and division problems.', 'Number - addition, subtraction, multiplication and division'],
-      ['Factors, multiples and primes', 'Identify factors, multiples, prime and square numbers.', 'Number - multiplication and division'],
+      ['Factors, multiples and primes', 'Identify factors, multiples, and prime, square and cube numbers.', 'Number - multiplication and division'],
       ['Fractions, decimals and percentages', 'Compare, calculate with and convert fractions, decimals and percentages.', 'Number - fractions (including decimals and percentages)'],
       ['Measurement and volume', 'Convert units and estimate area, volume and capacity.', 'Measurement'],
-      ['Angles and transformations', 'Measure angles and describe reflection and translation.', 'Geometry - properties of shapes'],
+      ['Angles and transformations', 'Measure and name angles, tell regular from irregular polygons, and describe reflection and translation.', 'Geometry - properties of shapes'],
       ['Line graphs and tables', 'Complete, read and interpret information in tables and line graphs.', 'Statistics'],
     ],
     [YearGroup.Year6]: [
       ['Place value to 10,000,000', 'Read, order and round numbers to ten million.', 'Number - number and place value'],
       ['Four-operation fluency', 'Use efficient written and mental methods for all four operations.', 'Number - addition, subtraction, multiplication and division'],
-      ['Fractions, decimals and percentages', 'Calculate with fractions and solve percentage problems.', 'Number - fractions (including decimals and percentages)'],
+      ['Calculating with fractions and percentages', 'Calculate with fractions and solve percentage problems.', 'Number - fractions (including decimals and percentages)'],
       ['Ratio and proportion', 'Solve problems involving relative sizes, scale and unequal sharing.', 'Ratio and proportion'],
       ['Algebra', 'Use formulae, sequences and equations with unknown values.', 'Algebra'],
       ['Geometry and measures', 'Reason about angles, coordinates, area, volume and unit conversion.', 'Geometry - properties of shapes'],
@@ -417,8 +418,15 @@ export const getCurriculumUnits = (subject: string, age: number): CurriculumUnit
   return [];
 };
 
-export const getCurriculumUnit = (subject: string, topic: string, age: number): CurriculumUnit | undefined =>
-  getCurriculumUnits(subject, age).find((unit) => unit.title === topic || unit.id === topic);
+/** Lessons that were renamed. Homework and saved links may still use the old title. */
+const RENAMED_TITLES: Record<string, string> = {
+  [`Maths|${YearGroup.Year6}|Fractions, decimals and percentages`]: 'Calculating with fractions and percentages',
+};
+
+export const getCurriculumUnit = (subject: string, topic: string, age: number): CurriculumUnit | undefined => {
+  const title = RENAMED_TITLES[`${subject}|${getYearGroupForAge(age)}|${topic}`] ?? topic;
+  return getCurriculumUnits(subject, age).find((unit) => unit.title === title || unit.id === topic);
+};
 
 export const isPublishedLearningSubject = (subject: string): boolean =>
   Boolean(coreSequences[subject] || foundationSequences[subject] || (CURATED_LANGUAGES as readonly string[]).includes(subject));

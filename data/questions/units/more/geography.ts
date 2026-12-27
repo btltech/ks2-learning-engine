@@ -21,6 +21,7 @@ export const geographyMoreQuestions: UnitQuestionSet = {
     ['Which country of the UK has no land border with any of the others?', 'Northern Ireland', 'Scotland', 'Wales', 'England', 'Northern Ireland is across the sea. Its only land border is with the Republic of Ireland.'],
     ['Which city in the West Midlands is one of the largest in the UK?', 'Birmingham', 'Plymouth', 'Inverness', 'Swansea', 'Birmingham is in the middle of England and has more than a million people.'],
     ['Which ocean lies to the west of the UK?', 'The Atlantic Ocean', 'The Pacific Ocean', 'The Indian Ocean', 'The Arctic Ocean', 'If you sailed west across the Atlantic Ocean, you would reach North America.'],
+    ['Which part of Great Britain has the most mountains?', 'The north and west', 'The south and east', 'The middle of London', 'The coast of Norfolk', 'The Scottish Highlands, the Lake District and Snowdonia are all in the north or west.'],
   ],
   'Maps and fieldwork basics': [
     ['Which direction is on your right if you face north?', 'East', 'West', 'South', 'North', 'The compass points go north, east, south and west, clockwise.'],
@@ -73,6 +74,9 @@ export const geographyMoreQuestions: UnitQuestionSet = {
     ['Which European country has many volcanoes and hot springs?', 'Iceland', 'Denmark', 'The Netherlands', 'Belgium', 'Iceland sits where two of the Earth’s plates are moving apart.'],
     ['Which country shares a border with Germany?', 'Austria', 'Spain', 'Italy', 'Greece', 'Germany has nine neighbours, including France, Poland and Austria.'],
     ['Which pair of countries are both in Asia?', 'India and Japan', 'Egypt and Kenya', 'Mexico and Canada', 'Chile and Peru', 'Egypt and Kenya are in Africa.'],
+    ['Which mountains run down the west side of South America?', 'The Andes', 'The Alps', 'The Pyrenees', 'The Himalayas', 'The Andes are the longest mountain range on land.'],
+    ['Which three countries are in North America?', 'Canada, Mexico and the United States', 'Brazil, Peru and Chile', 'Spain, France and Italy', 'China, India and Japan', 'Mexico is south of the United States, and Canada is north of it.'],
+    ['Which is the largest country in South America?', 'Brazil', 'Argentina', 'Peru', 'Mexico', 'Much of the Amazon rainforest is in Brazil.'],
   ],
   'Settlements and land use': [
     ['Which is the smallest kind of settlement?', 'A hamlet', 'A town', 'A city', 'A village', 'A hamlet has only a few houses.'],
@@ -121,6 +125,7 @@ export const geographyMoreQuestions: UnitQuestionSet = {
     ['Which way does the Earth turn?', 'From west to east', 'From east to west', 'From north to south', 'From south to north', 'The Earth turns towards the east, so places in the east see the sunrise first.'],
     ['Friends in London and Sydney want to talk by video. Why must they choose the time carefully?', 'When it is day in one city, it is often night in the other', 'Sydney does not use hours and minutes', 'Video calls only work at midday', 'Both cities are on the same line of longitude', 'Sydney is about 10 hours ahead of London, so one friend could be asleep.'],
     ['Which lines on a globe all meet at the North and South Poles?', 'Lines of longitude', 'Lines of latitude', 'The two tropics', 'The Equator and the Arctic Circle', 'Lines of longitude run from Pole to Pole. Lines of latitude never meet.'],
+    ['Which two lines of latitude are closest to the poles?', 'The Arctic and Antarctic Circles', 'The two tropics', 'The Equator and the Prime Meridian', 'The Equator and the Tropic of Cancer', 'They are about 66 and a half degrees north and south.'],
   ],
   'Mountains, volcanoes and earthquakes': [
     ['What is the top of a mountain called?', 'The summit', 'The base', 'The crater', 'The valley', 'The bottom of a mountain is called its foot or base.'],

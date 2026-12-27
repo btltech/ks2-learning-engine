@@ -23,6 +23,8 @@ Add a number after the folder to choose how many copies run at once (6 if you le
 
 Run both commands again. Only new or changed texts are recorded and sent. Until then, the changed text uses the backup voice.
 
+If you change only how a text is said (in `say.mjs`), its file name stays the same and the old recording stays in use. Change the wording too, so that it gets a new name.
+
 To record everything again, for example in another voice, raise `RECORDING_SET` in `utils/recordingKey.ts`.
 
 ## Files
@@ -30,6 +32,7 @@ To record everything again, for example in another voice, raise `RECORDING_SET` 
 - `data/lessons/` – the fixed lesson wording. `data/reviewedLessons.ts` hands it to the site.
 - `scripts/voice/texts.ts` – collects every text to record.
 - `scripts/voice/say.mjs`, `speakable.mjs` – turn symbols, sums and units into words.
+- `utils/spokenAnswers.ts` – when a question asks for the right spelling, each answer is read and then spelled out. The site and the recorder share it.
 - `scripts/voice/record.mjs` – records. Phrases of up to five words are spoken inside a sentence and cut out, because the voice adds a stray sound to very short phrases.
 - `scripts/voice/check.mjs` – lists missing recordings and any with an unusual length.
 - `services/recordedSpeech.ts` – plays recordings on the site.

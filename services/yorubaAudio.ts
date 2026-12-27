@@ -37,7 +37,9 @@ async function loadEntries(): Promise<YorubaAudioEntry[]> {
   const response = await fetch(MANIFEST_URL, { cache: 'no-cache', headers: { Accept: 'application/json' } });
   if (!response.ok) throw new Error(`Yoruba audio manifest unavailable (${response.status})`);
   const manifest = await response.json() as YorubaAudioManifest;
-  return (manifest.entries || []).filter((entry) => entry && typeof entry.text === 'string' && /^[a-f0-9]{32}$/i.test(entry.hash));
+  return (manifest.entries || []).filter((entry) => entry && typeof entry.text === 'string' && /^[a-f0-9]{32}$/i.test(entry.hash))
+    // these two names were garbled when the word list was imported
+    .map((entry) => (entry.english?.includes('Ò«un and Æya') ? { ...entry, english: entry.english.replace('Ò«un and Æya', 'Ọ̀ṣun and Ọya') } : entry));
 }
 
 export async function getYorubaAudioEntries(): Promise<YorubaAudioEntry[]> {

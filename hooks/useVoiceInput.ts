@@ -7,12 +7,13 @@
 
 import { useState, useCallback, useEffect, useRef } from 'react';
 import type { ISpeechRecognition } from '../types/speechRecognition.d';
+import { detectCommand, type VoiceCommand } from '../utils/voiceCommands';
 
 export interface VoiceInputConfig {
   language?: string;
   continuous?: boolean;
   interimResults?: boolean;
-  onCommand?: (command: string) => void;
+  onCommand?: (command: VoiceCommand) => void;
 }
 
 export interface VoiceInputResult {
@@ -29,28 +30,10 @@ interface UseVoiceInputReturn {
   isSupported: boolean;
   startListening: () => void;
   stopListening: () => void;
+  /** Stops at once and ignores anything heard so far, for example when a question is read aloud. */
+  discardListening: () => void;
   resetTranscript: () => void;
 }
-
-// Supported voice commands for navigation
-const VOICE_COMMANDS = {
-  // Navigation
-  next: ['next', 'next question', 'continue', 'go on', 'skip'],
-  previous: ['previous', 'back', 'go back', 'last question'],
-  submit: ['submit', 'done', 'finish', 'complete'],
-  hint: ['hint', 'help', 'give me a hint', 'need help'],
-  
-  // Answer selection (for multiple choice)
-  selectA: ['a', 'option a', 'answer a', 'first option', 'first'],
-  selectB: ['b', 'option b', 'answer b', 'second option', 'second'],
-  selectC: ['c', 'option c', 'answer c', 'third option', 'third'],
-  selectD: ['d', 'option d', 'answer d', 'fourth option', 'fourth'],
-  
-  // Quiz control
-  pause: ['pause', 'wait', 'hold on', 'stop'],
-  resume: ['resume', 'continue', 'go'],
-  repeat: ['repeat', 'say again', 'read again'],
-};
 
 export const useVoiceInput = (config: VoiceInputConfig = {}): UseVoiceInputReturn => {
   const {
@@ -67,6 +50,10 @@ export const useVoiceInput = (config: VoiceInputConfig = {}): UseVoiceInputRetur
   const [isSupported, setIsSupported] = useState(false);
 
   const recognitionRef = useRef<ISpeechRecognition | null>(null);
+  const discardedRef = useRef(false);
+  // Kept in a ref, so a new callback does not cut the child off while they are speaking.
+  const onCommandRef = useRef(onCommand);
+  useEffect(() => { onCommandRef.current = onCommand; }, [onCommand]);
 
   // Check if Web Speech API is supported
   useEffect(() => {
@@ -98,11 +85,12 @@ export const useVoiceInput = (config: VoiceInputConfig = {}): UseVoiceInputRetur
     };
 
     recognition.onerror = (event: any) => {
-      setError(getErrorMessage(event.error));
+      if (!discardedRef.current) setError(getErrorMessage(event.error));
       setIsListening(false);
     };
 
     recognition.onresult = (event: any) => {
+      if (discardedRef.current) return;
       let finalTranscript = '';
       let interimText = '';
 
@@ -120,13 +108,10 @@ export const useVoiceInput = (config: VoiceInputConfig = {}): UseVoiceInputRetur
       if (finalTranscript) {
         setTranscript((prev) => prev + finalTranscript);
         
-        // Check for voice commands
-        if (onCommand) {
-          const command = detectCommand(finalTranscript.toLowerCase().trim());
-          if (command) {
-            onCommand(command);
-          }
-        }
+        // The browser's second guess can be right when its first is not.
+        const latest = Array.from(event.results[event.results.length - 1] as ArrayLike<{ transcript: string }>, (guess) => guess.transcript);
+        const command = [finalTranscript, ...latest].map(detectCommand).find(Boolean);
+        if (command) onCommandRef.current?.(command);
       }
 
       setInterimTranscript(interimText);
@@ -139,7 +124,7 @@ export const useVoiceInput = (config: VoiceInputConfig = {}): UseVoiceInputRetur
         recognitionRef.current.abort();
       }
     };
-  }, [language, continuous, interimResults, onCommand]);
+  }, [language, continuous, interimResults]);
 
   const startListening = useCallback(() => {
     if (!recognitionRef.current) {
@@ -150,6 +135,7 @@ export const useVoiceInput = (config: VoiceInputConfig = {}): UseVoiceInputRetur
     setTranscript('');
     setInterimTranscript('');
     setError(null);
+    discardedRef.current = false;
 
     try {
       recognitionRef.current.start();
@@ -165,6 +151,13 @@ export const useVoiceInput = (config: VoiceInputConfig = {}): UseVoiceInputRetur
     }
   }, []);
 
+  const discardListening = useCallback(() => {
+    discardedRef.current = true;
+    recognitionRef.current?.abort();
+    setIsListening(false);
+    setInterimTranscript('');
+  }, []);
+
   const resetTranscript = useCallback(() => {
     setTranscript('');
     setInterimTranscript('');
@@ -178,21 +171,10 @@ export const useVoiceInput = (config: VoiceInputConfig = {}): UseVoiceInputRetur
     isSupported,
     startListening,
     stopListening,
+    discardListening,
     resetTranscript,
   };
 };
-
-// Detect voice commands from transcript
-function detectCommand(text: string): string | null {
-  for (const [command, phrases] of Object.entries(VOICE_COMMANDS)) {
-    for (const phrase of phrases) {
-      if (text.includes(phrase)) {
-        return command;
-      }
-    }
-  }
-  return null;
-}
 
 // Convert error codes to user-friendly messages
 function getErrorMessage(errorCode: string): string {
@@ -255,32 +237,3 @@ export function parseNumberFromVoice(text: string): number | null {
   
   return null;
 }
-
-/**
- * Check if text is likely an answer
- * Returns the answer option (A, B, C, D) or null
- */
-export function parseAnswerOption(text: string): 'A' | 'B' | 'C' | 'D' | null {
-  const cleaned = text.toLowerCase().trim();
-  
-  const aPatterns = ['a', 'option a', 'answer a', 'first', 'first one'];
-  const bPatterns = ['b', 'option b', 'answer b', 'second', 'second one'];
-  const cPatterns = ['c', 'option c', 'answer c', 'third', 'third one'];
-  const dPatterns = ['d', 'option d', 'answer d', 'fourth', 'fourth one'];
-  
-  if (aPatterns.some(p => cleaned.includes(p))) return 'A';
-  if (bPatterns.some(p => cleaned.includes(p))) return 'B';
-  if (cPatterns.some(p => cleaned.includes(p))) return 'C';
-  if (dPatterns.some(p => cleaned.includes(p))) return 'D';
-  
-  // Single letter check
-  if (cleaned === 'a' || cleaned === 'ay') return 'A';
-  if (cleaned === 'b' || cleaned === 'be' || cleaned === 'bee') return 'B';
-  if (cleaned === 'c' || cleaned === 'see' || cleaned === 'sea') return 'C';
-  if (cleaned === 'd' || cleaned === 'de' || cleaned === 'dee') return 'D';
-  
-  return null;
-}
-
-export type VoiceCommand = keyof typeof VOICE_COMMANDS;
-export { VOICE_COMMANDS };

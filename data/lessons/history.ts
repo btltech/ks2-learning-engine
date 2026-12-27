@@ -15,7 +15,7 @@ const lessons: SubjectLessons = {
       check: 'Choose either farming or metal tools. Explain how it changed daily life.',
     },
     'Ancient Egypt': {
-      words: ['pharaoh — a ruler of ancient Egypt', 'hieroglyphs — Egyptian picture writing', 'mummy — a dead person’s body, wrapped and preserved', 'afterlife — life after death'],
+      words: ['pharaoh — a ruler of ancient Egypt', 'hieroglyphs — Egyptian signs that stand for sounds, words or ideas', 'mummy — a dead person’s body, wrapped and preserved', 'afterlife — life after death'],
       teach: [
         'Ancient Egypt grew up along the River Nile more than 5,000 years ago. Each year the river flooded and left rich soil, so farmers could grow plenty of food.',
         'The pharaoh was at the top. Below were officials, priests and scribes, then craft workers, and then farmers, who were the largest group.',
@@ -65,8 +65,9 @@ const lessons: SubjectLessons = {
       check: 'Was Athens really a democracy? Give one reason for yes and one reason for no.',
     },
     'Working with historical sources': {
-      words: ['primary source — made at the time by someone who was there', 'secondary source — made later by someone who was not there', 'evidence — information from a source that helps answer a question', 'claim — something a person says is true', 'bias — showing only one side'],
+      words: ['primary source — something from the time you are studying, or an account by a person who was there', 'secondary source — something made later by a person who was not there, using other sources', 'evidence — information from a source that helps answer a question', 'claim — something a person says is true', 'bias — showing only one side'],
       teach: [
+        'Primary sources can be letters, photographs, coins, pots or buildings. A person’s memories count too, even if they are written down years later. A school history book is a secondary source.',
         'A source is not the same as evidence. A source becomes evidence when you use it to answer a question.',
         'Ask who made it, when and why. A king’s own monument will probably show him as brave, even if he lost.',
         'A primary source is not always right, and a secondary source is not always wrong. Compare them.',
@@ -103,7 +104,7 @@ const lessons: SubjectLessons = {
       check: 'Why did Alfred make an agreement with Guthrum instead of fighting on? Suggest one reason.',
     },
     'Maya civilisation': {
-      words: ['civilisation — a large, organised society', 'city-state — a city with its own ruler', 'glyph — a picture sign used in writing', 'maize — a plant we also call corn'],
+      words: ['civilisation — a large, organised society', 'city-state — a city with its own ruler', 'glyph — a carved or painted sign that stands for a word or a sound', 'maize — a plant we also call corn'],
       teach: [
         'The Maya lived in what is now southern Mexico and Central America. Their great cities, such as Tikal, were at their height from about AD 250 to 900.',
         'Each city-state had its own ruler. The Maya built tall pyramids, studied the stars, made careful calendars and wrote with glyphs. They used a sign for zero.',

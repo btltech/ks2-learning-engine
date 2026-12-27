@@ -12,7 +12,7 @@ export const historyQuestions: BankQuestion[] = [
   { id: 'h-ae-07', subject: 'History', topic: 'Ancient Egypt', ageGroup: [7, 8], difficulty: Difficulty.Easy, question: 'Where is Egypt?', options: ['Africa', 'Europe', 'Asia', 'America'], correctAnswer: 'Africa' },
 
   // Medium (9-10)
-  { id: 'h-ae-08', subject: 'History', topic: 'Ancient Egypt', ageGroup: [9, 10], difficulty: Difficulty.Medium, question: 'What is hieroglyphics?', options: ['Picture writing', 'Spoken language', 'A game', 'A dance'], correctAnswer: 'Picture writing' },
+  { id: 'h-ae-08', subject: 'History', topic: 'Ancient Egypt', ageGroup: [9, 10], difficulty: Difficulty.Medium, question: 'What are Egyptian hieroglyphs?', options: ['Signs for sounds, words and ideas', 'A spoken language', 'A board game', 'A dance'], correctAnswer: 'Signs for sounds, words and ideas' },
   { id: 'h-ae-09', subject: 'History', topic: 'Ancient Egypt', ageGroup: [9, 10], difficulty: Difficulty.Medium, question: 'Who was Tutankhamun?', options: ['Boy King', 'A builder', 'A priest', 'A soldier'], correctAnswer: 'Boy King' },
   { id: 'h-ae-10', subject: 'History', topic: 'Ancient Egypt', ageGroup: [9, 10], difficulty: Difficulty.Medium, question: 'What paper did they use?', options: ['Papyrus', 'Wood', 'Plastic', 'Cloth'], correctAnswer: 'Papyrus' },
   { id: 'h-ae-11', subject: 'History', topic: 'Ancient Egypt', ageGroup: [9, 10], difficulty: Difficulty.Medium, question: 'Why did they mummify bodies?', options: ['For the afterlife', 'To scare people', 'For fun', 'To save space'], correctAnswer: 'For the afterlife' },
@@ -22,7 +22,7 @@ export const historyQuestions: BankQuestion[] = [
 
   // Hard (10-11)
   { id: 'h-ae-15', subject: 'History', topic: 'Ancient Egypt', ageGroup: [10, 11], difficulty: Difficulty.Hard, question: 'Who discovered Tutankhamun\'s tomb?', options: ['Howard Carter', 'Indiana Jones', 'Christopher Columbus', 'Neil Armstrong'], correctAnswer: 'Howard Carter' },
-  { id: 'h-ae-16', subject: 'History', topic: 'Ancient Egypt', ageGroup: [10, 11], difficulty: Difficulty.Hard, question: 'What is the Rosetta Stone?', options: ['Key to hieroglyphs', 'A big rock', 'A jewel', 'A map'], correctAnswer: 'Key to hieroglyphs' },
+  { id: 'h-ae-16', subject: 'History', topic: 'Ancient Egypt', ageGroup: [10, 11], difficulty: Difficulty.Hard, question: 'What did the Rosetta Stone help experts to do?', options: ['Read hieroglyphs', 'Build pyramids', 'Find gold', 'Draw maps'], correctAnswer: 'Read hieroglyphs' },
   { id: 'h-ae-17', subject: 'History', topic: 'Ancient Egypt', ageGroup: [10, 11], difficulty: Difficulty.Hard, question: 'Who was the last Pharaoh?', options: ['Cleopatra', 'Nefertiti', 'Hatshepsut', 'Ramses'], correctAnswer: 'Cleopatra' },
   { id: 'h-ae-18', subject: 'History', topic: 'Ancient Egypt', ageGroup: [10, 11], difficulty: Difficulty.Hard, question: 'What is the Valley of the Kings?', options: ['Burial place', 'A city', 'A farm', 'A market'], correctAnswer: 'Burial place' },
   { id: 'h-ae-19', subject: 'History', topic: 'Ancient Egypt', ageGroup: [10, 11], difficulty: Difficulty.Hard, question: 'What was the Shaduf used for?', options: ['Lifting water', 'Building', 'Fighting', 'Cooking'], correctAnswer: 'Lifting water' },

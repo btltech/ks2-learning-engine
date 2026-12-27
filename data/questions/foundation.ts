@@ -154,7 +154,7 @@ const physicalEducation: BankQuestion[] = [
     ['Which activity makes your heart beat fastest?', 'Skipping with a rope', 'Reading', 'Drawing', 'Sleeping', 'Energetic movement makes the heart pump faster.'],
     ['Where can you feel your pulse?', 'On your wrist', 'On your hair', 'On your nail', 'On your tooth', 'A pulse is the beat of blood moving through your body.'],
     ['Why does your body sweat during exercise?', 'To cool you down', 'To make you heavier', 'To help you sleep', 'To make you hungry', 'Sweat takes heat away from the skin as it dries.'],
-    ['About how much active time do UK health experts suggest for children each day?', 'An average of 60 minutes', '5 minutes', '10 minutes', '8 hours', 'It can be spread across the day and include walking and play.'],
+    ['How much active time do UK health experts suggest for children each day?', 'An average of at least 60 minutes', '5 minutes', '10 minutes', '8 hours', 'It can be spread across the day and include walking and play.'],
     ['What should you do if something hurts while you exercise?', 'Stop and tell an adult', 'Run faster', 'Hide it', 'Hold your breath', 'Pain is a sign to stop and get help.'],
     ['Which part of the body moves your bones?', 'Muscles', 'Skin', 'Hair', 'Teeth', 'Muscles pull on bones to make you move.'],
   ]),

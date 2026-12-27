@@ -1,3 +1,4 @@
+import { shareMeaning } from '../services/yorubaLessonContent';
 import { CognitiveLevel, Difficulty, QuestionType, type BankQuestion } from '../types';
 import { getCurriculumUnit } from './curriculumSequences';
 
@@ -668,9 +669,10 @@ const getPack = (subject: string, topic: string): LanguageUnitPack | null => {
 export const getReviewedLanguageQuestions = (subject: string, topic: string, age: number): BankQuestion[] => {
   const pack = getPack(subject, topic);
   if (!pack) return [];
-  const options = pack.words.map(([target]) => target);
   return pack.words.map(([target, english], index) => {
-    const distractors = options.filter((option) => option !== target);
+    const distractors = pack.words
+      .filter(([option, meaning]) => option !== target && !shareMeaning(meaning, english))
+      .map(([option]) => option);
     const offset = distractors.length > 0 ? (index * 3) % distractors.length : 0;
     const rotated = [...distractors.slice(offset), ...distractors.slice(0, offset)];
     const questionOptions = [target, ...rotated.slice(0, 3)];

@@ -6,6 +6,7 @@ import { loadQuestionsForSubject } from '../../data/questionBank';
 import { getReviewedLesson } from '../../data/reviewedLessons';
 import { getReviewedQuestions } from '../../data/reviewedQuestions';
 import { QuestionType } from '../../types';
+import { spokenAnswer } from '../../utils/spokenAnswers';
 import { CORRECT_ANSWER_WORDS, recordedWords, recordingKey } from '../../utils/recordingKey';
 
 export const RECORDED_SUBJECTS = ['Maths', 'English', 'Science', 'History', 'Geography', 'Art', 'Computing', 'Music', 'PE', 'D&T', 'PSHE', 'Religious Education'];
@@ -43,7 +44,7 @@ export const collectTexts = async (): Promise<RecordedText[]> => {
     ];
     for (const question of questions) {
       add('question', subject, question.question);
-      if (question.questionType !== QuestionType.TrueFalse) question.options.forEach((option) => add('answer', subject, String(option)));
+      if (question.questionType !== QuestionType.TrueFalse) question.options.forEach((option) => add('answer', subject, spokenAnswer(subject, question, String(option))));
       add('answer', subject, String(question.correctAnswer));
       add('explanation', subject, question.explanation);
     }

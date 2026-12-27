@@ -5,10 +5,11 @@ import './SunnyQuizResults.css';
 import React, { useState, useEffect, useCallback, useMemo } from 'react';
 import { generateFeedback } from '../services/geminiService';
 import LoadingSpinner from './LoadingSpinner';
-import { CheckCircleIcon, XCircleIcon, SpeakerWaveIcon } from '@heroicons/react/24/solid';
+import { CheckCircleIcon, XCircleIcon, SpeakerWaveIcon, StopIcon } from '@heroicons/react/24/solid';
 import type { QuizResult, Explanation } from '../types';
 import { useGameSounds } from '../hooks/useGameSounds';
-import { speakNaturally, speakCelebration, stopSpeaking } from '../services/naturalTTS';
+import { speakCelebration, stopSpeaking } from '../services/naturalTTS';
+import { useTTSEnhanced } from '../hooks/useTTSEnhanced';
 import { CORRECT_ANSWER_WORDS } from '../utils/recordingKey';
 import { resolveMultipleChoiceAnswer } from '../services/quizScoring';
 import { useModalAccessibility } from '../hooks/useModalAccessibility';
@@ -28,7 +29,12 @@ const FeedbackModal: React.FC<FeedbackModalProps> = ({ quizResults, studentAge, 
   const [error, setError] = useState<string | null>(null);
   const { playSuccess, playIncorrect, soundEnabled } = useGameSounds();
   const { settings: { reducedAnimations } } = useUISettings();
-  const dialogRef = useModalAccessibility(onNewTopic);
+  // Also stops the voice when the results close, whatever the sound and motion settings are.
+  const { speak, cancel, isSpeaking } = useTTSEnhanced('English');
+  const [celebrating, setCelebrating] = useState(false);
+  const [readingIndex, setReadingIndex] = useState<number | null>(null);
+  const leave = (action: () => void) => () => { cancel(); action(); };
+  const dialogRef = useModalAccessibility(leave(onNewTopic));
 
   const scoredResults = useMemo(() => quizResults.filter((result) => result.isScored !== false), [quizResults]);
   const creativeTasks = quizResults.length - scoredResults.length;
@@ -45,6 +51,11 @@ const FeedbackModal: React.FC<FeedbackModalProps> = ({ quizResults, studentAge, 
   useEffect(() => {
     if (!soundEnabled || reducedAnimations || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
     let celebrationTimer: ReturnType<typeof setTimeout>;
+    let closed = false;
+    const celebrate = (...words: Parameters<typeof speakCelebration>) => {
+      setCelebrating(true);
+      void Promise.resolve(speakCelebration(...words)).catch(() => undefined).finally(() => { if (!closed) setCelebrating(false); });
+    };
     if (percentage >= 70) {
       playSuccess();
       const messages = [
@@ -55,7 +66,7 @@ const FeedbackModal: React.FC<FeedbackModalProps> = ({ quizResults, studentAge, 
       ];
       const message = messages[Math.floor(Math.random() * messages.length)];
       const category = percentage === 100 ? 'perfect_score' : 'high_score';
-      celebrationTimer = setTimeout(() => speakCelebration(message, 'English', category), 250);
+      celebrationTimer = setTimeout(() => celebrate(message, 'English', category), 250);
     } else if (percentage >= 40) {
       const messages = [
         `Good effort! You got ${score} out of ${total}. Keep practising!`,
@@ -63,11 +74,11 @@ const FeedbackModal: React.FC<FeedbackModalProps> = ({ quizResults, studentAge, 
         `Well done for trying! Let's review the ones you missed.`
       ];
       const message = messages[Math.floor(Math.random() * messages.length)];
-      celebrationTimer = setTimeout(() => speakCelebration(message, 'English', 'effort'), 250);
+      celebrationTimer = setTimeout(() => celebrate(message, 'English', 'effort'), 250);
     } else {
       playIncorrect();
       celebrationTimer = setTimeout(() => {
-        speakCelebration(
+        celebrate(
           "Don't worry! Everyone learns at their own pace. Let's look at the explanations together.",
           'English',
           'retry',
@@ -75,9 +86,14 @@ const FeedbackModal: React.FC<FeedbackModalProps> = ({ quizResults, studentAge, 
       }, 250);
     }
     
-    // Cleanup: stop speaking when modal closes
-    return () => { clearTimeout(celebrationTimer); stopSpeaking(); };
+    return () => { closed = true; clearTimeout(celebrationTimer); stopSpeaking(); };
   }, [percentage, playSuccess, playIncorrect, score, total, soundEnabled, reducedAnimations]);
+
+  const toggleExplanation = (index: number, words: string[]) => {
+    if (isSpeaking && readingIndex === index) { cancel(); return; }
+    setReadingIndex(index);
+    void speak(words, { recorded: true });
+  };
 
   const fetchFeedback = useCallback(async () => {
     setLoading(true);
@@ -113,6 +129,11 @@ const FeedbackModal: React.FC<FeedbackModalProps> = ({ quizResults, studentAge, 
             <div className="sunny-earned-points" role="status" aria-label={`You earned ${pointsEarned} points`}>
               <span aria-hidden="true">★</span> +{pointsEarned} points earned!
             </div>
+            {celebrating && (
+              <button type="button" onClick={cancel} className="sunny-explanation-listen">
+                <StopIcon className="h-5 w-5" aria-hidden="true" /><span>Stop talking</span>
+              </button>
+            )}
           </div>
         </div>
         <div className="sunny-results-meter w-full bg-gray-200 rounded-full h-4 mb-6" role="progressbar" aria-label="Quiz score" aria-valuenow={percentage} aria-valuemin={0} aria-valuemax={100}>
@@ -171,6 +192,7 @@ const FeedbackModal: React.FC<FeedbackModalProps> = ({ quizResults, studentAge, 
                 {incorrectAnswers.map((result, index) => {
                   const explanation = explanations.find(e => e.question === result.question)?.explanation;
                   const displayedCorrectAnswer = resolveMultipleChoiceAnswer(result) || result.correctAnswer;
+                  const isReading = isSpeaking && readingIndex === index;
                   return (
                     <li key={index} data-feedback="retry" className="border-b pb-4 last:border-b-0" role="listitem">
                       <span className="sunny-result-word">↻ Try again</span>
@@ -186,12 +208,13 @@ const FeedbackModal: React.FC<FeedbackModalProps> = ({ quizResults, studentAge, 
                       {explanation && (
                          <div className="mt-2 p-3 bg-blue-50 rounded-md text-blue-800 font-semibold flex items-start gap-2">
                             <button
-                              onClick={() => speakNaturally([CORRECT_ANSWER_WORDS, displayedCorrectAnswer, explanation], 'English', { recorded: true })}
-                              className="shrink-0 p-1 hover:bg-blue-100 rounded-full transition-colors"
-                              title="Listen to explanation"
-                              aria-label={`Listen to the explanation for question ${index + 1}`}
+                              type="button"
+                              onClick={() => toggleExplanation(index, [CORRECT_ANSWER_WORDS, displayedCorrectAnswer, explanation])}
+                              className="sunny-explanation-listen shrink-0"
+                              aria-label={isReading ? `Stop reading the explanation for question ${index + 1}` : `Listen to the explanation for question ${index + 1}`}
                             >
-                              <SpeakerWaveIcon className="h-5 w-5 text-blue-600" aria-hidden="true" />
+                              {isReading ? <StopIcon className="h-5 w-5" aria-hidden="true" /> : <SpeakerWaveIcon className="h-5 w-5" aria-hidden="true" />}
+                              <span>{isReading ? 'Stop' : 'Listen'}</span>
                             </button>
                             <span>{explanation}</span>
                         </div>
@@ -212,14 +235,14 @@ const FeedbackModal: React.FC<FeedbackModalProps> = ({ quizResults, studentAge, 
 
         <div className="sunny-results-actions flex flex-col sm:flex-row justify-center gap-3 sm:gap-4 mt-6 sm:mt-8">
           <button
-            onClick={onRetry}
+            onClick={leave(onRetry)}
             aria-label="Retry the quiz"
             className="w-full sm:w-auto px-6 py-3 bg-blue-500 text-white font-bold rounded-full shadow-lg hover:bg-blue-600 transform hover:scale-105 transition-transform"
           >
             Try Again
           </button>
           <button
-            onClick={onNewTopic}
+            onClick={leave(onNewTopic)}
             aria-label="Choose a new topic"
             className="w-full sm:w-auto px-6 py-3 bg-gray-200 text-gray-800 font-bold rounded-full shadow-lg hover:bg-gray-300 transform hover:scale-105 transition-transform"
           >

@@ -4,6 +4,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import { XMarkIcon, ChevronDownIcon, PaperAirplaneIcon, MicrophoneIcon } from '@heroicons/react/24/solid';
 import { askMiRa, generateSubjectConnections, generateProjectSuggestions, generateConceptReinforcement } from '../services/geminiService';
 import { ChatMessage, Difficulty } from '../types';
+import { stopSpeaking } from '../services/naturalTTS';
 import { voiceCommandService, VoiceCommand } from '../services/voiceCommandService';
 import AvatarDisplay from './AvatarDisplay';
 import { GRADIENTS, SHADOWS, RADIUS } from '../constants';
@@ -76,8 +77,7 @@ const GuideAvatar: React.FC<GuideAvatarProps> = ({ message, studentAge, studentN
         
         if (command.type === 'chat') {
           // Send as a chat message
-          setInputMessage(command.rawText);
-          setTimeout(() => handleSendMessage(), 100);
+          void handleSendMessage(command.rawText);
         } else if (onVoiceCommand) {
           // Pass command to parent for navigation/actions
           onVoiceCommand(command);
@@ -108,6 +108,8 @@ const GuideAvatar: React.FC<GuideAvatarProps> = ({ message, studentAge, studentN
         setChatMessages(prev => [...prev, errorMessage]);
       });
       
+      // Otherwise the microphone hears the lesson being read aloud.
+      stopSpeaking();
       voiceCommandService.startListening();
       setIsListening(true);
       
@@ -139,13 +141,13 @@ const GuideAvatar: React.FC<GuideAvatarProps> = ({ message, studentAge, studentN
     });
   };
 
-  const handleSendMessage = async () => {
-    if (!inputMessage.trim()) return;
+  const handleSendMessage = async (text = inputMessage) => {
+    if (!text.trim()) return;
 
     const userMessage: ChatMessage = {
       id: Date.now().toString(),
       sender: 'student',
-      message: inputMessage.trim(),
+      message: text.trim(),
       timestamp: Date.now()
     };
 
@@ -475,7 +477,7 @@ const GuideAvatar: React.FC<GuideAvatarProps> = ({ message, studentAge, studentN
                 </button>
               )}
               <button
-                onClick={handleSendMessage}
+                onClick={() => void handleSendMessage()}
                 disabled={!inputMessage.trim() || isTyping}
                 className="bg-blue-500 text-white p-3 rounded-full hover:bg-blue-600 motion-safe:transition-colors disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
                 aria-label="Send message"

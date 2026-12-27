@@ -63,7 +63,7 @@ describe('geminiService curriculum boundaries', () => {
     expect(topics).toEqual([
       'Place value to 10,000,000',
       'Four-operation fluency',
-      'Fractions, decimals and percentages',
+      'Calculating with fractions and percentages',
       'Ratio and proportion',
       'Algebra',
       'Geometry and measures',

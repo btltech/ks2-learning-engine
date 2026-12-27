@@ -6,8 +6,8 @@ import { generateQuiz } from '../services/geminiService';
 import { recordQuizAttempts } from '../services/questionPerformance';
 import { buildQuizResults } from '../services/quizScoring';
 
-const voice = vi.hoisted(() => ({ transcript: '', onCommand: undefined as ((command: string) => void) | undefined }));
-const hooks = vi.hoisted(() => ({ speak: vi.fn(), cancel: vi.fn(), playClick: vi.fn(), stopListening: vi.fn() }));
+const voice = vi.hoisted(() => ({ isSpeaking: false, isListening: false, onCommand: undefined as ((command: string) => void) | undefined }));
+const hooks = vi.hoisted(() => ({ speak: vi.fn(), cancel: vi.fn(), playClick: vi.fn(), startListening: vi.fn(), stopListening: vi.fn(), discardListening: vi.fn() }));
 vi.mock('../context/UserContext', () => ({ useUser: () => ({ user: null }) }));
 vi.mock('../services/geminiService', () => ({ generateQuiz: vi.fn(), generateQuizHint: vi.fn() }));
 vi.mock('../services/questionPerformance', () => ({ recordQuizAttempts: vi.fn() }));
@@ -15,14 +15,13 @@ vi.mock('../services/quizScoring', async (original) => {
   const scoring = await original<typeof import('../services/quizScoring')>();
   return { ...scoring, buildQuizResults: vi.fn(scoring.buildQuizResults) };
 });
-vi.mock('../hooks/useTTSEnhanced', () => ({ useTTSEnhanced: () => ({ ...hooks, isSpeaking: false }) }));
+vi.mock('../hooks/useTTSEnhanced', () => ({ useTTSEnhanced: () => ({ ...hooks, isSpeaking: voice.isSpeaking }) }));
 vi.mock('../hooks/useGameSounds', () => ({ useGameSounds: () => hooks }));
 vi.mock('../hooks/useVoiceInput', () => ({
   useVoiceInput: ({ onCommand }: { onCommand: (command: string) => void }) => {
     voice.onCommand = onCommand;
-    return { isSupported: false, transcript: voice.transcript, stopListening: hooks.stopListening };
+    return { ...hooks, isSupported: true, isListening: voice.isListening };
   },
-  parseAnswerOption: (transcript: string) => transcript,
 }));
 // Canvas rendering is outside this flow test; exercise its existing save contract.
 vi.mock('./DrawingCanvas', () => ({ DrawingCanvas: ({ onSave }: { onSave: (data: string) => void }) => <button onClick={() => onSave('data:image/png;base64,private-drawing')}>Submit Drawing</button> }));
@@ -37,7 +36,7 @@ const click = (name: string) => fireEvent.click(screen.getByRole('button', { nam
 const check = () => click('Check answer');
 const feedback = () => screen.getByRole('status', { name: 'Answer feedback' });
 afterEach(() => { cleanup(); vi.useRealTimers(); });
-beforeEach(() => { voice.transcript = ''; voice.onCommand = undefined; vi.clearAllMocks(); vi.mocked(generateQuiz).mockResolvedValue(questions); });
+beforeEach(() => { voice.isSpeaking = false; voice.isListening = false; voice.onCommand = undefined; vi.clearAllMocks(); vi.mocked(generateQuiz).mockResolvedValue(questions); });
 
 describe('QuizView check then next', () => {
   it('checks the current question, freezes its answer, then advances without scoring again', async () => {
@@ -102,21 +101,32 @@ describe('QuizView check then next', () => {
   });
 
 
-  it('locks voice answers and repeated submit commands, and ignores transcripts received during feedback', async () => {
-    const { rerender } = render(<QuizView {...props} />);
+  it('locks voice answers and repeated submit commands, and throws away anything heard before feedback', async () => {
+    render(<QuizView {...props} />);
     await screen.findByRole('radio', { name: 'Option: Two' });
     act(() => voice.onCommand?.('selectA'));
     act(() => voice.onCommand?.('submit'));
     act(() => { voice.onCommand?.('selectB'); voice.onCommand?.('submit'); });
     expect(buildQuizResults).toHaveBeenCalledOnce();
-    expect(hooks.stopListening).toHaveBeenCalled();
+    expect(hooks.discardListening).toHaveBeenCalled();
     expect(screen.getByRole('radio', { name: 'Option: Two' })).toHaveAttribute('aria-checked', 'true');
-    voice.transcript = 'B';
-    rerender(<QuizView {...props} />);
     act(() => voice.onCommand?.('next'));
     expect(screen.getByRole('heading', { name: questions[1].question })).toHaveFocus();
     expect(screen.getByRole('button', { name: 'Check answer' })).toBeDisabled();
     expect(buildQuizResults).toHaveBeenCalledOnce();
+  });
+
+  it('never listens while the question is being read aloud', async () => {
+    const { rerender } = render(<QuizView {...props} />);
+    await screen.findByRole('radio', { name: 'Option: Two' });
+    hooks.cancel.mockClear();
+    click('Answer by voice');
+    expect(hooks.cancel).toHaveBeenCalled();
+    expect(hooks.startListening).toHaveBeenCalledOnce();
+    expect(hooks.discardListening).not.toHaveBeenCalled();
+    voice.isSpeaking = true;
+    rerender(<QuizView {...props} subject="Science" />);
+    expect(hooks.discardListening).toHaveBeenCalled();
   });
 
   it('lets keyboard users select and wrap radio answers without submitting', async () => {

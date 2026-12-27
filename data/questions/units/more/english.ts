@@ -38,6 +38,8 @@ export const englishMoreQuestions: UnitQuestionSet = {
     ['What is the correct spelling when you add -ly to “happy”?', 'happily', 'happyly', 'happilly', 'happley', 'Change the y to i before adding -ly.'],
     ['Which spelling is right for the word that means “not the same”?', 'different', 'diffrent', 'differant', 'diferent', 'Say it slowly in three parts: diff-er-ent.'],
     ['Which word ends with the “shun” sound?', 'station', 'stated', 'stadium', 'stationed', 'The letters -tion say “shun” at the end of station.'],
+    ['Which is the right way to add “ing” to play?', 'playing', 'playying', 'plaiing', 'plaing', 'Never double the letter y.'],
+    ['Which is the right way to add “ing” to garden?', 'gardening', 'gardenning', 'gardning', 'gardeneing', 'The end of garden is not said strongly, so do not double the n.'],
   ],
   'Sentence structure': [
     ['What must every sentence start with?', 'A capital letter', 'A comma', 'A noun', 'A full stop', 'A capital letter shows the reader that a new sentence has begun.'],
@@ -202,7 +204,7 @@ export const englishMoreQuestions: UnitQuestionSet = {
     ['Which word completes the sentence? “The doctor gave me good ___.”', 'advice', 'advise', 'advize', 'advicing', 'Advice is the noun. Advise is the verb.'],
     ['Which ending completes “vis___” to mean “can be seen”?', 'ible', 'able', 'abel', 'ibul', 'Visible is spelled with -ible.'],
     ['Which word completes the sentence? “I ___ the ball to Zoe.”', 'passed', 'past', 'paste', 'parsed', 'Passed is the past tense of the verb pass.'],
-    ['Which spelling is right for the word that means “a pattern of beats in music”?', 'rhythm', 'rythm', 'rhythum', 'rhytm', 'Rhythm has no a, e, i, o or u.'],
+    ['Which spelling is right for the word that means “a pattern of beats in music”?', 'rhythm', 'rythm', 'rhythum', 'rhytm', 'Rhythm has none of the letters a, e, i, o or u.'],
     ['Which letters say “uff” in the word “rough”?', 'ough', 'ou', 'ugh', 'gh only', 'The same four letters make different sounds in though, through and cough.'],
     ['Which root word means “write”, as in “scribe” and “describe”?', 'scrib', 'graph', 'port', 'aud', 'Scrib comes from the Latin word for write.'],
     ['What does the root “aqua” mean, as in “aquarium”?', 'water', 'glass', 'fish', 'light', 'Aqua is the Latin word for water.'],
@@ -302,6 +304,7 @@ export const englishMoreQuestions: UnitQuestionSet = {
     ['Which word has an unstressed vowel that is easy to miss?', 'library', 'happy', 'window', 'market', 'People often say “libry” and forget the first r and a.'],
     ['What is the correct spelling when you add -ing to “refer”?', 'referring', 'refering', 'reffering', 'refferring', 'The stress is on the end of refer, so double the r.'],
     ['Which word needs a hyphen when it means “to sign again”?', 're-sign', 'un-happy', 'dis-like', 'mis-spell', 'Resign without a hyphen means to give up a job.'],
+    ['Which of these words is spelled correctly?', 'protein', 'protien', 'recieve', 'cieling', 'Protein is an exception. It has e before i without a soft c.'],
   ],
   'Grammar for purpose': [
     ['Which word is a synonym of “begin” in formal writing?', 'commence', 'kick off', 'get going', 'crack on', 'Commence is a formal word. The others are informal.'],
@@ -318,6 +321,8 @@ export const englishMoreQuestions: UnitQuestionSet = {
     ['Which formal sentence uses the subjunctive?', 'I suggest that he be told.', 'I suggest telling him.', 'He was told by me.', 'He should be told.', 'The verb “be” is used in place of “is” after some verbs such as suggest.'],
     ['Which sentence uses ellipsis, where words are left out but understood?', 'I like tea and Tom coffee.', 'I like tea and Tom likes coffee.', 'I like tea. Tom does not.', 'Do you like tea or coffee?', 'The word “likes” is missing after Tom, but the reader still understands.'],
     ['Which word makes this sentence tentative? “This suggests that the king was unpopular.”', 'suggests', 'This', 'king', 'unpopular', 'Suggests is more careful than proves, so it suits a historian.'],
+    ['Which words complete this passive sentence? “The cakes ___ by the class.”', 'were eaten', 'were ate', 'was eating', 'have ate', 'The passive uses was or were and then the past participle, which is eaten.'],
+    ['What is the past participle of the verb choose?', 'chosen', 'chose', 'choosing', 'chooses', 'We say “I have chosen” and “It was chosen”.'],
   ],
   'Advanced punctuation': [
     ['Which pair of marks can go around extra information?', 'Two brackets', 'Two colons', 'Two full stops', 'Two hyphens', 'Extra information can go between brackets, dashes or commas.'],

@@ -107,7 +107,8 @@ const lessons: SubjectLessons = {
       teach: [
         'Your body needs a mix of foods. Carbohydrates give energy, protein helps you grow and repair, and fruit and vegetables give you vitamins and fibre. A little fat is needed too.',
         'No single food is good or bad. It is the balance over a week that counts.',
-        'Children should aim for about 60 minutes of activity a day. It does not have to be all at once.',
+        'Children should be active for an average of at least 60 minutes a day across the week. It should make you warm and breathe faster. It does not have to be all at once.',
+        'Include activities that make your muscles and bones stronger, such as climbing, skipping and jumping. Try not to sit still for a long time.',
         'Rest is part of getting stronger. Sleep gives your muscles time to repair. Drink water before, during and after exercise.',
       ],
       example: ['Maya has a swimming race at 11 o’clock. What could she eat and drink?', 'Breakfast at 8: porridge with banana, for energy that lasts.', 'Sips of water through the morning.', 'After the race: a chicken or bean wrap with salad. It gives energy and protein to help her recover.'],
@@ -145,12 +146,13 @@ const lessons: SubjectLessons = {
       teach: [
         'Being active helps your heart, your bones and your mood at every age. It does not have to be a sport. Walking, dancing, gardening and playing outside all count.',
         'The best activity is one that you enjoy, because you will keep doing it.',
-        'A good plan has variety, starts at your level and builds up slowly. It also has rest days.',
+        'A good plan has variety, starts at your level and builds up slowly. It mixes harder days with easier days.',
+        'Children should be active for an average of at least 60 minutes a day across the week. Include some activities that make muscles and bones stronger, and break up long times of sitting still.',
         'Think about barriers such as time, money or weather, and plan a way round them.',
       ],
-      example: ['Plan a week for Eli, who does not like team games.', 'Walk to school each day: 15 minutes each way.', 'Dance to music at home on Tuesday and Thursday. Go for a bike ride with family on Saturday.', 'Barrier: rain. Plan: swap the ride for a trip to the pool, or more dancing.'],
+      example: ['Plan a week for Eli, who does not like team games.', 'Every school day: walk quickly to school and back, 15 minutes each way. Play an active game for 30 minutes at break and after school.', 'Dance at home on Tuesday and Thursday. Go for a long bike ride on Saturday and climb at the park on Sunday.', 'Barrier: rain. Plan: swap the ride for a trip to the pool, or more dancing.'],
       practice: ['Name an activity that costs nothing. Hint: think of your local park or your living room.', 'Someone runs every day for a week, gets sore and gives up. What would you suggest? Hint: build up slowly.'],
-      check: 'Write your own plan for one week. Include two kinds of activity, one rest day and one way to beat a barrier.',
+      check: 'Write your own plan for one week. Include two kinds of activity, one easier day and one way to beat a barrier.',
     },
   },
 };

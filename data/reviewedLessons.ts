@@ -1,7 +1,7 @@
 import { getCurriculumUnit } from './curriculumSequences';
 import { getFixedLesson, lessonText } from './lessons';
 
-const PSHE_EXPLANATIONS: Record<string, { vocabulary: string[]; explanation: string; practice: string[]; challenge: string }> = {
+const PSHE_EXPLANATIONS: Record<string, { vocabulary: string[]; explanation: string; more?: string[]; practice: string[]; challenge: string }> = {
   'Friendship and respect': {
     vocabulary: ['respect — treating people as valuable', 'boundary — a limit that helps someone feel safe', 'trust — feeling able to rely on someone'],
     explanation: 'A healthy friendship includes kindness, honesty and respect. Friends can disagree, but they should listen and avoid pressure or cruelty. You are allowed to set a boundary, and a good friend should respect it. Tell a trusted adult if a friendship makes you feel frightened, controlled or unsafe.',
@@ -23,6 +23,7 @@ const PSHE_EXPLANATIONS: Record<string, { vocabulary: string[]; explanation: str
   'Families and relationships': {
     vocabulary: ['family — people who care for and support one another', 'relationship — a connection between people', 'respect — recognising another person’s dignity and choices'],
     explanation: 'Families can look different, and no single family structure is the only correct one. Healthy relationships involve care, safety, honesty and respect. Nobody should be made to feel ashamed because their family is different from someone else’s.',
+    more: ['Your body belongs to you. You can say no to a hug or a touch that you do not want. Nobody should touch or look at your private parts, unless a parent, carer or doctor needs to keep you clean or well.', 'Never keep a secret that makes you feel worried or unsafe. It is never your fault. Tell a trusted adult, and keep telling until someone helps. You can also call Childline free on 0800 1111.'],
     practice: ['Name two features of a caring relationship.', 'How can you show respect when someone’s family is different from yours?'],
     challenge: 'Explain why actions are a better sign of a healthy relationship than appearances.',
   },
@@ -47,6 +48,7 @@ const PSHE_EXPLANATIONS: Record<string, { vocabulary: string[]; explanation: str
   'Health and wellbeing': {
     vocabulary: ['wellbeing — how healthy and able to cope someone feels', 'routine — actions repeated regularly', 'balance — giving appropriate time to different needs'],
     explanation: 'Sleep, movement, food, hygiene, relaxation and connection all support wellbeing. No single habit solves everything, and people may need different support. A trusted adult or health professional should help with a continuing worry about physical or mental health.',
+    more: ['Medicines help when they are used in the right way, with an adult. Smoking, vaping, alcohol and other drugs can harm the body and the brain. You can always say no.', 'Learn some first aid. Cool a burn under cool running water for 20 minutes. Press on a cut that is bleeding. In an emergency, call 999. Say where you are and what has happened. If there is a fire, get out, stay out and call 999.'],
     practice: ['Choose two habits that support sleep.', 'Who could help with a health worry that does not go away?'],
     challenge: 'Design a balanced after-school routine and explain each choice.',
   },
@@ -71,6 +73,7 @@ const PSHE_EXPLANATIONS: Record<string, { vocabulary: string[]; explanation: str
   'Preparing for transition': {
     vocabulary: ['transition — a move from one stage or setting to another', 'uncertainty — not knowing exactly what will happen', 'preparation — actions taken in advance'],
     explanation: 'Change can feel exciting and worrying at the same time. Preparation helps: gather accurate information, practise routines, plan who to ask and break large worries into smaller steps. Ask a trusted adult for support rather than carrying a serious worry alone.',
+    more: ['If you will travel on your own, practise the route with an adult. Cross at a safe place, look and listen, and keep your phone and headphones away. Stay clear of railway lines, building sites and deep water.'],
     practice: ['List two facts that would make a new school feel more predictable.', 'Write one question you could ask a trusted adult.'],
     challenge: 'Create a before, during and after plan for managing a major change.',
   },
@@ -101,6 +104,6 @@ export const getReviewedLesson = async (subject: string, topic: string, age: num
   }
   const content = PSHE_EXPLANATIONS[topic];
   return content ? lessonText(unit.objective, {
-    words: content.vocabulary, teach: [content.explanation], example: [PSHE_MODELS[topic]], practice: content.practice, check: content.challenge,
+    words: content.vocabulary, teach: [content.explanation, ...(content.more ?? [])], example: [PSHE_MODELS[topic]], practice: content.practice, check: content.challenge,
   }) : null;
 };

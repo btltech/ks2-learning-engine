@@ -18,7 +18,7 @@ const lessons: SubjectLessons = {
       teach: [
         'Look at the numbers before you choose a method. You can do 340 + 200 in your head, because only the hundreds change.',
         'For harder numbers, use columns. Line up the ones, tens and hundreds. Always start with the ones.',
-        'When a column adds up to 10 or more, carry one to the next column. When you subtract and the top digit is too small, exchange one from the column to its left.',
+        'When a column adds up to 10 or more, carry one to the next column. When you subtract and the top digit is too small, exchange first. Swap one ten for ten ones, or one hundred for ten tens.',
       ],
       example: ['Work out 352 − 128.', 'Ones: 2 is smaller than 8, so exchange one ten. Now there are 12 ones. 12 − 8 = 4.', 'Tens: there are 4 tens left. 4 − 2 = 2.', 'Hundreds: 3 − 1 = 2. The answer is 224.', 'Check by adding: 224 + 128 = 352.'],
       practice: ['Work out 246 + 137. Hint: the ones add up to more than 10.', 'Work out 465 − 129. Hint: you will need to exchange one ten.'],
@@ -83,25 +83,27 @@ const lessons: SubjectLessons = {
   },
   4: {
     'Place value to 10,000': {
-      words: ['thousand — ten hundreds', 'round — change to a nearby number that is easier to use', 'negative number — a number below zero'],
+      words: ['thousand — ten hundreds', 'round — change to a nearby number that is easier to use', 'negative number — a number below zero', 'Roman numerals — letters the Romans used for numbers'],
       teach: [
         'In a four-digit number, each place is worth ten times the place to its right. In 5,283, the 5 is worth 5,000 and the 2 is worth 200.',
         'To round, look at the digit to the right of the place you want. If it is 5 or more, round up. If it is 4 or less, round down.',
         'Counting back past zero gives negative numbers. After 1 and 0 come −1, −2 and −3. A temperature of −5 is colder than −2.',
+        'Practise counting in steps. In 25s it goes 25, 50, 75, 100. In 1,000s it goes 1,000, 2,000, 3,000.',
+        'In Roman numerals, I is 1, V is 5, X is 10, L is 50 and C is 100. Add a smaller letter that comes after a bigger one, so LX is 60. Take it away if it comes before, so XL is 40.',
       ],
       example: ['Round 6,382 to the nearest 100.', 'The hundreds digit is 3, so the answer is 6,300 or 6,400.', 'Look at the tens digit. It is 8, which is 5 or more, so round up.', '6,382 rounds to 6,400.'],
       practice: ['Round 4,719 to the nearest 1,000. Hint: look at the hundreds digit.', 'Put these in order, smallest first: 3,098, 3,908, 3,089. Hint: check the hundreds, then the tens.'],
-      check: 'What number is 1,000 less than 7,246? Round your answer to the nearest 10.',
+      check: 'What number is 1,000 less than 7,246? Round your answer to the nearest 10. Then write 45 in Roman numerals.',
     },
     'Column addition and subtraction': {
-      words: ['column — digits lined up by place value', 'carry — move a ten, hundred or thousand to the next column', 'estimate — a sensible rough answer', 'inverse — the opposite operation'],
+      words: ['column — digits lined up by place value', 'carry — move a ten, hundred or thousand to the next column', 'exchange — swap one for ten of the next size down, such as 1 hundred for 10 tens', 'estimate — a sensible rough answer', 'inverse — the opposite operation'],
       teach: [
         'Line up the digits carefully, so that ones are under ones and tens are under tens. Start from the right.',
         'Make an estimate first. For 3,987 + 2,105, think 4,000 + 2,000 = 6,000. If your answer is far from 6,000, look for a mistake.',
         'Check with the inverse. Add to check a subtraction, and subtract to check an addition.',
       ],
-      example: ['Work out 5,204 − 1,867.', 'Estimate: 5,000 − 2,000 = 3,000.', 'There are no tens to exchange, so exchange a hundred for ten tens first. Then exchange one ten for ten ones.', 'Ones: 14 − 7 = 7. Tens: 9 − 6 = 3. Hundreds: 11 − 8 = 3. Thousands: 4 − 1 = 3.', 'The answer is 3,337. Check: 3,337 + 1,867 = 5,204.'],
-      practice: ['Work out 2,476 + 1,358. Hint: two of the columns carry.', 'Work out 6,003 − 2,451. Hint: exchange a thousand first.'],
+      example: ['Work out 5,204 − 1,867.', 'Estimate: 5,000 − 2,000 = 3,000.', 'Ones: 4 is smaller than 7, and there are no tens to use. Exchange 1 hundred for 10 tens. Then exchange 1 ten for 10 ones. 14 − 7 = 7.', 'Tens: 9 tens are left. 9 − 6 = 3.', 'Hundreds: only 1 is left, and 1 is smaller than 8. Exchange 1 thousand for 10 hundreds. 11 − 8 = 3.', 'Thousands: 4 are left. 4 − 1 = 3.', 'The answer is 3,337. Check: 3,337 + 1,867 = 5,204.'],
+      practice: ['Work out 2,476 + 1,358. Hint: two of the columns carry.', 'Work out 6,003 − 2,451. Hint: there are no hundreds, so exchange a thousand first, then a hundred.'],
       check: 'A stadium has 8,500 seats and 6,274 are taken. How many are empty? Show how you checked.',
     },
     'Times tables and division': {
@@ -120,6 +122,7 @@ const lessons: SubjectLessons = {
       teach: [
         'Different fractions can be worth the same. Multiply or divide the top and bottom by the same number. 1/2 is the same as 2/4 and 5/10.',
         'Decimals are another way to write fractions. The first place after the point is tenths. The second place is hundredths. So 0.37 is 3 tenths and 7 hundredths, or 37/100.',
+        'Dividing by 10 moves each digit one place to the right, so 45 ÷ 10 = 4.5. Dividing by 100 moves each digit two places, so 45 ÷ 100 = 0.45.',
         'Learn these by heart. 1/4 is 0.25, 1/2 is 0.5 and 3/4 is 0.75.',
       ],
       example: ['Which is bigger, 0.6 or 0.58?', 'Compare the tenths first. 0.6 has 6 tenths. 0.58 has 5 tenths.', '6 tenths is more than 5 tenths.', '0.6 is bigger, even though 0.58 has more digits.'],
@@ -132,6 +135,7 @@ const lessons: SubjectLessons = {
         'Perimeter is the distance round the edge. Add up every side. It is measured in units such as centimetres.',
         'Area is the space inside. Count the squares, or multiply length by width for a rectangle. It is measured in square units.',
         'To convert, think about which unit is bigger. 1 kilometre is 1,000 metres, so multiply by 1,000 to change kilometres into metres.',
+        'A 24-hour clock counts the hours from 0 to 23. For times from 13:00 onwards, take 12 from the hours to get the pm time. So 17:30 is 5:30 pm.',
       ],
       example: ['A rectangle is 6 cm long and 4 cm wide. Find its perimeter and area.', 'Perimeter: 6 + 4 + 6 + 4 = 20 cm.', 'Area: 6 × 4 = 24 square centimetres.'],
       practice: ['A square has sides of 5 cm. What is its perimeter? Hint: a square has 4 equal sides.', 'How many metres are in 3.5 km? Hint: half a kilometre is 500 metres.'],
@@ -159,6 +163,18 @@ const lessons: SubjectLessons = {
       practice: ['Would you use a bar chart or a time graph to show favourite fruits? Hint: do you count it or measure it over time?', 'A line on a time graph is flat from 2 o’clock to 3 o’clock. What does that tell you? Hint: is the amount changing?'],
       check: 'A plant is 5 cm tall in week 1, 9 cm in week 2 and 11 cm in week 3. Describe what the graph would look like.',
     },
+    'Angles and classifying shapes': {
+      words: ['acute angle — smaller than a right angle', 'obtuse angle — bigger than one right angle and smaller than two', 'quadrilateral — a flat shape with four straight sides', 'parallel — always the same distance apart', 'classify — sort into groups'],
+      teach: [
+        'To compare angles, test them with a right angle, such as the corner of a sheet of paper. An angle that is smaller is acute. An angle that is wider, but less than a straight line, is obtuse.',
+        'Sort triangles by their sides. An equilateral triangle has three equal sides. An isosceles triangle has two equal sides. In a scalene triangle, all the sides are different.',
+        'Sort quadrilaterals by their sides and angles. A parallelogram has two pairs of parallel sides. A trapezium has one pair. A rhombus is a parallelogram with four equal sides.',
+        'A shape can belong to more than one group. A square has four equal sides, so it is a rhombus. It has four right angles, so it is a rectangle too.',
+      ],
+      example: ['A quadrilateral has four right angles. Its sides are 6 cm, 4 cm, 6 cm and 4 cm. What is it?', 'It has four right angles, so it is a rectangle.', 'Its sides are not all equal, so it is not a square.', 'Its opposite sides are parallel, so it is a parallelogram as well.'],
+      practice: ['A triangle has sides of 5 cm, 5 cm and 8 cm. What kind is it? Hint: count the equal sides.', 'Is the angle between the hands of a clock at 2 o’clock acute or obtuse? Hint: at 3 o’clock it is a right angle.'],
+      check: 'Draw a quadrilateral with exactly two right angles. Say whether each of the other angles is acute or obtuse.',
+    },
   },
   5: {
     'Place value to 1,000,000': {
@@ -167,10 +183,10 @@ const lessons: SubjectLessons = {
         'Read big numbers in groups of three. In 482,517, read the thousands first: four hundred and eighty-two thousand, five hundred and seventeen.',
         'Each place is worth ten times the place to its right. Moving a digit one place left makes it ten times bigger.',
         'To round, find the place you want and look at the digit to its right. If it is 5 or more, round up.',
-        'In Roman numerals, I is 1, V is 5, X is 10, L is 50, C is 100, D is 500 and M is 1,000.',
+        'In Roman numerals, I is 1, V is 5, X is 10, L is 50, C is 100, D is 500 and M is 1,000. Add the letters from left to right, but take away a smaller letter that comes before a bigger one. So CM is 900, and MMXX is 2020.',
       ],
       example: ['Round 367,284 to the nearest 10,000.', 'The ten thousands digit is 6, so the answer is 360,000 or 370,000.', 'The digit to its right is 7, which is 5 or more.', 'Round up to 370,000.'],
-      practice: ['What is the 5 worth in 658,021? Hint: which column is it in?', 'Count on from 290,000 in steps of 10,000 until you pass 300,000. Hint: the ten thousands digit changes.'],
+      practice: ['What is the 5 worth in 658,021? Hint: which column is it in?', 'What number is DCXL in Roman numerals? Hint: the X comes before the L, so take it away.'],
       check: 'Put these in order, largest first: 709,300, 79,930, 790,003. Round the largest to the nearest 100,000.',
     },
     'Written calculation': {
@@ -186,15 +202,16 @@ const lessons: SubjectLessons = {
       check: 'Eggs are packed in boxes of 6. How many boxes are needed for 250 eggs? Explain what you did with the remainder.',
     },
     'Factors, multiples and primes': {
-      words: ['factor — a number that divides exactly into another', 'multiple — a number in a times table', 'prime number — a number with exactly two factors, 1 and itself', 'square number — the answer when a number is multiplied by itself'],
+      words: ['factor — a number that divides exactly into another', 'multiple — a number in a times table', 'prime number — a number with exactly two factors, 1 and itself', 'square number — the answer when a number is multiplied by itself', 'cube number — the answer when the same number is used three times in a multiplication'],
       teach: [
         'Factors come in pairs. The factor pairs of 12 are 1 and 12, 2 and 6, and 3 and 4.',
         'Multiples go on for ever. The multiples of 12 begin 12, 24, 36.',
         'A prime number has exactly two factors. 7 is prime. 1 is not prime, because it has only one factor. 2 is the only even prime number.',
         'A square number comes from multiplying a number by itself. 5 × 5 = 25, so 25 is square. We can write it as 5².',
+        'A cube number uses the same number three times. 2 × 2 × 2 = 8, so 8 is a cube number. We can write it as 2³. Take care: 2³ is 8, not 2 × 3.',
       ],
       example: ['Is 51 a prime number?', 'It is odd, so 2 does not divide into it.', 'Try 3: 3 × 17 = 51.', '51 has factors other than 1 and itself, so it is not prime.'],
-      practice: ['List all the factors of 20. Hint: find them in pairs, starting with 1 and 20.', 'Which of these are prime: 9, 11, 15, 19? Hint: try dividing each by 3 and 5.'],
+      practice: ['List all the factors of 20. Hint: find them in pairs, starting with 1 and 20.', 'Work out 3³. Hint: find 3 × 3, then multiply the answer by 3.'],
       check: 'Find a number between 30 and 40 that is square. Then find two prime numbers between 30 and 40.',
     },
     'Fractions, decimals and percentages': {
@@ -221,9 +238,10 @@ const lessons: SubjectLessons = {
       check: 'A ribbon is 2.4 m long. How many pieces of 30 cm can you cut from it?',
     },
     'Angles and transformations': {
-      words: ['degree — the unit for measuring angles', 'acute — smaller than a right angle', 'obtuse — bigger than a right angle and smaller than a straight line', 'reflex — bigger than a straight line', 'reflection — a mirror image'],
+      words: ['degree — the unit for measuring angles', 'acute — smaller than a right angle', 'obtuse — bigger than a right angle and smaller than a straight line', 'reflex — bigger than a straight line', 'regular polygon — a flat shape with equal straight sides and equal angles', 'reflection — a mirror image'],
       teach: [
         'A right angle is 90°. A straight line is 180°. A full turn is 360°.',
+        'In a regular polygon, all the sides are equal and all the angles are equal. A square is regular. A rectangle that is not a square is irregular, because its sides are not all the same.',
         'Before you use a protractor, decide if the angle is acute or obtuse. That tells you which row of numbers to read. Put the centre of the protractor on the corner, and one line on zero.',
         'A reflection flips a shape over a mirror line. Each corner stays the same distance from the line. A translation slides a shape. The size and shape never change.',
       ],
@@ -261,7 +279,8 @@ const lessons: SubjectLessons = {
       words: ['order of operations — the agreed order for working out a calculation', 'brackets — signs that say “do this part first”', 'long division — a written method for dividing by larger numbers', 'common factor — a number that divides into two or more numbers'],
       teach: [
         'Look for a quick way first. 399 × 5 is easier as 400 × 5, take away 5.',
-        'Do brackets first. Then multiply and divide. Then add and subtract. So 3 + 4 × 2 is 11, not 14.',
+        'Do brackets first. Next, multiply and divide. These two are equal, so work from left to right: 24 ÷ 4 × 2 is 6 × 2, which is 12.',
+        'Then add and subtract. These are equal too, so go from left to right: 10 − 3 + 2 is 7 + 2, which is 9. In 3 + 4 × 2, multiply first to get 11.',
         'For long division, write out some multiples of the number you are dividing by. Then subtract as you go.',
         'Use an estimate to check that your answer makes sense.',
       ],
@@ -269,10 +288,11 @@ const lessons: SubjectLessons = {
       practice: ['Work out 20 − 3 × (2 + 4). Hint: brackets first, then multiply.', 'Work out 215 × 32. Hint: do 215 × 2, then 215 × 30.'],
       check: 'A coach holds 52 people. How many coaches are needed for 600 people? Show your method.',
     },
-    'Fractions, decimals and percentages': {
+    'Calculating with fractions and percentages': {
       words: ['simplify — write a fraction with the smallest numbers you can', 'common denominator — the same bottom number', 'percentage — an amount out of 100', 'equivalent — equal in value'],
       teach: [
-        'To add or subtract fractions, find a common denominator. To multiply fractions, multiply the tops and multiply the bottoms. 1/4 × 1/2 = 1/8.',
+        'To add or subtract fractions, find a common denominator. For 1/2 + 1/3, use sixths: 3/6 + 2/6 = 5/6.',
+        'To multiply fractions, multiply the tops and multiply the bottoms. 1/4 × 1/2 = 1/8.',
         'To divide a fraction by a whole number, multiply the bottom by that number. 1/3 ÷ 2 = 1/6.',
         'To find a percentage, start with 10% by dividing by 10. Use it to build others. 5% is half of 10%, and 20% is double it.',
       ],
