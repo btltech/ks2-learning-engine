@@ -3,7 +3,7 @@ import { Difficulty } from '../types';
 import { getCurriculumUnits } from './curriculumSequences';
 import { applyQuestionQualityControls } from './questionQualityOverrides';
 import { getQuestionsForCurriculumUnit } from './questionBank';
-import { buildUnitQuestions, getUnitQuestionSet } from './questions/units';
+import { buildMoreUnitQuestions, buildUnitQuestions, getUnitQuestionSet, loadMoreUnitQuestionSet } from './questions/units';
 import { getCloudTopicAliases } from './questionTopicAliases';
 import { getReviewedQuestions } from './reviewedQuestions';
 import { getUnitFocus, keepToUnit, UNIT_FOCUS_KEYS } from './unitFocus';
@@ -13,31 +13,51 @@ const AGES = [7, 8, 9, 10];
 const allUnits = SUBJECTS.flatMap((subject) => AGES.flatMap((age) => getCurriculumUnits(subject, age).map((unit) => ({ ...unit, age }))));
 
 describe('lesson focus', () => {
-  it('only names lessons that exist', () => {
+  it('only names lessons that exist', async () => {
     const published = new Set(allUnits.map((unit) => `${unit.subject}|${unit.title}`));
     expect(UNIT_FOCUS_KEYS.filter((key) => !published.has(key))).toEqual([]);
     const written = SUBJECTS.flatMap((subject) => Object.keys(getUnitQuestionSet(subject)).map((title) => `${subject}|${title}`));
     expect(written.filter((key) => !published.has(key))).toEqual([]);
+    for (const subject of SUBJECTS) {
+      const titles = Object.keys(await loadMoreUnitQuestionSet(subject));
+      expect(titles.length, subject).toBeGreaterThan(0);
+      expect(titles.filter((title) => !published.has(`${subject}|${title}`))).toEqual([]);
+    }
   });
 
-  it('has at least ten built-in questions about every lesson', async () => {
+  it('has at least thirty different questions about every lesson', async () => {
     const short: string[] = [];
     for (const { subject, title, bankTopic, age } of allUnits) {
-      const bank = await getQuestionsForCurriculumUnit(subject, bankTopic, age, Difficulty.Medium, 30, [], title);
-      const total = bank.length + getReviewedQuestions(subject, title, age).length;
-      if (total < 10) short.push(`${subject}: ${title} (${total})`);
+      const bank = await getQuestionsForCurriculumUnit(subject, bankTopic, age, Difficulty.Medium, 999, [], title);
+      const total = new Set([...bank, ...getReviewedQuestions(subject, title, age)].map(({ question }) => question)).size;
+      if (total < 30) short.push(`${subject}: ${title} (${total})`);
     }
     expect(short).toEqual([]);
   });
 
-  it('keeps every lesson question valid, unique and with four different answers', () => {
-    const written = SUBJECTS.flatMap((subject) => buildUnitQuestions(
-      subject, getUnitQuestionSet(subject), allUnits.filter((unit) => unit.subject === subject),
-    ));
-    expect(written.length).toBeGreaterThan(400);
+  it('keeps every lesson question valid, unique and with four different answers', async () => {
+    const written = (await Promise.all(SUBJECTS.map(async (subject) => {
+      const units = allUnits.filter((unit) => unit.subject === subject);
+      return [
+        ...buildUnitQuestions(subject, getUnitQuestionSet(subject), units),
+        ...buildMoreUnitQuestions(subject, await loadMoreUnitQuestionSet(subject), units),
+      ];
+    }))).flat();
+    expect(written.length).toBeGreaterThan(2500);
     expect(new Set(written.map((question) => question.id)).size).toBe(written.length);
     expect(written.filter((question) => new Set(question.options).size !== 4).map(({ id }) => id)).toEqual([]);
     expect(written.filter((question) => !applyQuestionQualityControls(question)).map(({ id }) => id)).toEqual([]);
+  });
+
+  it('does not give the answer away by making it the longest', async () => {
+    for (const subject of SUBJECTS) {
+      const questions = Object.values(await loadMoreUnitQuestionSet(subject)).flat();
+      const obvious = questions.filter(([, correct, ...rest]) => {
+        const longestWrong = Math.max(...rest.slice(0, 3).map((option) => option.length));
+        return correct.length >= longestWrong * 1.3 && correct.length - longestWrong >= 6;
+      });
+      expect(obvious.length / questions.length, subject).toBeLessThan(0.3);
+    }
   });
 
   it('does not ask about other periods, body systems or civilisations', async () => {

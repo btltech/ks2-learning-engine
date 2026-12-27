@@ -35,9 +35,12 @@ const normaliseSubject = (raw: string): string => {
 
 /** Questions written for a single lesson, loaded only with their subject. */
 const loadUnitQuestions = async (subject: string): Promise<BankQuestion[]> => {
-  const { getUnitQuestionSet, buildUnitQuestions } = await import('./questions/units');
+  const { getUnitQuestionSet, buildUnitQuestions, buildMoreUnitQuestions, loadMoreUnitQuestionSet } = await import('./questions/units');
   const units = [7, 8, 9, 10].flatMap((age) => getCurriculumUnits(subject, age).map((unit) => ({ ...unit, age })));
-  return buildUnitQuestions(subject, getUnitQuestionSet(subject), units);
+  return [
+    ...buildUnitQuestions(subject, getUnitQuestionSet(subject), units),
+    ...buildMoreUnitQuestions(subject, await loadMoreUnitQuestionSet(subject), units),
+  ];
 };
 
 // Cache for loaded questions to prevent redundant imports
