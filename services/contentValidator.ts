@@ -40,6 +40,15 @@ const inappropriateKeywords = [
   'f**k', 'sh*t', 'a**hole', 'b*tch'
 ];
 
+// Whole words with their usual endings, so "murdered" is caught but "method", "Essex" and "stable" are not.
+const ENDINGS = '(?:s|es|d|ed|bed|ing|bing|er|ers|y|ly|ity|ry|ism|ic|ography|amphetamine|head|house|ment)?';
+const keywordPatterns = inappropriateKeywords.map((keyword) => ({
+  keyword,
+  pattern: new RegExp(`(?<![\\p{L}])${keyword.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/e$/, 'e?')}${ENDINGS}(?![\\p{L}])`, 'iu'),
+}));
+
+const findInappropriateKeywords = (text: string) => keywordPatterns.filter(({ pattern }) => pattern.test(text)).map(({ keyword }) => keyword);
+
 // Patterns that indicate truly harmful content (not educational)
 const problematicPatterns = [
   /\b(how to )(murder|kill someone|harm others)/i,
@@ -52,13 +61,10 @@ const problematicPatterns = [
 // Validate that content is appropriate for children
 export const validateContentForChildren = (content: string): ValidationResult => {
   const issues: string[] = [];
-  const lowerContent = content.toLowerCase();
 
   // Check for inappropriate keywords
-  for (const keyword of inappropriateKeywords) {
-    if (lowerContent.includes(keyword.toLowerCase())) {
-      issues.push(`Content contains potentially inappropriate term: "${keyword}"`);
-    }
+  for (const keyword of findInappropriateKeywords(content)) {
+    issues.push(`Content contains potentially inappropriate term: "${keyword}"`);
   }
 
   // Check for problematic patterns
@@ -230,11 +236,8 @@ export const validateTopicsList = (topics: string[]): ValidationResult => {
 
     // Check for inappropriate keywords directly instead of using validateContentForChildren
     // because validateContentForChildren enforces a minimum length of 50 which is too long for topics
-    const lowerTopic = topic.toLowerCase();
-    for (const keyword of inappropriateKeywords) {
-      if (lowerTopic.includes(keyword)) {
-        issues.push(`Topic ${index + 1} contains potentially inappropriate keyword: ${keyword}`);
-      }
+    for (const keyword of findInappropriateKeywords(topic)) {
+      issues.push(`Topic ${index + 1} contains potentially inappropriate keyword: ${keyword}`);
     }
   });
 

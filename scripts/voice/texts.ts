@@ -33,7 +33,7 @@ export const collectTexts = async (): Promise<RecordedText[]> => {
     const units = AGES.flatMap((age) => getCurriculumUnits(subject, age).map((unit) => ({ age, unit })));
     const topics = new Set(units.map(({ unit }) => unit.bankTopic));
     for (const { age, unit } of units) {
-      add('lesson', subject, (await getReviewedLesson(subject, unit.title, age)) ?? undefined);
+      add('lesson', subject, await getReviewedLesson(subject, unit.title, age) ?? undefined);
       const task = getPracticalTask(subject, unit.title);
       if (task) practicalWords(task, unit.practicalNote).forEach((text) => add('other', subject, text));
     }

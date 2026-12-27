@@ -1,4 +1,5 @@
 import { getCurriculumUnit } from './curriculumSequences';
+import { getFixedLesson, lessonText } from './lessons';
 
 const PSHE_EXPLANATIONS: Record<string, { vocabulary: string[]; explanation: string; practice: string[]; challenge: string }> = {
   'Friendship and respect': {
@@ -90,27 +91,16 @@ const PSHE_MODELS: Record<string, string> = {
   'Preparing for transition': 'Ari lists what is known, writes two questions for school staff and practises the new morning route with a trusted adult.',
 };
 
-export const getReviewedLesson = (subject: string, topic: string, age: number): string | null => {
-  if (subject !== 'PSHE') return null;
+/** The checked wording for a lesson. It is the same for every child, so it can be recorded. */
+export const getReviewedLesson = async (subject: string, topic: string, age: number): Promise<string | null> => {
   const unit = getCurriculumUnit(subject, topic, age);
+  if (!unit) return null;
+  if (subject !== 'PSHE') {
+    const lesson = await getFixedLesson(subject, unit.title, age);
+    return lesson && lessonText(unit.objective, lesson);
+  }
   const content = PSHE_EXPLANATIONS[topic];
-  if (!unit || !content) return null;
-
-  return `# Learning Objective
-${unit.objective}
-
-# Key Vocabulary
-${content.vocabulary.map((item) => `* ${item}`).join('\n')}
-
-# Teach
-${content.explanation}
-
-# Modelled Example
-${PSHE_MODELS[topic]}
-
-# Guided Practice
-${content.practice.map((item) => `* ${item}`).join('\n')}
-
-# Independent Check
-${content.challenge}`;
+  return content ? lessonText(unit.objective, {
+    words: content.vocabulary, teach: [content.explanation], example: [PSHE_MODELS[topic]], practice: content.practice, check: content.challenge,
+  }) : null;
 };
