@@ -225,7 +225,7 @@
         "COERLL-Yorùbá-Yé-Mi"
       ],
       "sourceLicense": "CC BY",
-      "english": "neighborhood",
+      "english": "neighbourhood",
       "objectKey": "audio/yoruba/facebook-mms-tts-yor/1.0/f97dca5fb51215310d7a07c780f12fd3d84194bfa5f048dcb263a69c9c425fdb.mp3",
       "contentType": "audio/mpeg",
       "status": "pending-audio-review",
@@ -840,7 +840,7 @@
         "COERLL-Yorùbá-Yé-Mi"
       ],
       "sourceLicense": "CC BY",
-      "english": "soccer referee",
+      "english": "football referee",
       "objectKey": "audio/yoruba/facebook-mms-tts-yor/1.0/1fe898adc413c0a2c0dc57141dc9fcae87940ef922d9109d9f4be8854184a92d.mp3",
       "contentType": "audio/mpeg",
       "status": "pending-audio-review",
@@ -866,7 +866,7 @@
         "COERLL-Yorùbá-Yé-Mi"
       ],
       "sourceLicense": "CC BY",
-      "english": "person who travels with goods in a truck",
+      "english": "trader who travels with goods in a lorry",
       "objectKey": "audio/yoruba/facebook-mms-tts-yor/1.0/5f04befd13afb839988ee7ffb11f7c79f4231756dc96caa3043d981bdda88b4d.mp3",
       "contentType": "audio/mpeg",
       "status": "pending-audio-review",
@@ -891,7 +891,7 @@
         "COERLL-Yorùbá-Yé-Mi"
       ],
       "sourceLicense": "CC BY",
-      "english": "governing council",
+      "english": "administrator / person in charge",
       "objectKey": "audio/yoruba/facebook-mms-tts-yor/1.0/89d309806eaef07ee52d95f3ceae2c8bf293e596103f02dc573cae82b3dc77ac.mp3",
       "contentType": "audio/mpeg",
       "status": "pending-audio-review",
@@ -1287,7 +1287,7 @@
         "COERLL-Yorùbá-Yé-Mi"
       ],
       "sourceLicense": "CC BY",
-      "english": "fall season",
+      "english": "autumn",
       "objectKey": "audio/yoruba/facebook-mms-tts-yor/1.0/2eced22901ac34e1761e2a37862a15e7a1ab4a4699958f522db2557006cf071f.mp3",
       "contentType": "audio/mpeg",
       "status": "pending-audio-review",
@@ -1755,7 +1755,7 @@
       "objectKey": "audio/yoruba/facebook-mms-tts-yor/1.0/4870431dccd6ed3c679c3edf948efc71246483b9c2b65067415300612d9d5fbe.mp3",
       "contentType": "audio/mpeg",
       "status": "pending",
-      "english": "brown / reddish-brown shade",
+      "english": "red / the colour red",
       "pronunciationGuide": "ah-WAW KPOO-kpah"
     },
     {
@@ -2099,7 +2099,7 @@
         "COERLL-Yorùbá-Yé-Mi"
       ],
       "sourceLicense": "CC BY",
-      "english": "the healers",
+      "english": "Ifá priest / traditional healer",
       "objectKey": "audio/yoruba/facebook-mms-tts-yor/1.0/80c7da84f029a582b416bde872d87f3995a100a0b19282696788d2e4524fae64.mp3",
       "contentType": "audio/mpeg",
       "status": "pending-audio-review",
@@ -2388,7 +2388,7 @@
         "COERLL-Yorùbá-Yé-Mi"
       ],
       "sourceLicense": "CC BY",
-      "english": "such as Ò«un and Æya",
+      "english": "such as Ọ̀ṣun and Ọya",
       "objectKey": "audio/yoruba/facebook-mms-tts-yor/1.0/31aaf829425a4d63d1c048e7f7886b49df6225ec01e526e96b71646aab5068cb.mp3",
       "contentType": "audio/mpeg",
       "status": "pending-audio-review",
@@ -2701,32 +2701,6 @@
       ]
     },
     {
-      "id": "yo-f95072eff0d078c6",
-      "text": "dìódóráõtì",
-      "language": "yo",
-      "model": "facebook/mms-tts-yor",
-      "speed": 1,
-      "format": "mp3",
-      "hash": "f95072eff0d078c6479b5da36672d460d1c276d569c4d41f8281030a8a083fd4",
-      "category": "Nouns",
-      "source": "COERLL-Yorùbá-Yé-Mi",
-      "sources": [
-        "COERLL-Yorùbá-Yé-Mi"
-      ],
-      "sourceLicense": "CC BY",
-      "english": "deodorant",
-      "objectKey": "audio/yoruba/facebook-mms-tts-yor/1.0/f95072eff0d078c6479b5da36672d460d1c276d569c4d41f8281030a8a083fd4.mp3",
-      "contentType": "audio/mpeg",
-      "status": "pending-audio-review",
-      "reviewed": false,
-      "ownerApproved": true,
-      "ownerApprovalNote": "Approved by project owner for initial generation; revisit pronunciation/content as needed.",
-      "reviewNotes": [
-        "PDF text-layer normalization; native-speaker approval required",
-        "Unresolved legacy glyph 'õ'; verify the syllabic nasal/tone"
-      ]
-    },
-    {
       "id": "yo-11fb0404f4f42ec0",
       "text": "dòdò",
       "language": "yo",
@@ -2865,7 +2839,7 @@
         "COERLL-Yorùbá-Yé-Mi"
       ],
       "sourceLicense": "CC BY",
-      "english": "pediatrician",
+      "english": "children’s doctor",
       "objectKey": "audio/yoruba/facebook-mms-tts-yor/1.0/b0f718b094bc02b0be42bbedafab948fcce09b510670ac0ad65505e705ed9628.mp3",
       "contentType": "audio/mpeg",
       "status": "pending-audio-review",
@@ -3225,7 +3199,7 @@
         "COERLL-Yorùbá-Yé-Mi"
       ],
       "sourceLicense": "CC BY",
-      "english": "leaf (green color)",
+      "english": "leaf",
       "objectKey": "audio/yoruba/facebook-mms-tts-yor/1.0/ce4a10506a27f0c14bc5b072f0f85c0ae8cb69e4f59a858c9641dbc1302209ec.mp3",
       "contentType": "audio/mpeg",
       "status": "pending-audio-review",
@@ -4784,7 +4758,7 @@
         "COERLL-Yorùbá-Yé-Mi"
       ],
       "sourceLicense": "CC BY",
-      "english": "apartment / flat",
+      "english": "flat",
       "objectKey": "audio/yoruba/facebook-mms-tts-yor/1.0/99ccc23707aa57e984312d162bd09a89c1f81901bb76b88bdcb88b9e6ffed440.mp3",
       "contentType": "audio/mpeg",
       "status": "pending-audio-review",
@@ -6631,7 +6605,7 @@
         "COERLL-Yorùbá-Yé-Mi"
       ],
       "sourceLicense": "CC BY",
-      "english": "plantain chips",
+      "english": "plantain crisps",
       "objectKey": "audio/yoruba/facebook-mms-tts-yor/1.0/a3ebae2d045637bf2f0c319df6d8e5ae39437c57728b303f2c315aa25aa3ffa9.mp3",
       "contentType": "audio/mpeg",
       "status": "pending-audio-review",
@@ -7919,32 +7893,6 @@
       "status": "pending",
       "english": "one / a (singular marker)",
       "pronunciationGuide": "KAHN"
-    },
-    {
-      "id": "yo-6d2449b9d2732dd2",
-      "text": "kàõtíìnì",
-      "language": "yo",
-      "model": "facebook/mms-tts-yor",
-      "speed": 1,
-      "format": "mp3",
-      "hash": "6d2449b9d2732dd2f66c17a25446ade9b7c7a449a20f0a9f3095ceefe02ec83f",
-      "category": "Nouns",
-      "source": "COERLL-Yorùbá-Yé-Mi",
-      "sources": [
-        "COERLL-Yorùbá-Yé-Mi"
-      ],
-      "sourceLicense": "CC BY",
-      "english": "canteen/restaurant",
-      "objectKey": "audio/yoruba/facebook-mms-tts-yor/1.0/6d2449b9d2732dd2f66c17a25446ade9b7c7a449a20f0a9f3095ceefe02ec83f.mp3",
-      "contentType": "audio/mpeg",
-      "status": "pending-audio-review",
-      "reviewed": false,
-      "ownerApproved": true,
-      "ownerApprovalNote": "Approved by project owner for initial generation; revisit pronunciation/content as needed.",
-      "reviewNotes": [
-        "PDF text-layer normalization; native-speaker approval required",
-        "Unresolved legacy glyph 'õ'; verify the syllabic nasal/tone"
-      ]
     },
     {
       "id": "yo-fb29242248fe323f",
@@ -9942,7 +9890,7 @@
         "COERLL-Yorùbá-Yé-Mi"
       ],
       "sourceLicense": "CC BY",
-      "english": "bring out your math books",
+      "english": "bring out your maths books",
       "objectKey": "audio/yoruba/facebook-mms-tts-yor/1.0/6d1d269f428460abbce5ed5a36694a09ea09a010683a5a639ff2408ca80b4355.mp3",
       "contentType": "audio/mpeg",
       "status": "pending-audio-review",

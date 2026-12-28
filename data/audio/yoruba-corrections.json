@@ -1,0 +1,22 @@
+{
+  "note": "Corrections to the imported Yoruba word list. Run scripts/correct-yoruba-manifest.mjs to apply them to a list.",
+  "english": {
+    "àwọ̀ pupa": "red / the colour red",
+    "alákòóso": "administrator / person in charge",
+    "babaláwo": "Ifá priest / traditional healer",
+    "bíi Òṣun àti Ọya": "such as Ọ̀ṣun and Ọya",
+    "àdúgbò": "neighbourhood",
+    "dókítà ọmọdé": "children’s doctor",
+    "ewé": "leaf",
+    "alábòójútó erée bọ́ọ̀lù àfẹsẹ̀gbá": "football referee",
+    "alájàpá": "trader who travels with goods in a lorry",
+    "àsìkòo fọ́ọ̀lù": "autumn",
+    "fúláàtì": "flat",
+    "ìpékeré": "plantain crisps",
+    "mú ìwé ìṣiròo yín jáde": "bring out your maths books"
+  },
+  "held": {
+    "dìódóráõtì": "õ is not a Yoruba letter. A Yoruba speaker must confirm the spelling.",
+    "kàõtíìnì": "õ is not a Yoruba letter. A Yoruba speaker must confirm the spelling."
+  }
+}

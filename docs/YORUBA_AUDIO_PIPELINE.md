@@ -9,7 +9,7 @@ model + language + playback speed + output format + exact text
 ```
 
 The original app inventory contained 83 unique Yoruba phrases. After the
-curriculum expansion and queue promotion, the manifest now has **733 unique
+curriculum expansion and queue promotion, the manifest now has **731 unique
 entries** (above the 450+ Phase 1 target) after slash-separated vocabulary
 alternatives were split into separate entries. The Meta model is a speech
 synthesizer, not a dictionary, so there is no vocabulary list to export from the
@@ -119,3 +119,11 @@ The application should look up this key first and only synthesize on a cache mis
 The key must include language, model, speed, format, and the exact text hash.
 Question audio should be generated on demand; the reusable lesson pack is the
 first batch to publish.
+
+## Correcting a word or a translation
+
+1. Change `data/audio/yoruba-corrections.json`. Put a wrong translation under `english`. Put a word that a Yoruba speaker must check under `held`.
+2. Run `node scripts/correct-yoruba-manifest.mjs data/audio/yoruba-audio-manifest.json`.
+3. Download the live list from `https://demiwuraks2.co.uk/api/yoruba-audio?manifest=1`, run the same script on it, and upload it to the `demiwuraks2-yoruba-audio` bucket as `audio/yoruba/curated-450-v1/manifest.json`.
+
+Run step 2 again after you add words from the review queue. The recordings do not change.
