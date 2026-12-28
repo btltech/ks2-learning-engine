@@ -30,7 +30,7 @@ const lessons: SubjectLessons = {
         'The internet is great for learning and playing. A few rules help to keep it safe.',
         'Keep personal information private. Do not share passwords with friends. A parent or carer can help you look after them.',
         'People online are not always who they say they are. Never agree to meet someone you know only online.',
-        'Be kind. If you would not say it to someone’s face, do not type it. If something upsets you, stop, and tell a trusted adult. You will not be in trouble for telling.',
+        'Be kind. If you would not say it to someone’s face, do not type it. If something upsets you, stop, and tell a trusted adult. Telling is the right thing to do. If they do not help, tell another adult.',
       ],
       example: ['A player in a game asks, “Which school do you go to?”', 'Stop. That is personal information.', 'Do not answer, even if they seem friendly.', 'Tell a trusted adult, who can help you block or report the player.'],
       practice: ['Which is safe to share: your favourite colour or your address? Hint: could it help a stranger to find you?', 'A friend is being teased in a group chat. What could you do? Hint: think of being kind and of telling someone.'],
