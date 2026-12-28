@@ -28,7 +28,9 @@ function schoolWords(text) {
   // in a sum, a dash between numbers is a take-away, not a range such as 1939–1945
   const sum = /[=×÷+]/.test(text) ? text
     .replace(/(\d\)?) [-–] (?=\(?\d)/g, '$1 − ')
-    .replace(/(\d)[-–](?=\d[\d,.]*\s?=)/g, '$1 − ') : text;
+    // every take-away in a run such as 5-8+10=7 or (8-3)×2
+    .replace(/\d[\d,.]*(?:\)?\s?[-–−+×÷*=]\s?\(?\d[\d,.]*)+/g, (run) => (/[+×÷*=]/.test(run) ? run.replace(/(\d\)?)[-–](?=\(?\d)/g, '$1 − ') : run))
+    .replace(/(\d)[-–](?=\d+,? (?:needs? )?borrow)/g, '$1 − ') : text;
   let said = sum
     .replace(/\u2011/g, '-')
     .replace(/[\u00a0\u202f\u2009]/g, ' ')
@@ -44,7 +46,7 @@ function schoolWords(text) {
     .replace(/(?<![\p{L}\d])(\d*[a-z]|\d[\d,.]*) [-–] (?=(?:\d*[a-z]|\d[\d,.]*)(?![\p{L}\d]))/gu, (found, first, at, whole) => (/[=×÷+?]/.test(whole) ? `${first} − ` : found))
     // a sum on its own, or one to work out, as in 12-7
     .replace(/^[\d\s,.()+−×÷–-]+$/, (all) => all.replace(/(\d\)?)\s?[-–]\s?(?=\(?\d)/g, '$1 − '))
-    .replace(/\b(what is|work out|calculate|find) (\d[\d,.]*)\s?[-–]\s?(?=\d[\d,.]*(?:[.?]|$))/gi, '$1 $2 − ')
+    .replace(/\b(what is|work out|calculate|find) ((?:\d[\d,.]*\s?[-–]\s?)+)(?=\d[\d,.]*(?:[.?]|$))/gi, (_, start, run) => `${start} ${run.replace(/\s?[-–]\s?/g, ' − ')}`)
     // a missing part of a fraction
     .replace(/(?:\?|□|_{2,})\s?\/\s?(\d{1,4})(?!\d)/g, (_, bottom) => { const name = PARTS[Number(bottom)]; return name ? `how many ${name[1] ?? `${name[0]}s`}` : `what number over ${number(bottom)}`; })
     .replace(/(?<![\d/.,])(\d{1,4})\s?\/\s?(?:\?|□|_{2,})/g, (_, top) => `${number(top)} over what number`)
@@ -89,7 +91,7 @@ const romanLetters = (text) => (/\bRoman numeral/i.test(text) || /\b[IVXLCDM]{2,
 const letterA = (text) => text
   .replace(/\b[A-Z](?: [A-Z]\b(?!-))+(?!['’])/g, (run) => run.replace(/ /g, '-').replace(/\bA\b/g, 'eigh').replace(/(?<=-)I\b/g, 'eye'))
   .replace(/(?<=[\p{L}\d] )A\b(?!['’]| [A-Z][a-z])/gu, 'eigh')
-  .replace(/\b[A-Z](?:, (?:[A-Z]|apostrophe|hyphen)\b(?!['’]))+/g, (run) => run.replace(/\bA\b/g, 'eigh'))
+  .replace(/\b[A-Z](?:, (?:[A-Z]|apostrophe|hyphen|space)\b(?!['’]))+/g, (run) => run.replace(/\bA\b/g, 'eigh'))
   .replace(/\bA(?=, [A-G]\b)|(?<=\b[A-G],? (?:and |or )?)A\b(?=[,.;]|$)|^A$|^a$/g, 'eigh');
 
 export function say(text) {

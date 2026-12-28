@@ -151,7 +151,7 @@ export const buildYorubaPackQuestions = (
   entries: Awaited<ReturnType<typeof getYorubaAudioEntries>>,
 ): QuizQuestion[] => {
   const ordered = getYorubaLessonEntries(entries, topic, entries.length);
-  return ordered.map((entry, index) => {
+  const forward = ordered.map((entry, index) => {
     const distractors = ordered
       .slice(index + 1)
       .concat(ordered.slice(0, index))
@@ -174,6 +174,30 @@ export const buildYorubaPackQuestions = (
       cognitiveLevel: CLevel.Remember,
     };
   });
+  // Asked the other way round as well, so a lesson with only six words still fills a quiz of ten.
+  const backward = ordered.flatMap((entry, index) => {
+    const wrong: string[] = [];
+    for (const { english } of ordered.slice(index + 1).concat(ordered.slice(0, index))) {
+      if (english && ![entry.english, ...wrong].some((known) => shareMeaning(known, english))) wrong.push(english);
+      if (wrong.length === 3) break;
+    }
+    if (!entry.english || wrong.length < 3) return [];
+    const position = (index + 1) % 4;
+    return [{
+      id: `r2-yoruba-meaning-${entry.hash}`,
+      subject: 'Yoruba',
+      topic,
+      ageGroup: [age],
+      difficulty,
+      question: `What does “${entry.text}” mean?`,
+      options: [...wrong.slice(0, position), entry.english, ...wrong.slice(position)],
+      correctAnswer: entry.english,
+      explanation: `${entry.text} means “${entry.english}”.`,
+      questionType: QType.MultipleChoice,
+      cognitiveLevel: CLevel.Remember,
+    }];
+  });
+  return [...forward, ...backward];
 };
 
 /**
@@ -272,7 +296,7 @@ export const generateQuiz = async (
         let available = liveQuestions.filter((question) => !usedIds.includes(question.id || ''));
         if (available.length < 10) {
           resetUsedQuestions(subject, topic, studentAge, difficulty);
-          available = liveQuestions;
+          available = [...available, ...liveQuestions.filter((question) => usedIds.includes(question.id || ''))];
         }
         const selected = available.slice(0, 10);
         markQuestionsAsUsed(subject, topic, studentAge, difficulty, selected.map((question) => question.id || ''));

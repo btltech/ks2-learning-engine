@@ -48,6 +48,13 @@ describe('practical and written activities', () => {
     expect(loadPracticalWork('Maths', 'Place value to 1,000').text).toBe('My own words');
   });
 
+  it('lets a child read what they wrote before the question changed', () => {
+    localStorage.setItem('ks2_practical_work', JSON.stringify({ 'Maths|Fractions, decimals and percentages': { text: '30% off the coat', finished: true, ticked: [0] } }));
+    render(<PracticalActivity subject="Maths" topic="Fractions, decimals and percentages" task={writing} />);
+    expect(screen.getByLabelText('Your answer')).toHaveValue('');
+    expect(screen.getByText('30% off the coat')).toBeInTheDocument();
+  });
+
   it('shows what is needed and the safety note, with no writing box, for something to make', () => {
     render(<PracticalActivity subject="Science" topic="Electricity" task={making} safetyNote="Ask an adult first." />);
     expect(screen.getByText('Ask an adult first.')).toBeInTheDocument();

@@ -264,12 +264,14 @@ const foundationSequences: Record<string, YearSequence> = {
     ],
     [YearGroup.Year4]: [
       ['Families and relationships', 'Respect different families and recognise caring relationships.', 'Relationships'],
+      ['Growing up and body safety', 'Name parts of the body correctly, prepare for the changes of puberty, and know who can help.', 'Growing Up'],
       ['Conflict and repair', 'Resolve disagreement calmly and know when to seek help.', 'Friendship'],
       ['Money choices', 'Understand spending, saving and that choices have consequences.', 'Money'],
     ],
     [YearGroup.Year5]: [
       ['Identity and belonging', 'Value individuality and challenge unfair treatment safely.', 'Relationships'],
       ['Health and wellbeing', 'Connect sleep, movement, food and routines with wellbeing.', 'Wellbeing'],
+      ['First aid and keeping safe', 'Give simple first aid, call for help, and stay safe near water, roads, railways and fire.', 'First Aid', 'First aid is best learned with a trained adult. This lesson does not replace a course.'],
       ['Media and influence', 'Evaluate how media can influence choices and self-image.', 'Media Literacy'],
     ],
     [YearGroup.Year6]: [

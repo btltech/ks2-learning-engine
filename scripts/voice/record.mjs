@@ -132,7 +132,7 @@ async function speak(text) {
 const quiet = (seconds) => new Float32Array(Math.round(seconds * RATE));
 
 /** "hear: H, E, A, R", as written by utils/spokenAnswers.ts. */
-const SPELLED = /^([^:]+): ((?:[A-Z]|apostrophe|hyphen)(?:, (?:[A-Z]|apostrophe|hyphen))+)$/;
+const SPELLED = /^([^:]+): ((?:[A-Z]|apostrophe|hyphen|space)(?:, (?:[A-Z]|apostrophe|hyphen|space))+)$/;
 const letters = new Map();
 /** Said in a row, letters blur: "they" comes out as T, H, D, Y. Each one is said alone and reused. */
 async function speakLetter(letter) {
@@ -147,8 +147,21 @@ async function recordSpelling(word, spelling) {
 }
 
 async function record(text) {
-  const spelled = text.match(SPELLED);
-  if (spelled) return recordSpelling(spelled[1], spelled[2]);
+  // An answer such as "The cats’ toys" has the words that matter spelled on the lines after it.
+  const lines = text.split('\n');
+  if (lines.some((line) => SPELLED.test(line))) {
+    const sound = [];
+    for (const [index, line] of lines.entries()) {
+      if (index) sound.push(quiet(PAUSE.sentence));
+      const spelled = line.match(SPELLED);
+      sound.push(...(spelled ? await recordSpelling(spelled[1], spelled[2]) : await recordPieces(line)));
+    }
+    return sound;
+  }
+  return recordPieces(text);
+}
+
+async function recordPieces(text) {
   const sound = [];
   const pieces = toPieces(text);
   for (const [index, piece] of pieces.entries()) {

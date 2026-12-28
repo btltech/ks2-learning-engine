@@ -218,6 +218,8 @@ export const mathsMoreQuestions: UnitQuestionSet = {
     ['What is 3/4 × 5?', '3 3/4', '15/20', '3/20', '5 3/4', '3/4 × 5 is 15 quarters, which is 3 wholes and 3 quarters.'],
     ['Which is the smallest?', '3/10', '0.35', '40%', '1/2', 'As percentages they are 30%, 35%, 40% and 50%.'],
     ['Jo reads 1/2 of a book on Saturday and 1/4 on Sunday. How much is left to read?', '1/4', '3/4', '1/2', '2/6', '1/2 + 1/4 = 3/4, so 1/4 is left.'],
+    ['What is 5/8 as a percentage?', '62.5%', '58%', '50%', '85%', '5 ÷ 8 = 0.625, and 0.625 × 100 = 62.5.'],
+    ['8 does not go into 100 exactly. How can you still change 1/8 into a percentage?', 'Work out 1 ÷ 8, then multiply by 100', 'Write 8 with a percent sign', 'Work out 8 ÷ 1, then add 100', 'Add 1 and 8, then multiply by 10', '1 ÷ 8 = 0.125, so 1/8 is 12.5%. This works for every fraction.'],
   ],
   'Calculating with fractions and percentages': [
     ['What is 50% of 80?', '40', '50', '30', '130', '50% means a half, and half of 80 is 40.'],
@@ -308,5 +310,7 @@ export const mathsMoreQuestions: UnitQuestionSet = {
     ['Two straight lines cross. One angle is 65°. How big is the angle opposite it?', '65°', '115°', '25°', '130°', 'Angles opposite each other where two lines cross are equal.'],
     ['A cuboid has a volume of 60 cm³. It is 5 cm long and 4 cm wide. How high is it?', '3 cm', '12 cm', '15 cm', '51 cm', '5 × 4 = 20, and 60 ÷ 20 = 3.'],
     ['Which two rectangles have the same area?', '6 by 4 and 8 by 3', '5 by 5 and 6 by 3', '10 by 2 and 6 by 6', '7 by 2 and 5 by 4', '6 × 4 = 24 and 8 × 3 = 24.'],
+    ['A parallelogram has a base of 10 cm, a sloping side of 7 cm and a perpendicular height of 6 cm. What is its area?', '60 cm²', '70 cm²', '420 cm²', '23 cm²', 'Use the perpendicular height, not the sloping side: 10 × 6 = 60.'],
+    ['What is the perpendicular height of a triangle?', 'The distance from base to top, at a right angle to the base', 'The length of its longest sloping side', 'The distance all the way around it', 'The length of its base divided by 2', 'A sloping side is longer than the perpendicular height, so it gives the wrong area.'],
   ],
 };

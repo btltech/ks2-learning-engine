@@ -116,6 +116,33 @@ describe('QuizView check then next', () => {
     expect(buildQuizResults).toHaveBeenCalledOnce();
   });
 
+  it('stops the voice and the microphone when the child says stop', async () => {
+    render(<QuizView {...props} />);
+    await screen.findByRole('radio', { name: 'Option: Two' });
+    hooks.cancel.mockClear();
+    hooks.discardListening.mockClear();
+    act(() => voice.onCommand?.('stop'));
+    expect(hooks.cancel).toHaveBeenCalledOnce();
+    expect(hooks.discardListening).toHaveBeenCalledOnce();
+    expect(screen.getByText(/^Stopped\./)).toHaveAttribute('role', 'status');
+    click('Answer by voice');
+    expect(screen.queryByText(/^Stopped\./)).toBeNull();
+  });
+
+  it('keeps the chosen answer when it hears something unclear or “previous”, and explains', async () => {
+    render(<QuizView {...props} />);
+    const first = await screen.findByRole('radio', { name: 'Option: Two' });
+    act(() => voice.onCommand?.('selectA'));
+    act(() => voice.onCommand?.('unclear'));
+    expect(first).toHaveAttribute('aria-checked', 'true');
+    expect(screen.getByText(/did not hear one clear answer/)).toBeInTheDocument();
+    act(() => voice.onCommand?.('previous'));
+    expect(screen.getByText(/does not go back/)).toBeInTheDocument();
+    act(() => voice.onCommand?.('selectB'));
+    expect(screen.queryByText(/does not go back/)).toBeNull();
+    expect(buildQuizResults).not.toHaveBeenCalled();
+  });
+
   it('never listens while the question is being read aloud', async () => {
     const { rerender } = render(<QuizView {...props} />);
     await screen.findByRole('radio', { name: 'Option: Two' });

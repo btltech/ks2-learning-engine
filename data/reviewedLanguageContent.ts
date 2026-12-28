@@ -90,7 +90,7 @@ const YORUBA: Record<string, LanguageUnitPack> = {
       ['píìnkì', 'pink', 'PEEN-kee'],
       ['àwọ̀ ewé', 'green', 'ah-WAW eh-weh'],
       ['àwọ̀ pọ́pù', 'purple', 'ah-WAW paw-POO'],
-      ['àwọ̀ pupa', 'brown / reddish-brown shade', 'ah-WAW KPOO-kpah'],
+      ['àwọ̀ pupa', 'red / the colour red', 'ah-WAW KPOO-kpah'],
       ['ìwé', 'book', 'ee-WEH'],
       ['àga', 'chair', 'ah-GAH'],
     ],

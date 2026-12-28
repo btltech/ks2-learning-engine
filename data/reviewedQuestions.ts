@@ -29,7 +29,7 @@ const QUESTIONS: Record<string, ReviewedQuestion[]> = {
   ],
   'Staying safe online': [
     ['A game asks for your home address. What should you do?', 'Do not share it and tell a trusted adult', 'Post it publicly', 'Swap it for coins', 'Personal information should not be shared without trusted-adult help.'],
-    ['Someone online makes you uncomfortable. What is the safest response?', 'Stop contact, save evidence and tell a trusted adult', 'Meet them alone', 'Send more personal details', 'Blocking, reporting and getting adult support are safe steps.'],
+    ['Someone online makes you uncomfortable. What is the safest response?', 'Stop replying and tell a trusted adult', 'Meet them alone', 'Send more personal details', 'An adult can help you to block and report them. You do not have to collect proof yourself.'],
     ['Which password is safest?', 'A long unique passphrase', 'password', 'Your first name', 'Long, unique passwords are harder to guess.'],
     ['Which of these is personal information?', 'Your home address', 'Your favourite colour', 'The name of a film', 'Personal information can be used to find or contact you.'],
     ['Someone you only know online asks for a photo of you. What should you do?', 'Say no and tell a trusted adult', 'Send one', 'Send a photo of a friend', 'People online may not be who they say they are.'],

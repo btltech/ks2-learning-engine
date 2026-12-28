@@ -149,7 +149,8 @@ function expandNumbers(text) {
         // telephone numbers, digit by digit
         .replace(/(?<![\d.,])(?:\d{10,}|0\d{4,})(?![\d,]|\.\d)/g, spellOut)
         .replace(/\b0\d{2,4} \d{3,4}(?: \d{3,4})?\b/g, (number) => number.split(' ').map(spellOut).join(', '))
-        .replace(/\b(call|ring|dial|phone|calling|ringing|dialling|text) (999|112|111|101|105|159)\b/gi, (_, verb, number) => `${verb} ${spellOut(number)}`)
+        .replace(/\b(call|calls|called|ring|dial|phone|calling|ringing|dialling|text) (999|112|111|101|105|159)\b/gi, (_, verb, number) => `${verb} ${spellOut(number)}`)
+        .replace(/\b(999|112|111|101)(?= call\b)/g, (number) => spellOut(number))
         .replace(/\bon (999|112|111|101|105|159)(?=[.,;) ]|$)/g, (_, number) => `on ${spellOut(number)}`)
         .replace(/\b7726\b/g, '7 7 2 6')
         .replace(/([£$€])\s?(\d+(?:,\d{3})*(?:\.\d+)?)(?:(bn|tn|k|K|m)\b|( (?:thousand|million|billion|trillion))\b)?/g, sayMoney)
@@ -161,14 +162,14 @@ function expandNumbers(text) {
     if (plan) said = said.replace(/\b1:(?=\d)/g, '1 to ')
     const clock = /\b(minutes?|hours?|late|early|clock|morning|afternoon|evening|night|bus|train|time|arriv\w*|leaves?)\b/i.test(text)
     if (!ratio && clock) said = said.replace(/\b(\d):([0-5]\d)\b(?!,\d)/g, sayTime)
-    if (ratio) said = said.replace(/(\d)\s?:\s?(?=\d)/g, '$1 to ')
+    if (ratio) said = said.replace(/(\d)(?::|\s:\s)(?=\d)/g, '$1 to ')
     said = said
         .replace(/\b([01]?\d|2[0-3]):([0-5]\d):([0-5]\d)\b/g, (_, h, m, s) => `${Number(h)} ${m} and ${Number(s)} seconds`)
         .replace(/\b(\d{1,2}):00(?=\s?(?:am|pm|a\.m|p\.m)\b)/g, (_, h) => `${Number(h)}`)
         .replace(/\b([01]\d|2[0-3]):([0-5]\d)\b/g, sayTime)
         .replace(/\b(\d):([0-5]\d)(?=\s?(?:am|pm)\b)/g, sayTime)
         .replace(/\b((?:at|by|from|until|till|to|past|around|about|before|after|between|and) )(\d):([0-5]\d)\b(?!,\d)/gi, (_, before, h, m) => `${before}${sayTime(_, h, m)}`)
-        .replace(/(\d)\s?:\s?(?=\d)/g, '$1 to ')
+        .replace(/(\d)(?::|\s:\s)(?=\d)/g, '$1 to ')
     // units
     const count = (whole, offset, number, name) => (Number(number) === 1 && ONE.test(whole.slice(0, offset) + number) ? singular(name) : name)
     said = said

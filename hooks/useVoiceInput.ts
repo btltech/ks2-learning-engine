@@ -7,7 +7,7 @@
 
 import { useState, useCallback, useEffect, useRef } from 'react';
 import type { ISpeechRecognition } from '../types/speechRecognition.d';
-import { detectCommand, type VoiceCommand } from '../utils/voiceCommands';
+import { commandFromGuesses, type VoiceCommand } from '../utils/voiceCommands';
 
 export interface VoiceInputConfig {
   language?: string;
@@ -110,7 +110,7 @@ export const useVoiceInput = (config: VoiceInputConfig = {}): UseVoiceInputRetur
         
         // The browser's second guess can be right when its first is not.
         const latest = Array.from(event.results[event.results.length - 1] as ArrayLike<{ transcript: string }>, (guess) => guess.transcript);
-        const command = [finalTranscript, ...latest].map(detectCommand).find(Boolean);
+        const command = commandFromGuesses([finalTranscript, ...latest]);
         if (command) onCommandRef.current?.(command);
       }
 
