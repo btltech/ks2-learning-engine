@@ -29,9 +29,9 @@ const lessons: SubjectLessons = {
       teach: [
         'A prefix changes the meaning of a word. The prefix un means not, so unhappy means not happy. The prefix re means again, so replay means play again.',
         'A suffix goes at the end. Add ly to quick and you get quickly.',
-        'Sometimes the root word changes. If it ends in a consonant and then y, change the y to i. Happy becomes happily. Keep the y before ing, so carry becomes carrying.',
+        'Sometimes the root word changes. If it ends in a consonant and then y, change the y to i. Happy becomes happily. Keep the y before ing, so carry becomes carrying. Some short words keep the y before ness and ly too, so shy becomes shyness and shyly.',
         'If a short word ends in one vowel and one consonant, double the last letter before ing or ed. Hop becomes hopping. Never double w, x or y, so play becomes playing.',
-        'In a longer word, double the letter only if you say the last part strongly. Begin becomes beginning, but garden becomes gardening.',
+        'In a longer word, double the letter only if you say the last part strongly. Begin becomes beginning, but garden becomes gardening. Words that end in one vowel and l are an exception. In British spelling, double the l, so travel becomes travelling.',
       ],
       example: ['Add ed to the word carry.', 'Carry ends in a consonant and then y.', 'Change the y to i, then add ed.', 'The new word is carried.'],
       practice: ['Add a prefix to the word lucky so that it means not lucky. Hint: which prefix means not?', 'Add ing to the word swim. Hint: look at the last two letters.'],

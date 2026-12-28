@@ -40,6 +40,10 @@ export const englishMoreQuestions: UnitQuestionSet = {
     ['Which word ends with the “shun” sound?', 'station', 'stated', 'stadium', 'stationed', 'The letters -tion say “shun” at the end of station.'],
     ['Which is the right way to add “ing” to play?', 'playing', 'playying', 'plaiing', 'plaing', 'Never double the letter y.'],
     ['Which is the right way to add “ing” to garden?', 'gardening', 'gardenning', 'gardning', 'gardeneing', 'The end of garden is not said strongly, so do not double the n.'],
+    ['What is the correct spelling when you add -ness to “shy”?', 'shyness', 'shiness', 'shynes', 'shyeness', 'Happy becomes happiness, but shy is an exception. It keeps its y.'],
+    ['What is the correct British spelling when you add -ing to “travel”?', 'travelling', 'traveling', 'travleing', 'travelleing', 'In British spelling, a word that ends in one vowel and l doubles the l.'],
+    ['What is the correct British spelling when you add -ed to “cancel”?', 'cancelled', 'canceled', 'cancled', 'cancelld', 'Cancel ends in one vowel and l, so double the l.'],
+    ['What is the correct spelling when you add -ness to “happy”?', 'happiness', 'happyness', 'hapiness', 'happines', 'Happy ends in a consonant and y, so change the y to i.'],
   ],
   'Sentence structure': [
     ['What must every sentence start with?', 'A capital letter', 'A comma', 'A noun', 'A full stop', 'A capital letter shows the reader that a new sentence has begun.'],

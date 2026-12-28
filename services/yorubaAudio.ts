@@ -1,3 +1,5 @@
+import corrections from '../data/audio/yoruba-corrections.json';
+
 export interface YorubaAudioEntry {
   text: string;
   english?: string;
@@ -33,28 +35,18 @@ const manifestKeyVariants = (value: string): string[] => {
   return withoutTerminalPunctuation && withoutTerminalPunctuation !== normalized ? [normalized, withoutTerminalPunctuation] : [normalized];
 };
 
-/** Translations that were wrong in the imported word list. */
-const CORRECT_ENGLISH: Record<string, string> = {
-  'àwọ̀ pupa': 'red / the colour red',
-  'alákòóso': 'administrator / person in charge',
-  'àdúgbò': 'neighbourhood',
-  'dókítà ọmọdé': 'paediatrician / children’s doctor',
-  'ewé': 'leaf',
-  'babaláwo': 'Ifá priest / traditional healer',
-};
-/** "õ" is not a Yoruba letter. It stands for a letter that was lost in the import, so the word waits for a Yoruba speaker. */
-const isDoubtful = (text: string): boolean => /õ/i.test(text.normalize('NFC'));
+/** The stored word list is corrected from the same file. This protects children from an older copy of the list. */
+const CORRECT_ENGLISH = new Map(Object.entries(corrections.english));
+const HELD = new Set(Object.keys(corrections.held));
 
 async function loadEntries(): Promise<YorubaAudioEntry[]> {
   const response = await fetch(MANIFEST_URL, { cache: 'no-cache', headers: { Accept: 'application/json' } });
   if (!response.ok) throw new Error(`Yoruba audio manifest unavailable (${response.status})`);
   const manifest = await response.json() as YorubaAudioManifest;
   return (manifest.entries || []).filter((entry) => entry && typeof entry.text === 'string' && /^[a-f0-9]{32}$/i.test(entry.hash))
-    // these two names were garbled when the word list was imported
-    .map((entry) => (entry.english?.includes('Ò«un and Æya') ? { ...entry, english: entry.english.replace('Ò«un and Æya', 'Ọ̀ṣun and Ọya') } : entry))
-    .filter((entry) => !isDoubtful(entry.text))
+    .filter((entry) => !HELD.has(entry.text.normalize('NFC')))
     .map((entry) => {
-      const english = CORRECT_ENGLISH[entry.text.normalize('NFC')];
+      const english = CORRECT_ENGLISH.get(entry.text.normalize('NFC'));
       return english ? { ...entry, english } : entry;
     });
 }

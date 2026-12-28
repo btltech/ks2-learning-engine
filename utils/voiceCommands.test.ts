@@ -28,6 +28,7 @@ describe('quiz voice commands', () => {
   it.each([
     'not answer B', 'answer B or C', 'B or C', 'not B', 'it’s not B', 'don’t choose B', 'answer B or answer C', 'the first or the second one', 'answer B and D',
     'either A or B', 'answer B is wrong', 'answer B isn’t right', 'answer A, answer C', 'answer B D', 'answer B, no', 'it’s not A, it’s C', 'I don’t want option C', 'anything except B',
+    'I think answer B maybe C', 'answer B maybe C', 'B maybe C', 'maybe C', 'answer B perhaps answer D', 'I think B but it could be C', 'answer B C', 'B versus D', 'the answer is a dog',
   ])('chooses nothing from "%s", and says so', (said) => { expect(detectCommand(said)).toBe('unclear'); });
 
   it('never lets a second guess choose an answer that the first guess ruled out', () => {
@@ -35,5 +36,27 @@ describe('quiz voice commands', () => {
     expect(commandFromGuesses(['answer B', 'not answer B'])).toBe('unclear');
     expect(commandFromGuesses(['on seat', 'answer C'])).toBe('selectC');
     expect(commandFromGuesses(['the weather'])).toBeNull();
+  });
+
+  it('chooses nothing whenever two letters are named without a correction', () => {
+    for (const first of ['A', 'B', 'C', 'D']) for (const second of ['B', 'C', 'D']) {
+      if (first === second) continue;
+      for (const between of ['maybe', 'or', 'and', 'perhaps', 'but maybe', 'or possibly', 'might be', 'could be answer', 'then', 'versus', 'hmm', '']) {
+        for (const start of ['', 'answer ', 'I think answer ', 'I think it’s ']) {
+          expect(detectCommand(`${start}${first} ${between} ${second}`), `${start}${first} ${between} ${second}`).toBe('unclear');
+        }
+      }
+    }
+  });
+
+  it('does nothing when the browser’s guesses disagree', () => {
+    expect(commandFromGuesses(['answer B', 'answer D'])).toBe('unclear');
+    expect(commandFromGuesses(['check', 'answer C'])).toBe('unclear');
+    expect(commandFromGuesses(['submit', 'don’t submit'])).toBe('unclear');
+    expect(commandFromGuesses(['next', 'not next'])).toBe('unclear');
+    expect(commandFromGuesses(['next', 'hint'])).toBe('unclear');
+    expect(commandFromGuesses(['answer B', 'answer be', 'answer bee'])).toBe('selectB');
+    expect(commandFromGuesses(['check', 'cheque'])).toBe('submit');
+    expect(commandFromGuesses(['stop', 'next'])).toBe('stop');
   });
 });
