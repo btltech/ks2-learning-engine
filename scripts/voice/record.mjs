@@ -15,7 +15,7 @@ const VOICE = 'bf_emma';
 const SPEED = 0.9;
 const RATE = 24000;
 const LONGEST = 500; // the model drops anything past 510 sounds
-const PAUSE = { sentence: 0.2, piece: 0.45, heading: 0.7, end: 0.1 };
+const PAUSE = { sentence: 0.2, piece: 0.45, heading: 0.7, letter: 0.14, end: 0.1 };
 
 /**
  * A copy of the model that also gives the length of every sound, so a word can be cut out of a sentence.
@@ -131,7 +131,24 @@ async function speak(text) {
 
 const quiet = (seconds) => new Float32Array(Math.round(seconds * RATE));
 
+/** "hear: H, E, A, R", as written by utils/spokenAnswers.ts. */
+const SPELLED = /^([^:]+): ((?:[A-Z]|apostrophe|hyphen)(?:, (?:[A-Z]|apostrophe|hyphen))+)$/;
+const letters = new Map();
+/** Said in a row, letters blur: "they" comes out as T, H, D, Y. Each one is said alone and reused. */
+async function speakLetter(letter) {
+  if (!letters.has(letter)) letters.set(letter, trim(await speakShort(letter === 'A' ? 'eigh' : letter), 0.02));
+  return letters.get(letter);
+}
+
+async function recordSpelling(word, spelling) {
+  const sound = [...await speak(toPieces(word)[0].sentences[0]), quiet(PAUSE.piece)];
+  for (const letter of spelling.split(', ')) sound.push(await speakLetter(letter), quiet(PAUSE.letter));
+  return sound;
+}
+
 async function record(text) {
+  const spelled = text.match(SPELLED);
+  if (spelled) return recordSpelling(spelled[1], spelled[2]);
   const sound = [];
   const pieces = toPieces(text);
   for (const [index, piece] of pieces.entries()) {

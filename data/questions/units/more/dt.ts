@@ -36,6 +36,11 @@ export const dtMoreQuestions: UnitQuestionSet = {
     ['Which part of a rope bridge is being pulled tight?', 'The ropes', 'The ground', 'The air', 'The river', 'A pulling force is called tension.'],
     ['Two bridges hold the same load, but one uses half as much card. Which is the better design?', 'The one that uses less card', 'The one that uses more card', 'Neither', 'The taller one', 'Good engineers use materials well and avoid waste.'],
     ['Why are egg boxes shaped with bumps and cups?', 'To hold and protect the eggs', 'To help the eggs to stay warm', 'To let the eggs roll', 'To look like flowers', 'The curved card is stiff and keeps the eggs apart.'],
+    ['Which parts hold up a table top?', 'The legs', 'The paint', 'The cloth', 'The plates', 'The legs carry the weight down to the floor.'],
+    ['Why does a tent need guy ropes?', 'They pull it tight and hold it steady', 'They keep it warm', 'They make it lighter', 'They let in air', 'Ropes that are pegged down help the tent to stand up to wind.'],
+    ['You build a tower from blocks. Where should the heaviest blocks go?', 'At the bottom', 'At the top', 'In the middle', 'It makes no difference', 'Weight low down makes a tower harder to tip over.'],
+    ['Which joint would hold two strips of card together most firmly?', 'Glue across a wide flap', 'One small dot of glue', 'A paper clip at one end', 'No glue at all', 'A wide flap gives the glue more card to stick to.'],
+    ['Why does a tall crane have a heavy weight at the back?', 'To stop it from tipping over', 'To make it faster', 'To make it look bigger', 'To keep the driver warm', 'The weight balances the load on the other side.'],
   ],
   'Food and nutrition': [
     ['What should you do before you touch food?', 'Wash your hands', 'Put on a coat', 'Dry your hair', 'Stroke the cat', 'Clean hands stop germs from getting onto food.'],
@@ -151,6 +156,11 @@ export const dtMoreQuestions: UnitQuestionSet = {
     ['A phone has a battery that cannot be changed. Why might this be a poor design for the planet?', 'People may throw the phone away sooner', 'People may charge the phone too often', 'It has a screen', 'It uses electricity', 'Products that can be repaired last longer and create less waste.'],
     ['Two designs score the same in tests. One uses half the material. How could you justify choosing it?', 'It works as well and wastes less', 'It took you longer to draw and make', 'It was drawn first', 'It has a longer name', 'A strong reason links the evidence to your criteria.'],
     ['Velcro was inspired by plant burrs sticking to a dog’s fur. What is learning from nature called?', 'Biomimicry', 'Photosynthesis', 'Recycling', 'Gardening', 'Fast trains, swimsuits and buildings have all been inspired by nature.'],
+    ['Who should you ask to try out a new lunchbox for children?', 'Children who will use it', 'Only your best friend', 'Nobody', 'Someone who never eats lunch', 'The people who will use a product can tell you what works for them.'],
+    ['What does a label on a design sketch do?', 'Explains a part or a material', 'Makes the page look full', 'Hides mistakes', 'Shows who won', 'Labels help other people to understand your idea.'],
+    ['Which change would make a torch easier to use in thick gloves?', 'A bigger button', 'A smaller button', 'A darker colour', 'A longer name', 'A large button is easier to press when you cannot feel it well.'],
+    ['Why might a company make a product that can be repaired?', 'People can use it for longer', 'It will break sooner', 'It uses more materials', 'Nobody will buy it', 'Mending a product creates less waste than buying a new one.'],
+    ['You have three ideas for a pencil holder. What should you do before you choose?', 'Check each one against what the user needs', 'Pick the first one', 'Pick the one with the most colours', 'Make all three at full size', 'Comparing ideas with the needs of the user helps you to choose fairly.'],
   ],
   'Electrical and programmed products': [
     ['Which of these is an electrical product?', 'A hairdryer', 'A wooden spoon', 'A pillow', 'A plant pot', 'It uses electricity to work.'],

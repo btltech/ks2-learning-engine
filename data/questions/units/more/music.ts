@@ -36,6 +36,11 @@ export const musicMoreQuestions: UnitQuestionSet = {
     ['How are a flute and a recorder alike?', 'You blow air into both', 'You pluck both', 'You hit both', 'Both have strings', 'Both belong to the woodwind family.'],
     ['Why does a double bass sound lower than a violin?', 'It has longer, thicker strings', 'It is a darker colour', 'It is always played more slowly', 'It is made of metal', 'Long, thick strings vibrate more slowly.'],
     ['Inside a piano, what hits the strings?', 'Small hammers', 'Tiny bows', 'Metal picks', 'Air', 'Pressing a key makes a felt-covered hammer strike the strings.'],
+    ['Which family do the trumpet, trombone and tuba belong to?', 'Brass', 'Strings', 'Woodwind', 'Percussion', 'The player buzzes their lips into a mouthpiece to make the sound.'],
+    ['What do players use to pluck or strum a ukulele?', 'Their fingers', 'A bow', 'Two beaters', 'Their lips', 'The strings vibrate when they are plucked or strummed.'],
+    ['How do you play a xylophone?', 'Hit the bars with beaters', 'Blow into it', 'Pull a bow across it', 'Shake it', 'Shorter bars make higher notes.'],
+    ['What does a player do to change the note on a recorder?', 'Cover and uncover the holes', 'Tighten a string', 'Hit it harder', 'Use a bow', 'Covering more holes makes a longer tube of air, so the note is lower.'],
+    ['Which of these instruments is the odd one out: violin, cello, harp or flute?', 'Flute', 'Violin', 'Cello', 'Harp', 'The flute is a woodwind instrument. The others have strings.'],
   ],
   'Listening and responding': [
     ['What does “dynamics” mean in music?', 'How loud or quiet it is', 'How many people are playing', 'How high it is', 'How long it is', 'Changes in dynamics make music more interesting.'],
