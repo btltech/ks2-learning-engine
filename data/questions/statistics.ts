@@ -13,7 +13,7 @@ export const statisticsQuestions: BankQuestion[] = [
   { id: 'm-stat-05', subject: 'Maths', topic: 'Statistics', ageGroup: [8, 9], difficulty: Difficulty.Medium, question: 'In a bar chart, what does the height of the bar usually represent?', options: ['The frequency or amount', 'The time', 'The category name', 'The width'], correctAnswer: 'The frequency or amount' },
   
   // Year 5: Line Graphs & Tables
-  { id: 'm-stat-06', subject: 'Maths', topic: 'Statistics', ageGroup: [9, 10], difficulty: Difficulty.Medium, question: 'A train leaves at 10:15 and arrives at 11:30. How long is the journey?', options: ['1 hour 15 minutes', '1 hour 30 minutes', '1 hour', '45 minutes'], correctAnswer: '1 hour 15 minutes' },
+  { id: 'm-stat-06', subject: 'Maths', topic: 'Statistics', ageGroup: [9, 10], difficulty: Difficulty.Medium, question: 'A train leaves at 10:15 and arrives at 11:30. How long is the journey?', options: ['1 hour and 15 minutes', '1 hour and 30 minutes', '1 hour', '45 minutes'], correctAnswer: '1 hour and 15 minutes' },
   { id: 'm-stat-07', subject: 'Maths', topic: 'Statistics', ageGroup: [9, 10], difficulty: Difficulty.Medium, question: 'If a line graph goes up, what does it usually mean?', options: ['The value is increasing', 'The value is decreasing', 'The value is staying the same', 'The value is zero'], correctAnswer: 'The value is increasing' },
   { id: 'm-stat-08', subject: 'Maths', topic: 'Statistics', ageGroup: [9, 10], difficulty: Difficulty.Medium, question: 'Look at the table: Bus A (10:00), Bus B (10:30). Which bus comes first?', options: ['Bus A', 'Bus B', 'Both same time', 'Unknown'], correctAnswer: 'Bus A' },
 
