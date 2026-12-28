@@ -16,7 +16,7 @@ const EXPLANATIONS: Record<string, string> = {
   'm-stat-03': '“How many more” means find the difference: 5 − 3 = 2.',
   'm-stat-04': 'A line graph joins the points, so you can see the temperature go up and down over time.',
   'm-stat-05': 'The height of a bar tells you how many, or how much, there is of that thing.',
-  'm-stat-06': 'From 10:15 to 11:15 is 1 hour. From 11:15 to 11:30 is 15 minutes. That makes 1 hour 15 minutes.',
+  'm-stat-06': 'From 10:15 to 11:15 is 1 hour. From 11:15 to 11:30 is 15 minutes. That makes 1 hour and 15 minutes.',
   'm-stat-07': 'A line that goes up from left to right shows that the value is getting bigger.',
   'm-stat-09': '50% means half, and half of 100 is 50.',
   'm-stat-10': 'Add the numbers: 2 + 4 + 6 = 12. Then divide by how many there are: 12 ÷ 3 = 4.',

@@ -55,6 +55,8 @@ function schoolWords(text) {
     .replace(/(^|[\s(])(?:\?|□)(?=\s*[+\-−–×÷*/=])/g, '$1what number')
     .replace(/([+−×÷*]\s*)(?:\?|□)/g, '$1what number')
     .replace(/□/g, ' blank ')
+    // the voice says "15 minutes" like "50 minutes" after these words
+    .replace(/\b(to|than|and) 15 (?=minutes\b)/g, '$1 fif-teen ')
     // word parts, as in un- and -ment
     .replace(/(^|[\s‘'"“(])[-–](?=[a-z]{2,}\b)/g, '$1')
     .replace(/\b([a-z]{2,})-(?=[’'"”),.\s]|$)/g, '$1');

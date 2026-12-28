@@ -48,6 +48,7 @@ describe('words for the recorded voice', () => {
     ['hear: H, E, A, R', 'hear: H, E, eigh, R'],
     ['MCMXCIX', 'M-C-M-X-C-eye-X'],
     ['IX is 9.', 'I-X is 9.'],
+    ['Pinch for 10 to 15 minutes.', 'Pinch for 10 to fif-teen minutes.'],
     ['The war lasted from 1939–1945.', 'The war lasted from 1939 to 1945.'],
   ])('%s', (written, said) => { expect(say(written)).toBe(said); });
 
