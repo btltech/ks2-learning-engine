@@ -39,6 +39,8 @@ const MENTION = new RegExp(`\\b(?:answer|option|letter|choice)(?: is)? (?:${lett
 
 /** "Not B" and "B is wrong" name an answer without choosing it. */
 const NEGATIVE = /\b(?:not|nor|neither|never|without|except|wrong|incorrect|dont|doesnt|didnt|isnt|arent|wasnt|wont|cant|cannot|wouldnt|shouldnt)\b/;
+/** The child has not decided yet. */
+const DOUBT = /\b(?:maybe|perhaps|possibly|probably|might|unsure|guess|dunno|no idea|no clue|let me think|need to think|thinking|hang on)\b|^(?:no|nope|nah)$/;
 const NAMES_A_CHOICE = new RegExp(`\\b(?:answer|option|letter)\\b|\\b(?:${letters}|${places})(?: (?:one|answer|option))?$`);
 /** What comes after one of these replaces what came before it. */
 const CORRECTION = /\b(?:no|actually|wait|sorry|i mean|make that|change it to|change to)\b/;
@@ -82,12 +84,15 @@ export const detectCommand = (text: string): VoiceCommand | null => {
 
 /**
  * The browser offers a few guesses at what was said. They must agree. If one says B
- * and another says D, or one says "check" and another says "don't check", nothing happens.
+ * and another says D, one says "check" and another says "don't check", or one says B and
+ * another says "I'm not sure", nothing happens.
  */
 export const commandFromGuesses = (guesses: readonly string[]): VoiceCommand | null => {
   const commands = [...new Set(guesses.map(detectCommand).filter((command) => command !== null))];
   if (commands.length === 0) return null;
   if (commands.length > 1) return commands.includes('stop') ? 'stop' : 'unclear';
   const [command] = commands;
-  return (command === 'submit' || command === 'next') && guesses.some((guess) => NEGATIVE.test(clean(guess))) ? 'unclear' : command;
+  const changesTheQuiz = command === 'submit' || command === 'next' || command.startsWith('select');
+  const doubtful = guesses.map(clean).some((words) => NEGATIVE.test(words) || DOUBT.test(words));
+  return changesTheQuiz && doubtful ? 'unclear' : command;
 };
