@@ -202,7 +202,7 @@ export const psheMoreQuestions: UnitQuestionSet = {
     ['Why should you never pick up a firework from the ground?', 'It could still go off', 'It is always wet', 'It is too heavy', 'It belongs to the birds', 'A firework that looks finished can still burn you badly. Tell an adult.'],
     ['What is first aid?', 'Help for a hurt person before a doctor or ambulance comes', 'The first prize in a race', 'The first lesson of the day', 'Medicine that only a doctor can give', 'Simple first aid can make a big difference.'],
     ['What should you do first when you see that someone is hurt?', 'Check that it is safe for you', 'Run straight to them', 'Take a photo', 'Move them to another room', 'You cannot help if you are hurt too.'],
-    ['Which number do you call in an emergency in the UK?', '999', '101', '123', '555', 'You can also use 112. Both calls are free.'],
+    ['Someone is badly hurt. What should you do in the UK?', 'Call 999', 'Call 101', 'Call 111', 'Call 159', 'Call 999 in an emergency. You can also call 112. Both calls are free.'],
     ['Which of these is an emergency?', 'Someone will not wake up', 'You have lost your pencil', 'Your shoelace has come undone', 'Your friend is late', 'Call 999 when someone is badly hurt or in danger.'],
     ['Can you call 999 from a mobile phone that is locked?', 'Yes, there is an emergency button', 'No, you need the password', 'Only if it has credit', 'Only in the daytime', 'The call is free, even when the phone has no credit.'],
     ['When may you call 999 to see what happens?', 'Never, unless it is a real emergency', 'On your birthday', 'At the weekend', 'When you are bored', 'A joke call could stop help from reaching someone who needs it.'],

@@ -210,7 +210,7 @@ const lessons: SubjectLessons = {
         'A square number comes from multiplying a number by itself. 5 × 5 = 25, so 25 is square. We can write it as 5².',
         'A cube number uses the same number three times. 2 × 2 × 2 = 8, so 8 is a cube number. We can write it as 2³. Take care: 2³ is 8, not 2 × 3.',
       ],
-      example: ['Is 51 a prime number?', 'It is odd, so 2 does not divide into it.', 'Try 3: 3 × 17 = 51.', '51 has factors other than 1 and itself, so it is not prime.'],
+      example: ['Is 51 a prime number?', 'It is odd, so 2 does not divide into it.', 'Try 3. It works: 3 × 17 = 51.', '51 has factors other than 1 and itself, so it is not prime.'],
       practice: ['List all the factors of 20. Hint: find them in pairs, starting with 1 and 20.', 'Work out 3³. Hint: find 3 × 3, then multiply the answer by 3.'],
       check: 'Find a number between 30 and 40 that is square. Then find two prime numbers between 30 and 40.',
     },

@@ -149,7 +149,7 @@ const lessons: SubjectLessons = {
         'Test systematically. Change one thing at a time and record each result in a table.',
         'Refine the product and test again. Know when to stop. A product is finished when it meets its criteria. Use tools with an adult.',
       ],
-      example: ['A model car must roll at least 2 metres from a ramp.', 'Test 1: it rolls 1.4 metres. The wheels rub on the body.', 'Change one thing: add a small spacer beside each wheel. Test 2: 2.1 metres.', 'It now meets the criterion. The table of results shows which change worked.'],
+      example: ['A model car must roll at least 2 metres from a ramp.', 'Test 1: it rolls 1.4 metres. The wheels rub on the body.', 'Change one thing: add a small spacer beside each wheel. The second test: 2.1 metres.', 'It now meets the criterion. The table of results shows which change worked.'],
       practice: ['You change the wheels and the ramp at the same time, and the car goes further. What is the problem? Hint: which change helped?', 'You need eight equal pieces of card. How can you make sure they match? Hint: do not measure each one from the start.'],
       check: 'Write a making plan with five steps for a simple box with a lid. Add one safety check and one test.',
     },
