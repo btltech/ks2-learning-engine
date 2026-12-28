@@ -33,6 +33,6 @@ To record everything again, for example in another voice, raise `RECORDING_SET` 
 - `scripts/voice/texts.ts` – collects every text to record.
 - `scripts/voice/say.mjs`, `speakable.mjs` – turn symbols, sums and units into words.
 - `utils/spokenAnswers.ts` – when a question asks for the right spelling, each answer is read and then spelled out. The site and the recorder share it.
-- `scripts/voice/record.mjs` – records. Phrases of up to five words are spoken inside a sentence and cut out, because the voice adds a stray sound to very short phrases.
+- `scripts/voice/record.mjs` – records. Phrases of up to five words are spoken inside a sentence and cut out, because the voice adds a stray sound to very short phrases. Spelled answers are joined from one clip of each letter, because letters said in a row blur.
 - `scripts/voice/check.mjs` – lists missing recordings and any with an unusual length.
 - `services/recordedSpeech.ts` – plays recordings on the site.
