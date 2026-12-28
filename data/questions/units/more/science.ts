@@ -262,9 +262,9 @@ export const scienceMoreQuestions: UnitQuestionSet = {
     ['Which symbol is a circle with the letter M inside?', 'A motor', 'A magnet', 'A bulb', 'A buzzer', 'The M stands for motor.'],
     ['You want two bulbs to stay bright and work separately. How should you connect them?', 'In parallel', 'In series', 'Without wires', 'With rubber bands', 'In a parallel circuit, each bulb has its own path to the battery.'],
     ['A bulb rated 1.5 V is joined to a 9 V battery. What is likely to happen?', 'The bulb will burn out', 'The bulb will be dim', 'The battery will recharge', 'The bulb will buzz', 'Too high a voltage can break a component.'],
-    ['What does it mean to connect two cells in series?', 'Join them in a row, positive end to negative end', 'Join them so that both positive ends touch', 'Put them in two separate circuits', 'Tape them side by side with no wires', 'The voltages add together, so two 1.5 V cells give 3 V.'],
+    ['What does it mean to connect two cells in series?', 'Join them in a row, positive end to negative end', 'Join them so that both positive ends touch', 'Put them in two separate circuits', 'Tape them side by side with no wires', 'The voltages add together, so two cells of 1.5 V give 3 V.'],
     ['Two cells are in a torch, but one is the wrong way round. What will happen?', 'The bulb will not light', 'The bulb will be twice as bright', 'The torch will make a sound', 'Only half of the bulb will light', 'The two cells push in opposite directions, so they cancel each other out.'],
-    ['Three 1.5 V cells are joined in series, all facing the same way. What is the total voltage?', '4.5 V', '1.5 V', '3 V', '0.5 V', 'Add the voltages: 1.5 + 1.5 + 1.5 = 4.5.'],
+    ['Three cells of 1.5 V are joined in series, all facing the same way. What is the total voltage?', '4.5 V', '1.5 V', '3 V', '0.5 V', 'Add the voltages: 1.5 + 1.5 + 1.5 = 4.5.'],
   ],
   Forces: [
     ['You time a parachute three times and get 2.1, 2.2 and 4.9 seconds. What should you do?', 'Test it again, because one result does not fit', 'Keep only the longest time', 'Change the parachute and carry on', 'Make up a better number', 'A result that is very different may be a mistake. Repeating the test helps you to check.'],
