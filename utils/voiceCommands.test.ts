@@ -59,4 +59,18 @@ describe('quiz voice commands', () => {
     expect(commandFromGuesses(['check', 'cheque'])).toBe('submit');
     expect(commandFromGuesses(['stop', 'next'])).toBe('stop');
   });
+
+  it.each(['I’m not sure', 'not sure', 'I don’t know', 'I dunno', 'maybe', 'perhaps not', 'I might', 'no idea', 'let me think', 'I’m unsure', 'no', 'not that one', 'just a guess'])(
+    'chooses and submits nothing when another guess is “%s”', (doubt) => {
+      for (const said of ['answer B', 'B', 'second one', 'submit', 'next']) {
+        expect(commandFromGuesses([said, doubt])).toBe('unclear');
+        expect(commandFromGuesses([doubt, said])).toBe('unclear');
+      }
+      expect(commandFromGuesses(['stop', doubt])).toBe('stop');
+      expect(commandFromGuesses(['hint', doubt])).toBe('hint');
+    });
+
+  it('still accepts a correction such as “no, answer C”', () => {
+    expect(commandFromGuesses(['no answer C', 'no answer see'])).toBe('selectC');
+  });
 });
