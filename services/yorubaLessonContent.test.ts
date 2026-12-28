@@ -49,12 +49,25 @@ describe('Yoruba quiz answers', () => {
       .map(([text, english]) => ({ ...entry(text, [topic]), english }));
     const questions = buildYorubaPackQuestions(topic, 9, Difficulty.Medium, words);
     const meaning = new Map(words.map(({ text, english }) => [text, english]));
-    for (const question of questions) {
+    for (const question of questions.filter(({ correctAnswer }) => meaning.has(correctAnswer))) {
       const wanted = meaning.get(question.correctAnswer);
       expect(question.options).toHaveLength(4);
       expect(question.options.filter((option) => meaning.get(option) === wanted)).toEqual([question.correctAnswer]);
     }
     expect(new Set(questions.map((question) => question.options.indexOf(question.correctAnswer))).size).toBe(4);
+  });
+
+  it('fills a quiz of ten from a lesson with only six words', () => {
+    const topic = 'Transport and road safety';
+    const words = [['dúró', 'Stop!'], ['awakọ̀', 'driver'], ['kẹ̀kẹ́', 'bicycle'], ['ọkọ̀', 'car'], ['ọ̀nà', 'road'], ['ẹ̀yà ọkọ̀', 'car parts']]
+      .map(([text, english]) => ({ ...entry(text, [topic]), english }));
+    const questions = buildYorubaPackQuestions(topic, 9, Difficulty.Medium, words);
+    expect(questions.length).toBeGreaterThanOrEqual(10);
+    expect(new Set(questions.map(({ id }) => id)).size).toBe(questions.length);
+    for (const question of questions) {
+      expect(new Set(question.options).size).toBe(4);
+      expect(question.options.filter((option) => option === question.correctAnswer)).toHaveLength(1);
+    }
   });
 
   it('checks the built-in language lessons the same way', () => {

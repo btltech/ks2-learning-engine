@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { DEMO_LESSONS, type DemoLesson } from '../data/guestDemo';
 import { useTTSEnhanced } from '../hooks/useTTSEnhanced';
+import { spokenAnswer } from '../utils/spokenAnswers';
 import { AnswerShape } from './sunny/AnswerShape';
 import { KidButton } from './sunny/KidButton';
 import { MiraFace } from './sunny/MiraFace';
@@ -103,7 +104,7 @@ const GuestDemo: React.FC = () => {
         <section className="demo-card" aria-labelledby="demo-title">
           <p className="demo-label">Question {index + 1} of {lesson.questions.length}</p>
           <h1 id="demo-title" ref={headingRef} tabIndex={-1}>{question.question}</h1>
-          {listenButton(chosen ? [question.explanation] : [question.question, ...options])}
+          {listenButton(chosen ? [question.explanation] : [question.question, ...options.map((option) => spokenAnswer(lesson.subject, question, option))])}
           <ul className="demo-options">
             {options.map((option, position) => {
               const state = !chosen ? undefined : option === question.correct ? 'correct' : option === chosen ? 'retry' : 'other';

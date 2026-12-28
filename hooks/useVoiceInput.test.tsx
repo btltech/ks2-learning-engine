@@ -38,3 +38,11 @@ it('ignores what the microphone hears once a question is read aloud, then listen
   act(() => FakeRecognition.last.hear('answer D'));
   expect(onCommand).toHaveBeenCalledExactlyOnceWith('selectD');
 });
+
+it('does not let another guess choose an answer the child ruled out', () => {
+  const onCommand = vi.fn();
+  const { result } = renderHook(() => useVoiceInput({ onCommand }));
+  act(() => result.current.startListening());
+  act(() => FakeRecognition.last.hear('not answer B', 'answer B'));
+  expect(onCommand).toHaveBeenCalledExactlyOnceWith('unclear');
+});

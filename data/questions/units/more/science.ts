@@ -16,6 +16,8 @@ export const scienceMoreQuestions: UnitQuestionSet = {
     ['Burrs have tiny hooks on them. How do their seeds travel?', 'By sticking to animals’ fur', 'By floating on the sea', 'By exploding into the air', 'By being carried on the wind', 'The hooks catch on fur, and the seeds drop off somewhere new.'],
     ['Ten seedlings are squeezed into one tiny pot. Why do they grow badly?', 'They compete for water, light and space', 'They keep each other too cool', 'They cannot be pollinated by insects', 'They grow too many flowers', 'Every plant needs enough room, water and light of its own.'],
     ['You put a white flower in blue water and its petals turn blue. What does this show?', 'Water travels up the stem', 'Flowers can breathe under water', 'Petals take in water from the air', 'White flowers do not need light', 'The coloured water is carried up the stem and into the petals.'],
+    ['What must happen after pollination before a seed can form?', 'Fertilisation', 'Seed dispersal', 'Germination', 'Photosynthesis', 'A male cell from the pollen joins an egg cell inside the flower. Then a seed can grow.'],
+    ['Some flowers can use their own pollen. What is this called?', 'Self-pollination', 'Seed dispersal', 'Photosynthesis', 'Evaporation', 'Other flowers need pollen from a different flower of the same kind.'],
   ],
   'Animals including humans': [
     ['What are the bones in your chest that protect your heart and lungs called?', 'Ribs', 'Hips', 'Kneecaps', 'Toes', 'The ribs make a cage around your heart and lungs.'],

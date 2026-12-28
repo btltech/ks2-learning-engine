@@ -4,7 +4,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { DEMO_LESSONS } from '../data/guestDemo';
 import GuestDemo from './GuestDemo';
 
-vi.mock('../hooks/useTTSEnhanced', () => ({ useTTSEnhanced: () => ({ speak: vi.fn(), cancel: vi.fn(), isSpeaking: false }) }));
+const speak = vi.hoisted(() => vi.fn());
+vi.mock('../hooks/useTTSEnhanced', () => ({ useTTSEnhanced: () => ({ speak, cancel: vi.fn(), isSpeaking: false }) }));
 
 const Location = () => { const { pathname, search } = useLocation(); return <p data-testid="route">{pathname}{search}</p>; };
 const open = () => render(<MemoryRouter initialEntries={['/try']}><GuestDemo /><Location /></MemoryRouter>);
@@ -20,6 +21,21 @@ describe('lesson for visitors', () => {
         expect(new Set(options).size).toBe(4);
         expect(options).toContain(correct);
       }
+    }
+  });
+
+  it('spells answers that sound the same, as the full quiz does', () => {
+    const lesson = DEMO_LESSONS.find(({ subject }) => subject === 'English')!;
+    const [first] = lesson.questions;
+    (lesson.questions as unknown[])[0] = { ...first, question: 'Which word means “listen”?', options: ['hear', 'here', 'heer', 'hare'], correct: 'hear' };
+    try {
+      open();
+      fireEvent.click(screen.getByRole('button', { name: new RegExp(lesson.title) }));
+      fireEvent.click(screen.getByRole('button', { name: 'Try the questions' }));
+      fireEvent.click(screen.getByRole('button', { name: 'Read it to me' }));
+      expect(speak).toHaveBeenLastCalledWith(expect.arrayContaining(['Which word means “listen”?', 'hear: H, E, A, R', 'here: H, E, R, E']), { recorded: true });
+    } finally {
+      (lesson.questions as unknown[])[0] = first;
     }
   });
 

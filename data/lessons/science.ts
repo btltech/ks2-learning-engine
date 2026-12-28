@@ -3,10 +3,11 @@ import type { SubjectLessons } from './types';
 const lessons: SubjectLessons = {
   3: {
     Plants: {
-      words: ['roots — hold the plant in the ground and take in water and minerals', 'stem — holds the plant up and carries water', 'pollination — when pollen moves from the male part of a flower to the female part of a flower of the same kind', 'seed dispersal — how seeds are spread to new places'],
+      words: ['roots — hold the plant in the ground and take in water and minerals', 'stem — holds the plant up and carries water', 'pollination — when pollen moves from the male part of a flower to the female part of a flower of the same kind', 'fertilisation — when a male cell from the pollen joins an egg cell inside the flower', 'seed dispersal — how seeds are spread to new places'],
       teach: [
         'Each part of a plant has a job. Roots take in water. The stem carries it up to the leaves. Leaves use sunlight, water and air to make food for the plant.',
-        'Flowers help the plant make seeds. Insects and wind carry pollen between flowers of the same kind. This is pollination. After it, the flower can make seeds, which are spread by wind, animals or water.',
+        'Flowers help the plant make seeds. First comes pollination. Insects or the wind carry pollen to another flower of the same kind. Some flowers can also use their own pollen, which is called self-pollination.',
+        'Next comes fertilisation. A male cell from the pollen joins an egg cell inside the flower. Only then can a seed form. Wind, animals or water spread the seeds to new places.',
         'Plants need water, light, air, minerals and room to grow. They also need to be warm enough.',
       ],
       example: ['Why does a plant droop when nobody waters it?', 'Water comes in through the roots and moves up the stem.', 'With no water, the stem and leaves are no longer firm.', 'The plant droops because its parts do not have enough water in them.'],
@@ -139,7 +140,7 @@ const lessons: SubjectLessons = {
       teach: [
         'Humans change all through life. We begin as babies, then become children, adolescents, adults and older adults.',
         'Babies grow very fast. They need others to feed them and keep them safe. Children learn to walk, talk, run and solve problems.',
-        'During puberty, everyone grows taller, sweats more and grows hair under the arms and around the private parts. Many people get spots. Girls’ breasts develop, and their periods start. Boys’ voices get deeper.',
+        'During puberty, everyone grows taller, sweats more and grows hair under the arms and around the private parts. Many people get spots. Girls’ breasts develop, and their periods start. Boys’ voices get deeper, and the penis and testicles grow.',
         'Feelings can be strong too. Puberty often starts between 8 and 14. Every age in that range is normal. A trusted adult or a school nurse can answer questions.',
         'As people grow old, hair may turn grey, skin may wrinkle and joints may become stiff. Many older people stay active and keep on learning.',
       ],

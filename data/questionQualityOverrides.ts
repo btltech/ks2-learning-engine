@@ -314,6 +314,11 @@ export function getQuestionQuarantineReason(question: BankQuestion): string | nu
   if (/\b(listen to (the|a) (short |following )?(story|speech|conversation|dialogue|recording|audio)|in the audio clip)\b/.test(text)) {
     return 'The question refers to a recording that is not supplied.';
   }
+  // Saving proof is an adult's job, and saving some pictures is against the law.
+  const advice = normalized(`${question.correctAnswer} ${question.explanation ?? ''}`);
+  if (/\b(save|saving|keep|keeping|take|taking|collect|collecting)\b[^.]{0,30}\b(evidence|proof|screenshots?)\b|\bscreenshot (it|them|the)\b|\bsave (the|any|all) (messages?|pictures?|images?|photos?)\b/.test(advice) && !/\b(never|do not|not have to)\b/.test(advice)) {
+    return 'The question tells a child to collect evidence instead of going to a trusted adult.';
+  }
   if (/\bwhich (national )?curriculum objective\b/.test(text)) {
     return 'The question tests internal curriculum metadata instead of subject knowledge.';
   }

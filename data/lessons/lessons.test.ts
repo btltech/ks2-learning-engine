@@ -23,7 +23,7 @@ describe('fixed lessons', () => {
         seen.add(text);
       }
     }
-    expect(units).toHaveLength(177);
+    expect(units).toHaveLength(179);
     expect(missing).toEqual([]);
     expect(seen.size).toBe(units.length);
   });

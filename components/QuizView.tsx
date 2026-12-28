@@ -91,11 +91,28 @@ const QuizView: React.FC<QuizViewProps> = ({ subject, topic, difficulty, student
     if (!loading && currentQuestionIndex > 0) questionHeadingRef.current?.focus();
   }, [loading, currentQuestionIndex]);
 
+  const [voiceNote, setVoiceNote] = useState('');
+  const stopVoiceRef = useRef<() => void>(() => undefined);
+
   // Voice input for hands-free quiz answering
   const handleVoiceCommand = useCallback((command: VoiceCommand) => {
     const currentQuestion = questions[currentQuestionIndex];
     if (!currentQuestion) return;
 
+    setVoiceNote('');
+    if (command === 'stop') {
+      stopVoiceRef.current();
+      setVoiceNote('Stopped. Press the microphone when you want to speak again.');
+      return;
+    }
+    if (command === 'unclear') {
+      setVoiceNote('I did not hear one clear answer, so I have not changed anything. Press the microphone and say one letter, such as “answer B”.');
+      return;
+    }
+    if (command === 'previous') {
+      setVoiceNote('This quiz does not go back to earlier questions. Say “read the question” to hear this one again.');
+      return;
+    }
     if (command === 'repeat') {
       readQuestion(currentQuestion);
       return;
@@ -126,6 +143,10 @@ const QuizView: React.FC<QuizViewProps> = ({ subject, topic, difficulty, student
     onCommand: handleVoiceCommand
   });
 
+  useEffect(() => {
+    stopVoiceRef.current = () => { cancel(); discardListening?.(); };
+  }, [cancel, discardListening]);
+
   // The microphone would hear the voice reading the question and take its words as an answer.
   useEffect(() => {
     if (isSpeaking) discardListening?.();
@@ -134,6 +155,7 @@ const QuizView: React.FC<QuizViewProps> = ({ subject, topic, difficulty, student
   const toggleVoiceInput = () => {
     if (isListening) { stopListening(); return; }
     cancel();
+    setVoiceNote('');
     startListening();
   };
 
@@ -169,6 +191,8 @@ const QuizView: React.FC<QuizViewProps> = ({ subject, topic, difficulty, student
   useEffect(() => {
     cancel();
   }, [currentQuestionIndex, cancel]);
+
+  useEffect(() => { setVoiceNote(''); }, [currentQuestionIndex]);
 
   const fetchQuiz = useCallback(async () => {
     setLoading(true);
@@ -435,7 +459,7 @@ const QuizView: React.FC<QuizViewProps> = ({ subject, topic, difficulty, student
           <div className="flex items-center">
             <div className="w-3 h-3 bg-red-500 rounded-full animate-pulse mr-3" />
             <p className="text-sm text-purple-700 font-medium">
-              Listening... Say "answer A", "answer B", "answer C" or "answer D"
+              Listening... Say "answer A", "answer B", "answer C" or "answer D". You can also say "stop".
             </p>
           </div>
           {interimTranscript && (
@@ -443,6 +467,9 @@ const QuizView: React.FC<QuizViewProps> = ({ subject, topic, difficulty, student
           )}
         </div>
       )}
+      <p role="status" className={voiceNote && !feedback ? 'mb-4 p-3 bg-purple-50 border border-purple-200 rounded-lg text-base text-purple-900 font-medium' : 'sr-only'}>
+        {feedback ? '' : voiceNote}
+      </p>
 
       {/* Hint Display */}
       {currentHint && (

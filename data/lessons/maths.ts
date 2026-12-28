@@ -218,7 +218,8 @@ const lessons: SubjectLessons = {
       words: ['per cent — out of 100', 'common denominator — the same bottom number', 'mixed number — a whole number and a fraction together', 'improper fraction — a fraction where the top is as big as the bottom, or bigger'],
       teach: [
         'Fractions, decimals and percentages can show the same amount. 1/2 is 0.5, which is 50%.',
-        'Per cent means out of 100. To change a fraction into a percentage, make the bottom number 100. 3/5 is the same as 60/100, so it is 60%.',
+        'Per cent means out of 100. To change a fraction into a percentage, make the bottom number 100 if you can. 3/5 is the same as 60/100, so it is 60%.',
+        'Some bottom numbers, such as 8, do not go into 100. Then divide the top by the bottom and multiply by 100. For 3/8, work out 3 ÷ 8 = 0.375. Then 0.375 × 100 = 37.5, so 3/8 is 37.5%. This works for every fraction.',
         'To add or subtract fractions, make the bottom numbers the same first. Then add or subtract only the top numbers.',
       ],
       example: ['Work out 2/3 + 1/6.', 'Change thirds into sixths: 2/3 = 4/6.', '4/6 + 1/6 = 5/6.', 'The answer is 5/6.'],
@@ -324,15 +325,16 @@ const lessons: SubjectLessons = {
       check: 'Two whole numbers, x and y, add up to 7. Write three pairs they could be.',
     },
     'Geometry and measures': {
-      words: ['parallelogram — a four-sided shape with two pairs of parallel sides', 'radius — the distance from the centre of a circle to its edge', 'diameter — the distance across a circle through its centre', 'quadrant — one of the four parts of a coordinate grid'],
+      words: ['parallelogram — a four-sided shape with two pairs of parallel sides', 'radius — the distance from the centre of a circle to its edge', 'diameter — the distance across a circle through its centre', 'perpendicular height — how tall a shape is, measured at a right angle to its base', 'quadrant — one of the four parts of a coordinate grid'],
       teach: [
         'Angles in a triangle add up to 180°. Angles in a four-sided shape add up to 360°. Angles that are opposite each other where two lines cross are equal.',
         'The area of a triangle is base times height, divided by 2. The area of a parallelogram is base times height.',
+        'Always use the perpendicular height. It goes straight from the base to the top, at a right angle to the base. A sloping side is longer, so it gives the wrong area.',
         'The volume of a cuboid is length times width times height.',
         'The diameter of a circle is twice its radius.',
         'On a four-quadrant grid, negative numbers go left and down.',
       ],
-      example: ['A triangle has a base of 8 cm and a height of 5 cm. Find its area.', 'Base times height: 8 × 5 = 40.', 'Divide by 2: 40 ÷ 2 = 20.', 'The area is 20 square centimetres.'],
+      example: ['A triangle has a base of 8 cm, a sloping side of 6 cm and a perpendicular height of 5 cm. Find its area.', 'Use the perpendicular height, not the sloping side: 8 × 5 = 40.', 'Divide by 2: 40 ÷ 2 = 20.', 'The area is 20 square centimetres.'],
       practice: ['Two angles in a triangle are 70° and 65°. Find the third. Hint: they add up to 180°.', 'A box is 5 cm by 4 cm by 3 cm. Find its volume. Hint: multiply all three lengths.'],
       check: 'Plot (−2, 3) in your head, then move it 5 right and 4 down. What are its new coordinates?',
     },

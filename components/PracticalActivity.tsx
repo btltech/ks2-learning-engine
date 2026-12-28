@@ -66,6 +66,14 @@ export const PracticalActivity: React.FC<PracticalActivityProps> = ({ subject, t
         </div>
       )}
 
+      {record.earlier && (
+        <details>
+          <summary>See your answer to an earlier question</summary>
+          <p className="practical-small">This activity has a new question. Here is what you wrote before.</p>
+          <p className="practical-example">{record.earlier}</p>
+        </details>
+      )}
+
       {!record.finished ? (
         <button type="button" className="practical-main" onClick={finish}>I’ve finished: check my work</button>
       ) : (

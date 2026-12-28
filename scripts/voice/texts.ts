@@ -26,7 +26,7 @@ export const collectTexts = async (): Promise<RecordedText[]> => {
     [demo.title, ...demo.teach, demo.example].forEach((text) => add('lesson', demo.subject, text));
     for (const question of demo.questions) {
       add('question', demo.subject, question.question);
-      question.options.forEach((option) => add('answer', demo.subject, option));
+      question.options.forEach((option) => add('answer', demo.subject, spokenAnswer(demo.subject, question, option)));
       add('explanation', demo.subject, question.explanation);
     }
   }
