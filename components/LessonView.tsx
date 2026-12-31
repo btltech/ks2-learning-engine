@@ -21,6 +21,7 @@ import { getYorubaAudioEntries, type YorubaAudioEntry } from '../services/yoruba
 import { getYorubaLessonEntries } from '../services/yorubaLessonContent';
 
 const MusicNotation = lazy(() => import('./MusicNotation'));
+const AiActivity = lazy(() => import('./AiActivity'));
 
 // Loaded with the lesson, so the list of activities is not part of the first download.
 const LessonActivity = lazy(async () => {
@@ -394,6 +395,9 @@ const LessonView: React.FC<LessonViewProps> = ({ subject, topic, difficulty, stu
 
       {!loading && !error && curriculumUnit && (
         <Suspense fallback={null}>
+          {subject === 'Computing' && (
+            <AiActivity key={curriculumUnit.title} subject={subject} topic={curriculumUnit.title} onListen={(texts) => { playClick(); void speak(texts, { recorded: true }); }} />
+          )}
           <LessonActivity
             subject={subject}
             topic={curriculumUnit.title}
