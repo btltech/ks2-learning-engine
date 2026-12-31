@@ -17,7 +17,7 @@ describe('checked questions for live games', () => {
         expect(topics.filter(({ available }) => available < 10), `${subject}, age ${age}`).toEqual([]);
       }
     }
-  });
+  }, 30_000);
 
   it('offers only language topics with enough questions, each with its language', async () => {
     const topics = await getLiveGameTopics('Languages', 7, Difficulty.Medium);

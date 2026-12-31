@@ -1,5 +1,6 @@
 // Every fixed text the site can read aloud in English, once each, with the name of its recording.
 import { CURATED_LANGUAGES, getCurriculumUnits } from '../../data/curriculumSequences';
+import { aiActivityWords, getAiActivity } from '../../data/aiActivities';
 import { DEMO_LESSONS } from '../../data/guestDemo';
 import { getPracticalTask, practicalWords } from '../../data/practicalTasks';
 import { loadQuestionsForSubject } from '../../data/questionBank';
@@ -35,6 +36,8 @@ export const collectTexts = async (): Promise<RecordedText[]> => {
     const topics = new Set(units.map(({ unit }) => unit.bankTopic));
     for (const { age, unit } of units) {
       add('lesson', subject, await getReviewedLesson(subject, unit.title, age) ?? undefined);
+      const activity = getAiActivity(subject, unit.title);
+      if (activity) aiActivityWords(activity).forEach((text) => add('other', subject, text));
       const task = getPracticalTask(subject, unit.title);
       if (task) practicalWords(task, unit.practicalNote).forEach((text) => add('other', subject, text));
     }

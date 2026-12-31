@@ -1,0 +1,23 @@
+/* Extra pieces for the AI lessons. The section itself uses PracticalActivity.css. */
+.practical-activity .ai-card, .practical-activity .ai-result { margin-block: 14px; padding: 14px 18px; border: 3px solid #172033; border-radius: 18px; background: #fff; }
+.practical-activity .ai-card { background: #E4EEFF; }
+.practical-activity .ai-card:focus { outline: 4px solid #1E55C8; outline-offset: 3px; }
+.practical-activity .practical-note ul { margin: 6px 0 0; padding-left: 24px; list-style: disc; }
+.practical-activity .ai-choices { display: flex; flex-wrap: wrap; gap: 14px; margin-block: 16px; }
+.practical-activity .ai-choices button { flex: 1 1 220px; margin: 0; }
+.practical-activity .ai-choices button[aria-disabled='true'] { cursor: default; }
+.practical-activity [data-result='right'] { background: #DDF6E8; }
+.practical-activity [data-result='wrong'] { background: #FFE3E0; border-style: dashed; }
+.practical-activity .ai-picks { margin: 16px 0; padding: 0; border: 0; }
+.practical-activity .ai-picks legend { margin-bottom: 8px; font-weight: 700; }
+.practical-activity .ai-picks label { display: flex; align-items: center; gap: 14px; min-height: 52px; cursor: pointer; }
+.practical-activity .ai-picks input { flex: 0 0 28px; width: 28px; height: 28px; accent-color: #1E55C8; }
+.practical-activity .ai-score { margin-top: 18px; font-weight: 700; }
+.practical-activity .ai-tests, .practical-activity .ai-votes { margin: 14px 0; padding: 0; list-style: none; }
+.practical-activity .ai-tests li { display: flex; align-items: center; gap: 16px; padding: 12px 16px; border: 3px solid #172033; border-radius: 18px; }
+.practical-activity .ai-tests svg, .practical-activity .ai-picks svg { flex: 0 0 auto; }
+.practical-activity .ai-bar { display: block; height: 18px; border: 3px solid #172033; border-radius: 9px; background: #1E55C8; }
+:root:is(.appearance-dark,.appearance-calm,.high-contrast,.sunny-high-contrast) .practical-activity :is(.ai-card,.ai-result,.ai-tests li) {
+  background: var(--display-paper); color: var(--display-ink); border-color: var(--display-border);
+}
+:is(.large-text,.sunny-large-text) .practical-activity :is(legend,.ai-card,.ai-result) { font-size: 1.5rem; }
